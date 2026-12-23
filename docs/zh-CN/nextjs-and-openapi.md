@@ -101,7 +101,7 @@ Next.js 路由处理程序在 `route.ts` 文件中实现为 `export const <HTTP_
 
 下图说明了从客户端请求通过Next.js路由处理程序到 Prisma 或后端服务的数据流，将自然语言概念映射到`getPrisma()`和`proxyToBackend`等代码实体。
 
-<p><a href="./figures/nextjs-and-openapi/01.svg?raw=1"><img src="./figures/nextjs-and-openapi/01.svg" alt="Next.js 路由处理程序数据流（预览，链接到原图）" width="264"></a></p>
+<p><a href="./figures/nextjs-and-openapi/01.svg?raw=1"><img src="./figures/nextjs-and-openapi/01.svg" alt="Next.js 路由处理程序数据流（预览，链接到原图）" width="320"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -147,7 +147,7 @@ Auto Ontology公共API的OpenAPI规范由`frontend/scripts/generate-openapi.ts`�
 
 下图说明了 `frontend/scripts/generate-openapi.ts`、后端规范和生成的输出工件之间的交互。
 
-<p><a href="./figures/nextjs-and-openapi/02.svg?raw=1"><img src="./figures/nextjs-and-openapi/02.svg" alt="OpenAPI生成过程（预览，链接到原图）" width="264"></a></p>
+<p><a href="./figures/nextjs-and-openapi/02.svg?raw=1"><img src="./figures/nextjs-and-openapi/02.svg" alt="OpenAPI生成过程（预览，链接到原图）" width="320"></a></p>
 
 <details>
 <summary>放大查看</summary>

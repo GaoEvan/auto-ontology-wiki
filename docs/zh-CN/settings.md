@@ -57,7 +57,7 @@
 
 `SettingsNav` 组件 [frontend/components/settings/SettingsNav.tsx:59-92](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/settings/SettingsNav.tsx#L59-L92) 基于 `connectionsEnvManaged` 属性 [frontend/components/settings/SettingsNav.tsx:54](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/settings/SettingsNav.tsx#L54) 渲染这些链接。
 
-<p><a href="./figures/settings/01.svg?raw=1"><img src="./figures/settings/01.svg" alt="设置页面导航流程（预览，链接到原图）" width="98"></a></p>
+<p><a href="./figures/settings/01.svg?raw=1"><img src="./figures/settings/01.svg" alt="设置页面导航流程（预览，链接到原图）" width="108"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -85,7 +85,7 @@
 
 ### 连接管理流程
 
-<p><a href="./figures/settings/02.svg?raw=1"><img src="./figures/settings/02.svg" alt="连接管理流程（预览，链接到原图）" width="187"></a></p>
+<p><a href="./figures/settings/02.svg?raw=1"><img src="./figures/settings/02.svg" alt="连接管理流程（预览，链接到原图）" width="205"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -121,7 +121,7 @@
 
 ### 标签管理流程
 
-<p><a href="./figures/settings/03.svg?raw=1"><img src="./figures/settings/03.svg" alt="标签管理流程（预览，链接到原图）" width="119"></a></p>
+<p><a href="./figures/settings/03.svg?raw=1"><img src="./figures/settings/03.svg" alt="标签管理流程（预览，链接到原图）" width="131"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -177,7 +177,7 @@ PII 设置面板提供切换控件，用于跨目录属性自动检测个人身�
 
 ### 用户管理流程
 
-<p><a href="./figures/settings/04.svg?raw=1"><img src="./figures/settings/04.svg" alt="用户管理流程（预览，链接到原图）" width="135"></a></p>
+<p><a href="./figures/settings/04.svg?raw=1"><img src="./figures/settings/04.svg" alt="用户管理流程（预览，链接到原图）" width="148"></a></p>
 
 <details>
 <summary>放大查看</summary>

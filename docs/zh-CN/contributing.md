@@ -38,7 +38,7 @@
 
 该仓库分为不同的子目录，分隔 Python 后端、Next.js 前端、模型上下文协议 (MCP) 服务器、Kubernetes 配置和智能体技能包。
 
-<p><a href="./figures/contributing/01.svg?raw=1"><img src="./figures/contributing/01.svg" alt="将系统子系统链接到源目录和执行边界的高级包映射。（预览，链接到原图）" width="264"></a></p>
+<p><a href="./figures/contributing/01.svg?raw=1"><img src="./figures/contributing/01.svg" alt="将系统子系统链接到源目录和执行边界的高级包映射。（预览，链接到原图）" width="290"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -72,7 +72,7 @@ Auto Ontology 在 Python 后端和 Next.js 前端强制执行严格的编码规�
 * **样式和组件：** Tailwind CSS 4 专用；禁止使用内联样式和单独的组件 CSS 文件 [frontend/CLAUDE.md:15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/CLAUDE.md#L15)。组件被写成箭头函数 [frontend/CLAUDE.md:14](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/CLAUDE.md#L14)。
 * **格式化：** Prettier 格式化通过 CI 检查 [frontend/CLAUDE.md:12](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/CLAUDE.md#L12) 进行验证。
 
-<p><a href="./figures/contributing/02.svg?raw=1"><img src="./figures/contributing/02.svg" alt="验证管道展示了从本地执行到代码验证的质量关卡。（预览，链接到原图）" width="192"></a></p>
+<p><a href="./figures/contributing/02.svg?raw=1"><img src="./figures/contributing/02.svg" alt="验证管道展示了从本地执行到代码验证的质量关卡。（预览，链接到原图）" width="211"></a></p>
 
 <details>
 <summary>放大查看</summary>

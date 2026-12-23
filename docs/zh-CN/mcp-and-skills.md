@@ -38,7 +38,7 @@
 
 `auto-ontology-mcp`服务器是一个FastMCP Python应用程序，它通过模型上下文协议 [docs/mcp.md:7-12](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L7-L12)公开自动本体API。它充当公共 Auto Ontology API 的 HTTP 客户端，不维护数据库凭证、模型配置或独立服务凭证 [docs/mcp.md:16-17](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L16-L17)。相反，权限检查和用户身份验证直接从Next.js前端网关层 [docs/mcp.md:20-27](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L20-L27)继承。
 
-<p><a href="./figures/mcp-and-skills/01.svg?raw=1"><img src="./figures/mcp-and-skills/01.svg" alt="自动本体MCP服务器架构（预览，链接到原图）" width="135"></a></p>
+<p><a href="./figures/mcp-and-skills/01.svg?raw=1"><img src="./figures/mcp-and-skills/01.svg" alt="自动本体MCP服务器架构（预览，链接到原图）" width="148"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -78,7 +78,7 @@ MCP服务器依赖Auto Ontology作为其授权服务器 [docs/mcp.md:81](https:/
 
 MCP 服务器公开了一组在 `mcp/auto_ontology_mcp/tools.py` [skills/nvidia-ontology-query/SKILL.md:54-56](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/skills/nvidia-ontology-query/SKILL.md#L54-L56) 中定义的精选只读工具。这些工具将自然语言提示映射到后端网关上的特定 API 端点。
 
-<p><a href="./figures/mcp-and-skills/02.svg?raw=1"><img src="./figures/mcp-and-skills/02.svg" alt="MCP 工具和自然语言映射（预览，链接到原图）" width="264"></a></p>
+<p><a href="./figures/mcp-and-skills/02.svg?raw=1"><img src="./figures/mcp-and-skills/02.svg" alt="MCP 工具和自然语言映射（预览，链接到原图）" width="320"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -111,7 +111,7 @@ MCP 服务器公开了一组在 `mcp/auto_ontology_mcp/tools.py` [skills/nvidia-
 
 源码出处： [docs/mcp.md:129-140](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L129-L140), [docs/mcp.md:151-159](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L151-L159), [skills/nvidia-ontology-query/SKILL.md:61](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/skills/nvidia-ontology-query/SKILL.md#L61)
 
-<p><a href="./figures/mcp-and-skills/03.svg?raw=1"><img src="./figures/mcp-and-skills/03.svg" alt="精心设计的工具表面（预览，链接到原图）" width="264"></a></p>
+<p><a href="./figures/mcp-and-skills/03.svg?raw=1"><img src="./figures/mcp-and-skills/03.svg" alt="精心设计的工具表面（预览，链接到原图）" width="320"></a></p>
 
 <details>
 <summary>放大查看</summary>

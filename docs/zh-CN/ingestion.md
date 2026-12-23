@@ -36,7 +36,7 @@
 
 数据库连接器注册表根据连接字符串方案 [auto_ontology/connectors/registry.py:44-56](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/connectors/registry.py#L44-L56)动态解析和实例化 SQL 数据库适配器。每个注册的连接器都会公开一个与 `sqlglot` 兼容的 `dialect` 属性，以解析、转换和验证表达式，而无需中间转换层 [auto_ontology/connectors/registry.py:31-36](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/connectors/registry.py#L31-L36)。
 
-<p><a href="./figures/ingestion/01.svg?raw=1"><img src="./figures/ingestion/01.svg" alt="连接字符串如何映射到数据库适配器（预览，链接到原图）" width="264"></a></p>
+<p><a href="./figures/ingestion/01.svg?raw=1"><img src="./figures/ingestion/01.svg" alt="连接字符串如何映射到数据库适配器（预览，链接到原图）" width="320"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -61,7 +61,7 @@
 
 核心摄取编排器`run_ingest()`为给定的`SQLDatabase`连接器 [auto_ontology/ingestion_service/ingest.py:97-114](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/ingestion_service/ingest.py#L97-L114)执行元数据提取、向量嵌入和持久化。
 
-<p><a href="./figures/ingestion/02.svg?raw=1"><img src="./figures/ingestion/02.svg" alt="将摄取里程碑映射到 ingest.py.（预览，链接到原图）" width="246"></a></p>
+<p><a href="./figures/ingestion/02.svg?raw=1"><img src="./figures/ingestion/02.svg" alt="将摄取里程碑映射到 ingest.py.（预览，链接到原图）" width="270"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -98,7 +98,7 @@
 
 目录数据和语义层通过继承于`IntervalScheduler`：`DataScheduler`和`SemanticScheduler`[auto_ontology/ingestion_service/semantic_scheduler.py:79-82](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/ingestion_service/semantic_scheduler.py#L79-L82)的后台间隔调度程序进行同步。
 
-<p><a href="./figures/ingestion/03.svg?raw=1"><img src="./figures/ingestion/03.svg" alt="语义调度器执行流程和规则重新应用协调。（预览，链接到原图）" width="170"></a></p>
+<p><a href="./figures/ingestion/03.svg?raw=1"><img src="./figures/ingestion/03.svg" alt="语义调度器执行流程和规则重新应用协调。（预览，链接到原图）" width="187"></a></p>
 
 <details>
 <summary>放大查看</summary>
