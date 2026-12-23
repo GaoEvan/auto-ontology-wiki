@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：后端平台（auto_ontology）](./backend.md) · [下一章：数据访问层（DAL）与模式](./data-access.md)
 
-> 英文原文：[FastAPI Server and Routers](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 2.1 节）。
-
 <details>
 <summary>相关源文件</summary>
 

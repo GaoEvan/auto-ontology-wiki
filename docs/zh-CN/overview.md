@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [下一章：快速入门与本地开发](./getting-started.md)
 
-> 英文原文：[Overview](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 1 节）。
-
 <details>
 <summary>相关源文件</summary>
 

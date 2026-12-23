@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：API 接口与集成](./api-and-integrations.md) · [下一章：身份验证、授权与单点登录](./auth-and-sso.md)
 
-> 英文原文：[Next.js Route Handlers and OpenAPI Generation](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 4.1 节）。
-
 <details>
 <summary>相关源文件</summary>
 

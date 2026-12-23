@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：身份验证、授权与单点登录](./auth-and-sso.md) · [下一章：构建、部署与运维](./operations.md)
 
-> 英文原文：[MCP Server and Agent Skills](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 4.3 节）。
-
 <details>
 <summary>相关源文件</summary>
 

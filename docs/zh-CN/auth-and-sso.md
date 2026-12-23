@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：Next.js 路由处理程序与 OpenAPI 生成](./nextjs-and-openapi.md) · [下一章：MCP 服务与智能体技能](./mcp-and-skills.md)
 
-> 英文原文：[Authentication, Authorization and SSO](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 4.2 节）。
-
 <details>
 <summary>相关源文件</summary>
 

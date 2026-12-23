@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：快速入门与本地开发](./getting-started.md) · [下一章：后端平台（auto_ontology）](./backend.md)
 
-> 英文原文：[Repository Layout and Contribution Workflow](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 1.2 节）。
-
 <details>
 <summary>相关源文件</summary>
 

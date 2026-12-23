@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：MCP 服务与智能体技能](./mcp-and-skills.md) · [下一章：依赖管理与打包](./dependencies.md)
 
-> 英文原文：[Build, Deployment and Operations](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 5 节）。
-
 <details>
 <summary>相关源文件</summary>
 

@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：可视化、KumoRFM 与分析](./visualization-and-analyses.md) · [下一章：前端应用](./frontend.md)
 
-> 英文原文：[PII Detection and Tagging Rules](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 2.6 节）。
-
 <details>
 <summary>相关源文件</summary>
 

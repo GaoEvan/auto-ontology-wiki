@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：数据目录工作区](./catalog-workspace.md) · [下一章：图探索](./graph-exploration.md)
 
-> 英文原文：[Terms, Attributes and SinglePageComposer](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 3.4 节）。
-
 <details>
 <summary>相关源文件</summary>
 

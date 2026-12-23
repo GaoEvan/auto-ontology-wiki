@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：容器、Helm 与迁移](./containers-and-helm.md)
 
-> 英文原文：[Glossary](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 6 节）。
-
 <details>
 <summary>相关源文件</summary>
 

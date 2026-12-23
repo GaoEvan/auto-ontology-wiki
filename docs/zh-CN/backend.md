@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：仓库布局与贡献流程](./contributing.md) · [下一章：FastAPI 服务与路由](./fastapi.md)
 
-> 英文原文：[Backend Platform (auto_ontology)](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 2 节）。
-
 <details>
 <summary>相关源文件</summary>
 

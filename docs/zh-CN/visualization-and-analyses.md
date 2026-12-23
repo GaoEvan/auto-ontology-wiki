@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：交互式澄清与实体解析](./entity-resolution.md) · [下一章：个人身份信息（PII）检测与标记规则](./pii.md)
 
-> 英文原文：[Visualization, KumoRFM and Analyses](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 2.5.3 节）。
-
 <details>
 <summary>相关源文件</summary>
 

@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：术语、属性与 SinglePageComposer](./terms-and-attributes.md) · [下一章：发现、全局搜索与分析](./discovery-and-search.md)
 
-> 英文原文：[Graph Exploration](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 3.5 节）。
-
 <details>
 <summary>相关源文件</summary>
 

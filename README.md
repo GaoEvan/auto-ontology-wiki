@@ -2,7 +2,7 @@
 
 本仓库是 NVIDIA/auto-ontology 的非官方简体中文解读。Auto Ontology 是由 [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology) 提供的开源语义层与上下文平台，用于连接企业关系数据和自然语言转 SQL 的智能体工作流。
 
-译文按原目录分章，保留代码、命令、API 路径和配置标识；Mermaid 图中的说明性文字已尽量中文化。这是基于 DeepWiki 正文的机器翻译整理稿，不是 NVIDIA 的官方文档。DeepWiki 及上游代码可能更新；配置与行为以对应源码为准。
+译文按原目录分章，保留代码、命令、API 路径和配置标识；Mermaid 图中的说明性文字已尽量中文化。这是机器翻译整理稿，不是 NVIDIA 的官方文档。配置与行为以对应源码为准。
 
 ## 目录
 
@@ -40,6 +40,5 @@
 
 ## 来源
 
-- 英文 Wiki：[DeepWiki · NVIDIA/auto-ontology](https://deepwiki.com/NVIDIA/auto-ontology)
 - 源码：[NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology)（整理时用于定位引文的[代码快照](https://github.com/NVIDIA/auto-ontology/tree/a7d16533f64f5ee053c37bb20e4cf3028fa85c57)；不能定位的原始引文保留为文本。）
 - 上游代码许可证：[Apache License 2.0](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/LICENSE)

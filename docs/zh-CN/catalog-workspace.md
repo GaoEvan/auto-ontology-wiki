@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：聊天体验](./chat.md) · [下一章：术语、属性与 SinglePageComposer](./terms-and-attributes.md)
 
-> 英文原文：[Data Catalog Workspace](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 3.3 节）。
-
 <details>
 <summary>相关源文件</summary>
 

@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：数据访问层（DAL）与模式](./data-access.md) · [下一章：语义层编译](./semantic-compilation.md)
 
-> 英文原文：[Catalog Ingestion and Connectors](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 2.3 节）。
-
 <details>
 <summary>相关源文件</summary>
 

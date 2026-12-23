@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：项目概览](./overview.md) · [下一章：仓库布局与贡献流程](./contributing.md)
 
-> 英文原文：[Getting Started and Local Development](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 1.1 节）。
-
 <details>
 <summary>相关源文件</summary>
 

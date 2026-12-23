@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：目录摄取与连接器](./ingestion.md) · [下一章：文本转 SQL 检索流程](./text-to-sql.md)
 
-> 英文原文：[Semantic Layer Compilation](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 2.4 节）。
-
 <details>
 <summary>相关源文件</summary>
 

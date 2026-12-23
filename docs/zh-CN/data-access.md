@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：FastAPI 服务与路由](./fastapi.md) · [下一章：目录摄取与连接器](./ingestion.md)
 
-> 英文原文：[Data Access Layer (DAL) and Schema](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 2.2 节）。
-
 <details>
 <summary>相关源文件</summary>
 

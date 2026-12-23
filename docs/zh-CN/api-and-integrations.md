@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：共享 UI 组件库](./shared-ui.md) · [下一章：Next.js 路由处理程序与 OpenAPI 生成](./nextjs-and-openapi.md)
 
-> 英文原文：[API Surface and Integrations](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 4 节）。
-
 <details>
 <summary>相关源文件</summary>
 

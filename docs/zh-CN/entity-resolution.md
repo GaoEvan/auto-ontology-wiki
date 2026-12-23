@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：智能体与图节点](./agents-and-nodes.md) · [下一章：可视化、KumoRFM 与分析](./visualization-and-analyses.md)
 
-> 英文原文：[Interactive Clarification and Entity Resolution](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 2.5.2 节）。
-
 <details>
 <summary>相关源文件</summary>
 

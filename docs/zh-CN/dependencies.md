@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：构建、部署与运维](./operations.md) · [下一章：CI/CD 流水线](./ci-cd.md)
 
-> 英文原文：[Dependency Management and Packaging](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 5.1 节）。
-
 <details>
 <summary>相关源文件</summary>
 

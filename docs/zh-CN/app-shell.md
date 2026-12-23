@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：前端应用](./frontend.md) · [下一章：聊天体验](./chat.md)
 
-> 英文原文：[App Shell, Routing and Data Fetching](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 3.1 节）。
-
 <details>
 <summary>相关源文件</summary>
 

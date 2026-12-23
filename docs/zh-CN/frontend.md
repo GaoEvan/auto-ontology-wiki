@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：个人身份信息（PII）检测与标记规则](./pii.md) · [下一章：应用框架、路由与数据获取](./app-shell.md)
 
-> 英文原文：[Frontend Application](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 3 节）。
-
 <details>
 <summary>相关源文件</summary>
 

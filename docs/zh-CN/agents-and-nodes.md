@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：文本转 SQL 检索流程](./text-to-sql.md) · [下一章：交互式澄清与实体解析](./entity-resolution.md)
 
-> 英文原文：[Agents and Graph Nodes](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 2.5.1 节）。
-
 <details>
 <summary>相关源文件</summary>
 

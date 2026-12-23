@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：CI/CD 流水线](./ci-cd.md) · [下一章：术语表](./glossary.md)
 
-> 英文原文：[Containers, Helm and Migrations](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 5.3 节）。
-
 <details>
 <summary>相关源文件</summary>
 

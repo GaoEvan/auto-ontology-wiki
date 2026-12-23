@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：发现、全局搜索与分析](./discovery-and-search.md) · [下一章：共享 UI 组件库](./shared-ui.md)
 
-> 英文原文：[Settings and Administration](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 3.7 节）。
-
 <details>
 <summary>相关源文件</summary>
 

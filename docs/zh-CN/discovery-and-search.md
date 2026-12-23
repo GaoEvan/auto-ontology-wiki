@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：图探索](./graph-exploration.md) · [下一章：设置与管理](./settings.md)
 
-> 英文原文：[Discovery, Global Search and Analytics](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 3.6 节）。
-
 <details>
 <summary>相关源文件</summary>
 

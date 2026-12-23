@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：应用框架、路由与数据获取](./app-shell.md) · [下一章：数据目录工作区](./catalog-workspace.md)
 
-> 英文原文：[Chat Experience](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 3.2 节）。
-
 <details>
 <summary>相关源文件</summary>
 

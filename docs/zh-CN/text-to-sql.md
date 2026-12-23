@@ -2,8 +2,6 @@
 
 [目录](../../README.md) · [上一章：语义层编译](./semantic-compilation.md) · [下一章：智能体与图节点](./agents-and-nodes.md)
 
-> 英文原文：[Text-to-SQL Retrieval Pipeline](https://deepwiki.com/NVIDIA/auto-ontology)（DeepWiki 目录第 2.5 节）。
-
 <details>
 <summary>相关源文件</summary>
 
