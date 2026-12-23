@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-nextjs-and-openapi-02" width="1090" class="flowchart" viewBox="-20 -9 1089.99609375 608.2000122070312" role="img" height="609" aria-labelledby="fig-nextjs-and-openapi-02-title"><title id="fig-nextjs-and-openapi-02-title">OpenAPI生成过程</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-nextjs-and-openapi-02" width="1090" class="flowchart" viewBox="-20 -9 1089.99609375 608.2000122070312" role="img" height="609" aria-labelledby="fig-nextjs-and-openapi-02-title"><title id="fig-nextjs-and-openapi-02-title">OpenAPI 生成流程</title><metadata xml:space="preserve">graph TD
     RouteFiles["frontend/app/api/**/route.ts"] --&gt; TsMorphParser["ts-morph AST 解析器 (frontend/scripts/generate-openapi.ts)"];
     CustomOpenApiFiles["frontend/app/api/**/openapi.ts"] --&gt; ZodReader["Zod 模式阅读器 (frontend/types/openapi.ts)"];
     BackendJson["docs/openapi/backend.json"] --&gt; BackendReader["后端规格阅读器"];

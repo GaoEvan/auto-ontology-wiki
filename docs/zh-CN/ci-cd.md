@@ -23,9 +23,9 @@
 
 </details>
 
-本页详细介绍了使用 Auto Ontology 项目的 GitHub 操作实现的连续 Integration/Continuous 交付 (CI/CD) 管道。它涵盖了负责检查、测试、构建和发布系统不同组件的各种工作流程，包括 Python 后端、前端客户端、OpenAPI 规范和 MCP 服务器。它还描述了将 Docker 映像和 Helm Chart发布到 `nvcr.io` 的暂存和发布工作流程。
+本页详细介绍了Auto Ontology 项目使用 GitHub Actions 实现的持续集成与持续交付（CI/CD）流水线。它涵盖了负责检查、测试、构建和发布系统不同组件的各种工作流程，包括 Python 后端、前端客户端、OpenAPI 规范和 MCP 服务器。它还描述了将 Docker 镜像和 Helm Chart 发布到 `nvcr.io` 的预发布和发布工作流。
 
-## GitHub 操作工作流程
+## GitHub Actions 工作流
 
 Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质量、构建工件并促进部署。这些工作流程由特定分支上的`push`和`pull_request`事件或路径变化触发，有些还可以通过`workflow_dispatch`手动触发。
 
@@ -33,7 +33,7 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
 
 `ci-python`工作流程负责Python后端组件的CI，包括`auto_ontology`服务器、`alembic`迁移和`dev_tools`。
 
-**触发器：**
+**触发条件：**
 *   `push` 到 `main` 分支。
 *   当 `auto_ontology/**`、`dev_tools/**`、`alembic/**`、`pyproject.toml`、`uv.lock` 或 `.github/workflows/ci-python.yml` 发生更改时，`pull_request` 到 `main` 分支。 [.github/workflows/ci-python.yml:8-22](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L8-L22)
 
@@ -54,7 +54,7 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
         *   结帐代码。 [.github/workflows/ci-python.yml:68-72](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L68-L72)
         *   设置 Docker Buildx。 [.github/workflows/ci-python.yml:74-75](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L74-L75)
         *   如果 `NGC_API_KEY` 可用，请登录 `nvcr.io` 来拉取基础镜像。 [.github/workflows/ci-python.yml:77-82](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L77-L82)
-        *   使用 `Dockerfile` 在仓库根目录构建 Docker 映像，无需推送。缓存已启用。 [.github/workflows/ci-python.yml:84-94](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L84-L94)
+        *   使用 `Dockerfile` 在仓库根目录构建 Docker 镜像，无需推送。缓存已启用。 [.github/workflows/ci-python.yml:84-94](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L84-L94)
     *   **工具**：`docker/setup-buildx-action@v4`、`docker/login-action@v4`、`docker/build-push-action@v7` [.github/workflows/ci-python.yml:74-94](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L74-L94)
 
 3.  **`tests`**:
@@ -66,8 +66,8 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
         *   安装`uv`。 [.github/workflows/ci-python.yml:133-137](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L133-L137)
         *   使用`uv sync --locked --extra kumo`安装Python依赖项以包含Kumo SDK以进行相关测试。 [.github/workflows/ci-python.yml:141-144](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L141-L144)
         *   使用 `dev_tools.fixtures.seed_fixtures` 的种子夹具数据库（pagila、chinook）。 [.github/workflows/ci-python.yml:147-151](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L147-L151)
-        *   使用`alembic upgrade head`迁移自动本体架构。 [.github/workflows/ci-python.yml:153-154](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L153-L154)
-        *   使用 `dev_tools.fixtures.seed_graph_fixture` 播种确定性图夹具。 [.github/workflows/ci-python.yml:156-160](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L156-L160)
+        *   使用`alembic upgrade head`迁移 Auto Ontology 的数据库模式。 [.github/workflows/ci-python.yml:153-154](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L153-L154)
+        *   使用 `dev_tools.fixtures.seed_graph_fixture` 初始化可复现的图测试夹具。 [.github/workflows/ci-python.yml:156-160](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L156-L160)
         *   运行 `alembic check` 确保数据库架构与 SQLAlchemy 模型匹配。 [.github/workflows/ci-python.yml:164-168](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L164-L168)
         *   运行`pytest auto_ontology dev_tools -q --durations=10`。 [.github/workflows/ci-python.yml:170-173](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L170-L173)
         *   如果依赖测试夹具的测试默默地跳过，则失败，确保所有预期的测试运行。 [.github/workflows/ci-python.yml:175-181](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L175-L181)
@@ -92,7 +92,7 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
 
 `ci-client` 工作流程处理Next.js 前端应用程序的 CI。
 
-**触发器：**
+**触发条件：**
 *   `push` 到 `main` 分支。
 *   当`frontend/**`发生变化时，`pull_request`到`main`分支。 [.github/workflows/ci-client.yml:8-14](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-client.yml#L8-L14)
 
@@ -114,7 +114,7 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
     *   **工具**：`pnpm/action-setup@v4`、`actions/setup-node@v5`、`actions/cache@v5` [.github/workflows/ci-client.yml:30-55](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-client.yml#L30-L55)
 
 2.  **`build_image`**:
-    *   **用途**：为前端应用程序构建 Docker 映像。
+    *   **用途**：为前端应用程序构建 Docker 镜像。
     *   **默认**：将此作业覆盖 `working-directory` 至 `.`。 [.github/workflows/ci-client.yml:71-77](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-client.yml#L71-L77)
     *   **环境变量**：`NGC_API_KEY`是从秘密中浮现出来的。 [.github/workflows/ci-client.yml:78-81](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-client.yml#L78-L81)
     *   **步骤**：
@@ -146,7 +146,7 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
 
 `ci-openapi` 工作流程确保生成的 OpenAPI 规范是最新的并已提交。
 
-**触发器：**
+**触发条件：**
 *   `push` 到 `main` 分支。
 *   当 `frontend/app/api/**`、`frontend/scripts/generate-openapi.ts`、`frontend/lib/openapiSchemas.ts`、`frontend/types/openapi.ts`、`frontend/package.json`、`auto_ontology/**`、`dev_tools/generate_backend_openapi.py`、`docs/openapi/**` 发生更改时，`pull_request` 到`main` 分支，或`mcp/auto_ontology_mcp/auto-ontology-api.json`。 [.github/workflows/ci-openapi.yml:8-26](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-openapi.yml#L8-L26)
 
@@ -192,7 +192,7 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
 
 `ci-mcp` 工作流程重点关注 Auto Ontology MCP 服务器的 CI。
 
-**触发器：**
+**触发条件：**
 *   `push` 到 `main` 分支。
 *   当`mcp/**`或`.github/workflows/ci-mcp.yml`发生变化时，`pull_request`到`main`分支。 [.github/workflows/ci-mcp.yml:11-19](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-mcp.yml#L11-L19)
 
@@ -240,15 +240,15 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
 源码出处：
 - [.github/workflows/ci-mcp.yml](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-mcp.yml)
 
-### 暂存发布工作流程
+### 预发布工作流程
 
-这些工作流程负责构建 Docker 映像和 Helm Chart并将其发布到 `nvcr.io/nvstaging/gsf` 以用于临时环境。它们通常在`push`到`main`或`feat/astra-nightly-deploy`分支上触发，或者通过`workflow_dispatch`手动触发。
+这些工作流程负责构建 Docker 镜像和 Helm Chart 并将其发布到 `nvcr.io/nvstaging/gsf` 以用于临时环境。它们通常在`push`到`main`或`feat/astra-nightly-deploy`分支上触发，或者通过`workflow_dispatch`手动触发。
 
 #### `staging-publish-image.yml`
 
 发布 Auto Ontology FastAPI/ingestion 应用 Docker 镜像。
 
-**触发器：**
+**触发条件：**
 *   `workflow_dispatch`（带有可选`tag`输入的手动触发）。 [.github/workflows/staging-publish-image.yml:17-21](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-image.yml#L17-L21)
 *   当`auto_ontology/**`、`pyproject.toml`、`uv.lock`、`Dockerfile`或`.github/workflows/staging-publish-image.yml`发生变化时，`push`到`main`或`feat/astra-nightly-deploy`分支。 [.github/workflows/staging-publish-image.yml:22-29](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-image.yml#L22-L29)
 
@@ -272,13 +272,13 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
 
 发布 Auto Ontology Next.js 前端 Docker 镜像。
 
-**触发器：**
+**触发条件：**
 *   `workflow_dispatch`（手动触发，带有可选的`tag`输入）。 [.github/workflows/staging-publish-frontend.yml:17-21](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-frontend.yml#L17-L21)
 *   当`frontend/**`或`.github/workflows/staging-publish-frontend.yml`发生变化时，`push`到`main`或`feat/astra-nightly-deploy`分支。 [.github/workflows/staging-publish-frontend.yml:22-26](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-frontend.yml#L22-L26)
 
 **环境变量**：
 *   `IMAGE`: `nvcr.io/nvstaging/gsf/auto-ontology-frontend`. [.github/workflows/staging-publish-frontend.yml:28-31](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-frontend.yml#L28-L31)
-*   `PYTHON_API_URL`：`http://auto-ontology:3001`（烘焙为Next.js重写）。 [.github/workflows/staging-publish-frontend.yml:33-35](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-frontend.yml#L33-L35)
+*   `PYTHON_API_URL`：`http://auto-ontology:3001`（在构建时写入 Next.js 的 URL 重写配置）。 [.github/workflows/staging-publish-frontend.yml:33-35](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-frontend.yml#L33-L35)
 
 **工作：`publish-frontend`**：
 *   **目的**：构建`linux/amd64`前端图像并将其推送到`nvcr.io`。
@@ -291,7 +291,7 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
 
 发布Auto Ontology MCP服务器Docker镜像。
 
-**触发器：**
+**触发条件：**
 *   `workflow_dispatch`（手动触发，带有可选的`tag`输入）。 [.github/workflows/staging-publish-mcp.yml:12-16](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-mcp.yml#L12-L16)
 *   当`mcp/**`或`.github/workflows/staging-publish-mcp.yml`发生变化时，`push`到`main`或`feat/astra-nightly-deploy`分支。 [.github/workflows/staging-publish-mcp.yml:17-21](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-mcp.yml#L17-L21)
 
@@ -299,7 +299,7 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
 
 **工作：`publish-mcp`**：
 *   **目的**：构建`linux/amd64` MCP 镜像并将其推送到`nvcr.io`。
-*   **步骤**：与其他暂存发布工作流程类似，但使用`mcp/Dockerfile`和`context: ./mcp`。 [.github/workflows/staging-publish-mcp.yml:27-84](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-mcp.yml#L27-L84)
+*   **步骤**：与其他预发布工作流程类似，但使用`mcp/Dockerfile`和`context: ./mcp`。 [.github/workflows/staging-publish-mcp.yml:27-84](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-mcp.yml#L27-L84)
 
 源码出处：
 - [.github/workflows/staging-publish-mcp.yml](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-mcp.yml)
@@ -307,9 +307,9 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
 
 #### `staging-publish-chart.yml`
 
-将 Auto Ontology Helm Chart发布为 OCI 工件。
+将 Auto Ontology Helm Chart 发布为 OCI 工件。
 
-**触发器：**
+**触发条件：**
 *   `workflow_dispatch`（手动触发，带有可选的`version`输入）。 [.github/workflows/staging-publish-chart.yml:13-17](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-chart.yml#L13-L17)
 *   当`helm/auto-ontology/**`发生变化时，`push`到`main`分支。 [.github/workflows/staging-publish-chart.yml:18-21](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-chart.yml#L18-L21)
 
@@ -342,7 +342,7 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
 
 </details>
 
-**图：暂存发布工作流程概述**
+**图：预发布工作流程概述**
 源码出处：
 - [.github/workflows/staging-publish-image.yml](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-image.yml)
 - [.github/workflows/staging-publish-frontend.yml](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-frontend.yml)
@@ -357,9 +357,9 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
 
 `release-docker.yml` 工作流程跨多个架构（`linux/amd64`、`linux/arm64`）为后端、前端和 MCP 组件构建生产发布映像。
 
-**触发器：**
+**触发条件：**
 *   `workflow_dispatch` 具有版本覆盖、源参考、目标注册表、试运行模式和标签覆盖保护选项。 [.github/workflows/release-docker.yml:20-47](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/release-docker.yml#L20-L47)
-*   `workflow_call` 用于通过父发布管道进行编排。 [.github/workflows/release-docker.yml:49-78](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/release-docker.yml#L49-L78)
+*   `workflow_call` 用于通过上层发布流程进行编排。 [.github/workflows/release-docker.yml:49-78](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/release-docker.yml#L49-L78)
 
 **工作：**
 
@@ -377,6 +377,6 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
 源码出处：
 - [.github/workflows/release-docker.yml](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/release-docker.yml)
 
-### 复合动作
+### 复合操作
 
 该项目将可重用的步骤序列封装成复合操作（例如 `.github/actions/setup-docker-buildx/action.yml` [.github/workflows/release-docker.yml:144-148](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/release-docker.yml#L144-L148)、`determine-release-version` [.github/workflows/release-docker.yml:101-104](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/release-docker.yml#L101-L104) 和 `docker-login-ngc` [.github/workflows/release-docker.yml:152-155](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/release-docker.yml#L152-L155)），以提高发布和暂存工作流程的一致性并减少重复。

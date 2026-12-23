@@ -54,7 +54,7 @@
 
 ---
 
-## 预测KumoRFM和PQL分析
+## KumoRFM 预测与 PQL 分析
 除了传统的 SQL 分析之外，该平台还支持预测查询语言 (PQL) 分析。 PQL 表达式通过`pqlAnalyses` [frontend/api/pqlAnalyses.ts:28-40](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/pqlAnalyses.ts#L28-L40) 进行管理，并由 PQL 分析服务层（`auto_ontology/server/pql_analyses/service.py`）和数据访问层（`auto_ontology/dal/pql_analyses.py`）进行处理。
 
 这些分析利用供应的 `kumorfm` 机器学习和图形预测轮 (`vendor/wheels/kumorfm-2.29.0-...whl`) 来执行预测关系特征建模查询。
@@ -77,6 +77,6 @@
 ---
 
 ## 图表生成和可视化
-查询和分析结果在前端界面中转化为可视化图表。渲染管道使用专门的 UI 组件（例如 `SqlBlock` 和 `SqlEditor` [frontend/components/analysisPage/AnalysisView.tsx:20](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/analysisPage/AnalysisView.tsx#L20)）来检查和渲染结构化表格输出或图形表示，具体取决于后端端点返回的执行负载。
+查询和分析结果在前端界面中转化为可视化图表。渲染流程使用专门的 UI 组件（例如 `SqlBlock` 和 `SqlEditor` [frontend/components/analysisPage/AnalysisView.tsx:20](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/analysisPage/AnalysisView.tsx#L20)）来检查和渲染结构化表格输出或图形表示，具体取决于后端端点返回的执行负载。
 
 源码出处： [frontend/components/analysisPage/AnalysisView.tsx:1-186](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/analysisPage/AnalysisView.tsx#L1-L186)

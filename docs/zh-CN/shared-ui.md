@@ -84,7 +84,7 @@
 
 `Size` 枚举指定按钮尺寸：`SMALL`、`REGULAR` 和 `LARGE`。这些大小映射到 `sizeClasses` [frontend/common/Button/Button.tsx:34-38](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/Button/Button.tsx#L34-L38) 中的特定高度和字体大小类别。
 
-### 道具
+### 属性（Props）
 
 `ButtonProps`类型 [frontend/common/Button/Button.tsx:59-69](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/Button/Button.tsx#L59-L69)允许自定义按钮的外观和行为，包括：
 - `theme`：视觉风格（e.g.、`ButtonTheme.Primary`）。
@@ -126,7 +126,7 @@
 - [frontend/components/apiTokensPage/ApiTokensView.tsx:125-197](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/apiTokensPage/ApiTokensView.tsx#L125-L197)
 - [frontend/common/modal/DataDetailsModal.tsx:123-175](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/modal/DataDetailsModal.tsx#L123-L175)
 
-## 莫代尔
+## 模态对话框
 
 该应用程序使用 `Modal`、`ConfirmModal` 以及专门的组合包装器（如 `ModalCreateNewItem` [frontend/common/modal/ModalCreateNewItem.tsx:31-42](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/modal/ModalCreateNewItem.tsx#L31-L42)、`DataDetailsModal` [frontend/common/modal/DataDetailsModal.tsx:46-46](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/modal/DataDetailsModal.tsx#L46) 和 `SqlAttributesModal` [frontend/common/modal/SqlAttributesModal.tsx:47-47](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/modal/SqlAttributesModal.tsx#L47)）来显示覆盖对话框。
 
@@ -141,12 +141,12 @@
 
 </details>
 
-**图：模态组件架构**
+**图：模态对话框组件架构**
 
-### `Modal` 和特殊情态动词
+### `Modal` 与专用对话框
 - `ModalCreateNewItem`：包裹`Modal`，以提供带有主要和可选辅助操作按钮 (`secondaryAction`) [frontend/common/modal/ModalCreateNewItem.tsx:31-85](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/modal/ModalCreateNewItem.tsx#L31-L85) 的结构化表单。
 - `DataDetailsModal`：获取并显示与目标表或视图 [frontend/common/modal/DataDetailsModal.tsx:46-217](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/modal/DataDetailsModal.tsx#L46-L217)关联的表格数据或queries/terms。
-- `SqlAttributesModal`：利用`useInfiniteList`和`InfiniteScroll`在模态布局 [frontend/common/modal/SqlAttributesModal.tsx:47-138](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/modal/SqlAttributesModal.tsx#L47-L138)中呈现特定术语的SQL属性。
+- `SqlAttributesModal`：利用`useInfiniteList`和`InfiniteScroll`在模态对话框布局 [frontend/common/modal/SqlAttributesModal.tsx:47-138](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/modal/SqlAttributesModal.tsx#L47-L138)中呈现特定术语的SQL属性。
 
 源码出处：
 - [frontend/common/modal/ModalCreateNewItem.tsx:1-85](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/modal/ModalCreateNewItem.tsx#L1-L85)
@@ -215,7 +215,7 @@
 
 `EmptyState` 组件 [frontend/common/EmptyState/EmptyState.tsx:67-121](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/EmptyState/EmptyState.tsx#L67-L121) 用于在没有数据可显示或某个部分为空时通知用户。它提供了清晰的视觉消息，并且可以包括可选的操作按钮。
 
-### 变种
+### 变体
 
 `EmptyStateVariant`枚举为空状态定义了不同的视觉样式，例如`Dashed`、`Borderless`、`Inline`和`Welcome`[frontend/common/EmptyState/EmptyState.tsx:39-65](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/EmptyState/EmptyState.tsx#L39-L65)。
 
@@ -227,7 +227,7 @@
 - [frontend/common/EmptyState/EmptyState.tsx:1-121](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/EmptyState/EmptyState.tsx#L1-L121)
 - [frontend/components/chatPage/SemanticNotReady.tsx:1-24](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/chatPage/SemanticNotReady.tsx#L1-L24)
 
-## 吐司
+## Toast 提示
 
 `Toast` 组件向用户提供瞬态、无中断的消息（e.g.、模型导出或 API 令牌管理等异步操作后的成功或错误通知）[frontend/app/settings/import-export/ImportExportView.tsx:16](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/settings/import-export/ImportExportView.tsx#L16)。
 

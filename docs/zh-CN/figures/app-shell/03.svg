@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-app-shell-03" width="1135" class="flowchart" viewBox="-20 -9 1134.609375 608.2000122070312" role="img" height="609" aria-labelledby="fig-app-shell-03-title"><title id="fig-app-shell-03-title">3. TanStack查询预取和水化</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-app-shell-03" width="1135" class="flowchart" viewBox="-20 -9 1134.609375 608.2000122070312" role="img" height="609" aria-labelledby="fig-app-shell-03-title"><title id="fig-app-shell-03-title">3. TanStack Query：预取与客户端缓存恢复</title><metadata xml:space="preserve">graph TD
     PrefetchFunction["prefetchSharedData(userId)"] --&gt; InitClient["新QueryClient()"]
     InitClient --&gt; PrefetchTags["queryClient.prefetchQuery(tagQueries.vocabulary())"]
     InitClient --&gt; PrefetchZones["queryClient.prefetchQuery(zoneQueries.list(userId))"]

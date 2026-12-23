@@ -30,7 +30,7 @@
 
 ## Next.js 路由处理程序与 OpenAPI 生成
 
-Next.js前端在`frontend/app/api/`[docs/openapi/README.md:15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L15)下公开公共API表面。这些处理程序管理对话、首字母缩略词、标签、SQL 属性、配置、分析和模型 import/export. 合约使用 `frontend/scripts/generate-openapi.ts` [docs/openapi/README.md:39](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L39) 编译为 `docs/openapi/auto-ontology-api.json` [docs/openapi/README.md:15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L15) 的 OpenAPI 规范。
+Next.js前端在`frontend/app/api/`[docs/openapi/README.md:15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L15)下提供公开 API。这些处理程序管理对话、缩略语、标签、SQL 属性、配置、分析和模型 import/export. 合约使用 `frontend/scripts/generate-openapi.ts` [docs/openapi/README.md:39](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L39) 编译为 `docs/openapi/auto-ontology-api.json` [docs/openapi/README.md:15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L15) 的 OpenAPI 规范。
 
 代理端点将请求转发到FastAPI并合并来自`docs/openapi/backend.json`[docs/openapi/README.md:42-44](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L42-L44)的模式。前端原生路由和自定义上游处理程序在共同定位的`app/api/**/openapi.ts`文件 [docs/openapi/README.md:45-50](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L45-L50)中定义Zod模式，依赖于`frontend/lib/openapiSchemas.ts`[frontend/lib/openapiSchemas.ts:6-18](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/openapiSchemas.ts#L6-L18)中定义的原语。
 
@@ -44,7 +44,7 @@ Next.js前端在`frontend/app/api/`[docs/openapi/README.md:15](https://github.co
 
 ## 身份验证、授权与单点登录
 
-身份验证和授权使用“Better Auth”进行会话管理和权限强制执行。代理中间件拦截流量，应用基于用户角色和API/bearer令牌的访问控制矩阵。 OAuth 提供程序流程、SSO 发现 (`/api/sso-discovery`) 和用户解析都集成到应用程序 shell 中。
+应用使用 Better Auth 管理会话并执行访问控制。代理中间件拦截流量，应用基于用户角色和 API 令牌或 Bearer 令牌的访问控制矩阵。 OAuth 授权流程、SSO 发现 (`/api/sso-discovery`) 和用户解析都集成到应用外壳中。
 
 操作通过`x-auto-ontology-permissions`记录所需的权限，并通过`x-auto-ontology-proxied`[docs/openapi/README.md:28-33](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L28-L33)记录代理状态。 `ApiToken` 安全方案处理基于令牌的访问 [docs/openapi/auto-ontology-api.json:9-11](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/auto-ontology-api.json#L9-L11)。
 
@@ -66,14 +66,14 @@ MCP 服务端点通过 Helm Chart值 [helm/auto-ontology/values.yaml:81-82](http
 源码出处：
 - [helm/auto-ontology/values.yaml:81-82](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/helm/auto-ontology/values.yaml#L81-L82)
 
-### API 表面概述
+### API 接口概览
 
-<p><a href="./figures/api-and-integrations/01.svg?raw=1"><img src="./figures/api-and-integrations/01.svg" alt="API 表面概述（链接到原图）" width="590"></a></p>
+<p><a href="./figures/api-and-integrations/01.svg?raw=1"><img src="./figures/api-and-integrations/01.svg" alt="API 接口概览（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/api-and-integrations/01.svg?raw=1"><img src="./figures/api-and-integrations/01.svg" alt="API 表面概述" width="733"></a></p>
+<p><a href="./figures/api-and-integrations/01.svg?raw=1"><img src="./figures/api-and-integrations/01.svg" alt="API 接口概览" width="733"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/api-and-integrations/01.svg?raw=1)
 
@@ -101,16 +101,16 @@ MCP 服务端点通过 Helm Chart值 [helm/auto-ontology/values.yaml:81-82](http
 - [docs/openapi/README.md:13-59](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L13-L59)
 - [.github/workflows/publish-api-docs.yml](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/publish-api-docs.yml)
 
-### DAL 表面
+### DAL 公开接口
 
 数据访问层（DAL）公开`auto_ontology/dal/tests/dal_surface.json`[auto_ontology/dal/tests/dal_surface.json](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tests/dal_surface.json)中记录的编程入口点，为内部后端消费者建立函数签名契约。
 
-<p><a href="./figures/api-and-integrations/03.svg?raw=1"><img src="./figures/api-and-integrations/03.svg" alt="DAL 表面（链接到原图）" width="590"></a></p>
+<p><a href="./figures/api-and-integrations/03.svg?raw=1"><img src="./figures/api-and-integrations/03.svg" alt="DAL 公开接口（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/api-and-integrations/03.svg?raw=1"><img src="./figures/api-and-integrations/03.svg" alt="DAL 表面" width="694"></a></p>
+<p><a href="./figures/api-and-integrations/03.svg?raw=1"><img src="./figures/api-and-integrations/03.svg" alt="DAL 公开接口" width="694"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/api-and-integrations/03.svg?raw=1)
 

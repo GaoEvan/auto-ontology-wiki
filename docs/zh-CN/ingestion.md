@@ -57,7 +57,7 @@
 
 ---
 
-## 2. 元数据提取和摄取管道
+## 2. 元数据提取与摄取流程
 
 核心摄取编排器`run_ingest()`为给定的`SQLDatabase`连接器 [auto_ontology/ingestion_service/ingest.py:97-114](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/ingestion_service/ingest.py#L97-L114)执行元数据提取、向量嵌入和持久化。
 
@@ -111,7 +111,7 @@
 
 *图3：语义调度器执行流程和规则重新应用协调。*
 
-### 启动协调和节奏
+### 启动协调与调度频率
 * **启动依赖**：`SemanticScheduler`接受指向`DataScheduler`[auto_ontology/ingestion_service/semantic_scheduler.py:84-94](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/ingestion_service/semantic_scheduler.py#L84-L94)的`depends_on`参数。启动时，语义编译器等待初始元数据摄取过程完成，从而防止语义编译尝试针对空目录 [auto_ontology/ingestion_service/semantic_scheduler.py:25-32](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/ingestion_service/semantic_scheduler.py#L25-L32)运行的竞争条件。
 * **节奏**：以 24 小时间隔执行一次，从上一次运行 [auto_ontology/ingestion_service/semantic_scheduler.py:58-60](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/ingestion_service/semantic_scheduler.py#L58-L60) 的*完成*开始测量。手动 API 触发器会重置此计时器 [auto_ontology/ingestion_service/semantic_scheduler.py:5-10](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/ingestion_service/semantic_scheduler.py#L5-L10)。
 * **实时配置检查**：两个调度程序都会在每次传递时重新评估功能标志（e.g.、`is_semantic_compilation_enabled()`），以立即尊重管理切换，而无需重新启动容器 [auto_ontology/ingestion_service/semantic_scheduler.py:11-15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/ingestion_service/semantic_scheduler.py#L11-L15)。规则重放通过`replay_rules_in_thread()`[auto_ontology/ingestion_service/rules.py:51-58](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/ingestion_service/rules.py#L51-L58)异步执行。

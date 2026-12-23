@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-terms-and-attributes-01" width="889" class="flowchart" viewBox="-20 -31 888.6953125 582" role="img" height="582" aria-labelledby="fig-terms-and-attributes-01-title"><title id="fig-terms-and-attributes-01-title">部分种类和接口</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-terms-and-attributes-01" width="889" class="flowchart" viewBox="-20 -31 888.6953125 582" role="img" height="582" aria-labelledby="fig-terms-and-attributes-01-title"><title id="fig-terms-and-attributes-01-title">区块类型与接口</title><metadata xml:space="preserve">graph TD
     subgraph "NaturalLanguageSpace"
         A["TermDetailsPage"]
         B["DescriptionCard"]

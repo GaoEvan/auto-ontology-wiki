@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-app-shell-05" width="968" class="flowchart" viewBox="-20 -9 967.083984375 1598.6156005859375" role="img" height="1599" aria-labelledby="fig-app-shell-05-title"><title id="fig-app-shell-05-title">useInfiniteList 分页请求、去重与状态合并</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-app-shell-05" width="968" class="flowchart" viewBox="-20 -9 967.083984375 1598.6156005859375" role="img" height="1599" aria-labelledby="fig-app-shell-05-title"><title id="fig-app-shell-05-title">useInfiniteList 分页响应处理</title><metadata xml:space="preserve">graph TD
     HookCall["useInfiniteList（fetchPage，选项）"] --&gt; InitState["初始化EMPTY_STATE"]
     HookCall --&gt; LoadTrigger["loadMore() 或 reload() 调用"]
 

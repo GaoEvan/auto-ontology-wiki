@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-operations-03" width="1418" class="flowchart" viewBox="-20 -31 1417.421875 840.9718627929688" role="img" height="841" aria-labelledby="fig-operations-03-title"><title id="fig-operations-03-title">分阶段部署架构</title><metadata xml:space="preserve">flowchart LR
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-operations-03" width="1418" class="flowchart" viewBox="-20 -31 1417.421875 840.9718627929688" role="img" height="841" aria-labelledby="fig-operations-03-title"><title id="fig-operations-03-title">预发布环境部署架构</title><metadata xml:space="preserve">flowchart LR
   subgraph GitHub["GitHub - NVIDIA/auto-ontology（源+构建）"]
     A[staging-publish-image.yml&lt;br/&gt;backend/ingestion image]
     F[staging-publish-frontend.yml&lt;br/&gt;frontend image]

@@ -68,14 +68,14 @@ FastAPI服务器初始化路由模块，将中间件应用于事务边界，通�
 | 域模块 | 路由器文件路径 | 核心运营与目的 |
 | --- | --- | --- |
 | **标签** | `auto_ontology/server/tags/router.py` | 标签的 CRUD (`/tags`)、列出标签目标 (`/tags/{tag_id}/targets`)、受保护的标签检查 (`PII`) [auto_ontology/server/tags/router.py:53-132](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/tags/router.py#L53-L132)。 |
-| **型号互换** | `auto_ontology/server/model_interchange/router.py` | Native Auto Ontology 和 Apache Ossie YAML 模型导入 (`/model/import`) 和导出 (`/model/export`) [auto_ontology/server/model_interchange/router.py:31-103](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/model_interchange/router.py#L31-L103)。 |
+| **模型交换** | `auto_ontology/server/model_interchange/router.py` | Auto Ontology 原生格式和 Apache Ossie 格式的 YAML 模型导入 (`/model/import`) 和导出 (`/model/export`) [auto_ontology/server/model_interchange/router.py:31-103](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/model_interchange/router.py#L31-L103)。 |
 | **搜索** | `auto_ontology/server/search/router.py` | 全局搜索（`/search/global-search`）、排名、标记匹配和同义词救援 [auto_ontology/server/search/service.py:5-70](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/search/service.py#L5-L70)。 |
 | **规则** | `auto_ontology/server/rules/router.py` | 规则创建、重播搜索查询以生成目标以及基于规则的自动标记 [auto_ontology/server/rules/service.py:5-37](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/rules/service.py#L5-L37)。 |
-| **聊天** | `auto_ontology/server/chat/router.py` | SSE 流式聊天界面、意图处理和LangGraph管道执行 [auto_ontology/server/chat/router.py:5-70](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/chat/router.py#L5-L70)。 |
+| **聊天** | `auto_ontology/server/chat/router.py` | SSE 流式聊天界面、意图处理和 LangGraph 流程执行 [auto_ontology/server/chat/router.py:5-70](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/chat/router.py#L5-L70)。 |
 | **数据源** | `auto_ontology/server/datasources/router.py` | 连接器注册、连接测试和架构同步 [auto_ontology/server/chat/router.py:87-88](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/chat/router.py#L87-L88)。 |
-| **条款和属性** | `auto_ontology/server/terms/router.py` | 术语定义、column/SQL属性、认证管理和语义链接 [auto_ontology/server/responses.py:26-64](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/responses.py#L26-L64)。 |
+| **术语与属性** | `auto_ontology/server/terms/router.py` | 术语定义、列属性与 SQL 属性、认证管理和语义链接 [auto_ontology/server/responses.py:26-64](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/responses.py#L26-L64)。 |
 | **区域** | `auto_ontology/server/zones/router.py` | 区域配置和硬授权安全边界 [auto_ontology/server/responses.py:53-64](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/responses.py#L53-L64)。 |
-| **探索** | `auto_ontology/server/exploration/router.py` | Sigma.js兼容图探索、路径跳跃、节点expansion/grafting[auto_ontology/server/responses.py:28-52](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/responses.py#L28-L52)。 |
+| **探索** | `auto_ontology/server/exploration/router.py` | 兼容 Sigma.js 的图探索、路径跳转、节点扩展与接入[auto_ontology/server/responses.py:28-52](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/responses.py#L28-L52)。 |
 | **分析** | `auto_ontology/server/custom_analyses/router.py`, `pql_analyses/router.py` | 自定义 SQL 分析和预测 KumoRFM/PQL 模型计算 [auto_ontology/server/responses.py:30-49](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/responses.py#L30-L49)。 |
 
 源码出处： [auto_ontology/server/tags/router.py:1-30](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/tags/router.py#L1-L30), [auto_ontology/server/model_interchange/router.py:1-25](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/model_interchange/router.py#L1-L25), [auto_ontology/dal/search.py:1-60](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/search.py#L1-L60), [auto_ontology/server/responses.py:5-64](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/responses.py#L5-L64)
@@ -109,7 +109,7 @@ FastAPI服务器初始化路由模块，将中间件应用于事务边界，通�
 
 ---
 
-## 响应模型、分页和身份标头
+## 响应模型、分页和身份请求头
 
 ### 分页标准
 使用 FastAPI `Query` 定义 [auto_ontology/server/tags/router.py:19-25](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/tags/router.py#L19-L25):
@@ -129,14 +129,14 @@ def list_tags(
 ```
 *（来源：`auto_ontology/server/tags/router.py`）*
 
-### 身份标头和审核日志记录
-变异请求（例如创建标签或模型）从网关身份标头读取作者身份，而不是信任未经验证的请求正文字段。这可确保由 Next.js 前端代理或 Better Auth 处理的经过身份验证的会话正确归因于审核日志 [auto_ontology/server/tags/router.py:165-172](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/tags/router.py#L165-L172)。
+### 身份请求头和审核日志记录
+写入请求（例如创建标签或模型）从网关身份请求头读取操作人身份，而不是信任未经验证的请求正文字段。这可确保由 Next.js 前端代理或 Better Auth 处理的经过身份验证的会话在审计日志中正确记录操作人 [auto_ontology/server/tags/router.py:165-172](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/tags/router.py#L165-L172)。
 
 源码出处： [auto_ontology/server/tags/router.py:15-24](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/tags/router.py#L15-L24), [auto_ontology/server/tags/router.py:163-172](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/tags/router.py#L163-L172)
 
 ---
 
-## 型号交换路由器和服务
+## 模型交换路由器和服务
 
 模型交换模块（`auto_ontology/server/model_interchange/router.py`和`service.py`）处理原生Auto Ontology和Apache Ossie格式 [auto_ontology/server/model_interchange/router.py:1-25](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/model_interchange/router.py#L1-L25)`的YAML序列化和反序列化。
 
@@ -153,7 +153,7 @@ def list_tags(
 
 *图 3：说明从 HTTP 请求到 YAML 文件响应的模型导出数据流的序列图。*
 
-### 模型互换中的错误处理
+### 模型交换中的错误处理
 模型交换路由器将序列化、转换和验证异常包装到结构化 HTTP 响应中：
 - `UnknownDatabaseIdsError`：映射到 HTTP `422 Unprocessable Entity` [auto_ontology/server/model_interchange/router.py:45-46](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/model_interchange/router.py#L45-L46)`。
 - `AutoOntologyConversionError`：当模型由于不兼容的指标名称重复或多表术语映射 [auto_ontology/server/model_interchange/router.py:47-51](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/model_interchange/router.py#L47-L51)`而无法表示为 Apache Ossie YAML 时引发。

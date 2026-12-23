@@ -25,9 +25,9 @@
 
 </details>
 
-本页详细介绍了 Auto Ontology 代码库中采用的依赖管理和打包策略。它涵盖使用 `uv` 和 `pyproject.toml` 的 Python 依赖项管理、使用 `pnpm` 工作区的 Node.js 依赖项管理、用于数据库架构管理的 Prisma 配置、通过 `frontend/Dockerfile` 的容器构建隔离以及通过第三方通知实现的合规性。
+本页详细介绍了 Auto Ontology 代码库中采用的依赖管理和打包策略。它涵盖使用 `uv` 和 `pyproject.toml` 的 Python 依赖项管理、使用 `pnpm` 工作区的 Node.js 依赖项管理、用于数据库模式管理的 Prisma 配置、通过 `frontend/Dockerfile` 的容器构建隔离以及通过第三方通知实现的合规性。
 
-## 使用 `uv`
+## 使用 `uv` 管理 Python 依赖
 
 进行 Python 依赖管理
 
@@ -61,7 +61,7 @@ Auto Ontology仓库中的Python项目，特别是`auto-ontology-server`和`auto-
 - [pyproject.toml:86-100](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/pyproject.toml#L86-L100)
 - [uv.lock:1-17](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/uv.lock#L1-L17)
 
-## Node.js `pnpm` 工作空间
+## 使用 `pnpm` 工作区管理 Node.js 依赖
 
 的依赖管理
 
@@ -71,7 +71,7 @@ Auto Ontology仓库中的Python项目，特别是`auto-ontology-server`和`auto-
 
 依赖项通过 `frontend/pnpm-lock.yaml` 锁定并在 `frontend/package.json` 中声明，它指定了 `next`、`react`、`@prisma/client` 和各种 Better Auth 模块 [frontend/package.json:19-43](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/package.json#L19-L43) 等依赖项。
 
-## 数据库架构管理和 Prisma 配置
+## 数据库模式管理和 Prisma 配置
 
 前端通过 Prisma 与 PostgreSQL 交互。配置在`frontend/prisma.config.ts`中管理，它使用`dotenv`[frontend/prisma.config.ts:5-8](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/prisma.config.ts#L5-L8)加载环境变量并构造数据库连接字符串 [frontend/prisma.config.ts:10-27](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/prisma.config.ts#L10-L27)。
 
@@ -100,7 +100,7 @@ Auto Ontology仓库中的Python项目，特别是`auto-ontology-server`和`auto-
 
 ## 容器打包与依赖隔离
 
-前端应用程序的容器映像是使用 `frontend/Dockerfile` [frontend/Dockerfile:1-146](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/Dockerfile#L1-L146) 中的多阶段构建构建的。
+前端应用程序的容器镜像是使用 `frontend/Dockerfile` [frontend/Dockerfile:1-146](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/Dockerfile#L1-L146) 中的多阶段构建构建的。
 
 构建管道将关注点分为多个阶段：
 1.  `base-node`：在 NVIDIA Ubuntu 基础映像 [frontend/Dockerfile:28-40](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/Dockerfile#L28-L40) 上安装 Node.js。

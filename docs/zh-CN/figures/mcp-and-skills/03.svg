@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-mcp-and-skills-03" width="814" class="flowchart" viewBox="-20 -31 813.3359375 556.5999755859375" role="img" height="557" aria-labelledby="fig-mcp-and-skills-03-title"><title id="fig-mcp-and-skills-03-title">精心设计的工具表面</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-mcp-and-skills-03" width="814" class="flowchart" viewBox="-20 -31 813.3359375 556.5999755859375" role="img" height="557" aria-labelledby="fig-mcp-and-skills-03-title"><title id="fig-mcp-and-skills-03-title">MCP 对外提供的工具</title><metadata xml:space="preserve">graph TD
     subgraph "SemanticLayerDiscovery"
         NL_DT["UserQuestion: describe_table"]
         NL_GT["UserQuestion: get_term_columns"]

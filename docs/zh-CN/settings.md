@@ -49,7 +49,7 @@
 
 </details>
 
-本页面详细介绍了 Auto Ontology Next.js 前端应用程序 [frontend/components/settings/SettingsNav.tsx:59](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/settings/SettingsNav.tsx#L59) 中可用的设置导航和管理面板。这些面板允许管理员配置数据连接、管理区域、标签、规则、PII 检测、语义编译参数、代理设置、用户、SSO 选项和模型 import/export 操作。
+本页面详细介绍了 Auto Ontology Next.js 前端应用程序 [frontend/components/settings/SettingsNav.tsx:59](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/settings/SettingsNav.tsx#L59) 中可用的设置导航和管理面板。这些面板允许管理员配置数据连接、管理区域、标签、规则、PII 检测、语义编译参数、智能体设置、用户、SSO 选项和模型导入与导出。
 
 ## 设置导航
 
@@ -81,7 +81,7 @@
 
 连接面板允许管理员将数据存储连接到平台。 `ConnectionType` [frontend/enums/connection.ts:6-15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/enums/connection.ts#L6-L15) 中列举了支持的数据库连接类型，`ConnectionParams` [frontend/types/connection.ts:91-98](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/connection.ts#L91-L98) 中定义了结构化连接参数。
 
-`ConnectionsView` 组件 [frontend/components/connectionsPage/ConnectionsView.tsx:28-212](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/connectionsPage/ConnectionsView.tsx#L28-L212) 通过 TanStack 查询获取连接，并处理创建、编辑、删除和 SSO 联合切换 [frontend/components/connectionsPage/ConnectionsView.tsx:73-101](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/connectionsPage/ConnectionsView.tsx#L73-L101)。
+`ConnectionsView` 组件 [frontend/components/connectionsPage/ConnectionsView.tsx:28-212](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/connectionsPage/ConnectionsView.tsx#L28-L212) 通过 TanStack Query 获取连接，并处理创建、编辑、删除和 SSO 联合切换 [frontend/components/connectionsPage/ConnectionsView.tsx:73-101](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/connectionsPage/ConnectionsView.tsx#L73-L101)。
 
 ### 连接管理流程
 
@@ -163,9 +163,9 @@ PII 设置面板提供切换控件，用于跨目录属性自动检测个人身�
 - `frontend/app/settings/semantic-compilation/page.tsx`
 - [frontend/api/settings.ts:69-88](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/settings.ts#L69-L88)
 
-## 代理设置
+## 智能体设置
 
-代理设置面板控制实例范围的自然语言查询执行参数，例如用于结果图表的`visualizationApi`切换 [frontend/api/settings.ts:113-119](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/settings.ts#L113-L119)和用于查询超时的`sqlQueryTimeoutApi`[frontend/api/settings.ts:122-128](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/settings.ts#L122-L128)。
+智能体设置面板控制实例范围的自然语言查询执行参数，例如用于结果图表的`visualizationApi`切换 [frontend/api/settings.ts:113-119](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/settings.ts#L113-L119)和用于查询超时的`sqlQueryTimeoutApi`[frontend/api/settings.ts:122-128](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/settings.ts#L122-L128)。
 
 源码出处：
 - `frontend/app/settings/agent-settings/page.tsx`

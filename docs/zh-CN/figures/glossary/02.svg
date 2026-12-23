@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 924 482" id="fig-glossary-02" width="924" height="482" role="img" aria-labelledby="fig-glossary-02-title"><title id="fig-glossary-02-title">SinglePageComposer 分区类型与源码映射</title><metadata xml:space="preserve">graph TD
-    subgraph "前端作曲家部分种类"
+    subgraph "前端页面区块类型"
         ComposerSectionKind_LOADING_PANEL["ComposerSectionKind.LOADING_PANEL"]
         ComposerSectionKind_ZONES_CHIPS["ComposerSectionKind.ZONES_CHIPS"]
         ComposerSectionKind_RELATED_TERMS_CHIPS["ComposerSectionKind.RELATED_TERMS_CHIPS"]

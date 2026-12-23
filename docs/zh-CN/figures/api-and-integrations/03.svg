@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-api-and-integrations-03" width="694" class="flowchart" viewBox="-20 -31 693.4609375 531" role="img" height="531" aria-labelledby="fig-api-and-integrations-03-title"><title id="fig-api-and-integrations-03-title">DAL 表面</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-api-and-integrations-03" width="694" class="flowchart" viewBox="-20 -31 693.4609375 531" role="img" height="531" aria-labelledby="fig-api-and-integrations-03-title"><title id="fig-api-and-integrations-03-title">DAL 公开接口</title><metadata xml:space="preserve">graph TD
     subgraph "代码实体空间"
         DAL_Modules["auto_ontology/dal/*.py"]
         DAL_Surface_JSON["auto_ontology/dal/tests/dal_surface.json"]

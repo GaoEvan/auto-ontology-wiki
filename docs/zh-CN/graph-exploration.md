@@ -39,7 +39,7 @@
 
 ## 目的和范围
 
-图形探索页面在企业数据结构和语义本体上提供了交互式、WebGL加速的可视化层。它使技术用户和数据工程师能够检查表、视图、列、SQL 表达式和语义术语 (`Term`) 之间的结构依赖性。主要实现位于`frontend/components/explorationPage/ExplorationView.tsx`[frontend/components/explorationPage/ExplorationView.tsx](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/ExplorationView.tsx)，它利用`GraphCanvas.tsx`[frontend/components/explorationPage/graph/GraphCanvas.tsx](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/graph/GraphCanvas.tsx)包装的Sigma.js库来管理节点扩展、折叠、悬停检查和多跳语义路径跟踪。
+图探索页面在企业数据结构和语义本体上提供了交互式、WebGL加速的可视化层。它使技术用户和数据工程师能够检查表、视图、列、SQL 表达式和语义术语 (`Term`) 之间的结构依赖性。主要实现位于`frontend/components/explorationPage/ExplorationView.tsx`[frontend/components/explorationPage/ExplorationView.tsx](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/ExplorationView.tsx)，它利用`GraphCanvas.tsx`[frontend/components/explorationPage/graph/GraphCanvas.tsx](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/graph/GraphCanvas.tsx)包装的Sigma.js库来管理节点扩展、折叠、悬停检查和多跳语义路径跟踪。
 
 ---
 
@@ -49,14 +49,14 @@
 
 `ExplorationView.tsx` 中的状态机跟踪图形层（`ExplorationLayer.Data` 与 `ExplorationLayer.Semantic`）、活动扩展、选择过滤器 (`DatabaseFilter.tsx`) 和悬停状态。当用户与节点交互时，应用程序通过粒度端点（e.g.、`getTableExplorationDetails`、`getTermExplorationDetails`）触发增量获取，并使用`GraphController`接口 [frontend/components/explorationPage/ExplorationView.tsx:1-57](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/ExplorationView.tsx#L1-L57)将新节点和边移植到Sigma图实例中。
 
-### 图：自然语言空间到代码实体空间（探索数据管道）
+### 图：自然语言空间到代码实体空间（图探索数据流）
 
-<p><a href="./figures/graph-exploration/01.svg?raw=1"><img src="./figures/graph-exploration/01.svg" alt="图：自然语言空间到代码实体空间（探索数据管道）（链接到原图）" width="590"></a></p>
+<p><a href="./figures/graph-exploration/01.svg?raw=1"><img src="./figures/graph-exploration/01.svg" alt="图：自然语言空间到代码实体空间（图探索数据流）（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/graph-exploration/01.svg?raw=1"><img src="./figures/graph-exploration/01.svg" alt="图：自然语言空间到代码实体空间（探索数据管道）" width="839"></a></p>
+<p><a href="./figures/graph-exploration/01.svg?raw=1"><img src="./figures/graph-exploration/01.svg" alt="图：自然语言空间到代码实体空间（图探索数据流）" width="839"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/graph-exploration/01.svg?raw=1)
 
@@ -77,16 +77,16 @@
 ### 关键渲染类和着色器
 *   **`NodeCircleBorderProgram`**：组合`NodeCircleProgram`和`@sigma/node-border`的`NodeBorderProgram`[frontend/components/explorationPage/graph/GraphCanvas.tsx:52-65](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/graph/GraphCanvas.tsx#L52-L65)。它使用节点的类型强调色 (`NODE_TYPE_ACCENT_COLOR`) 在柔和填充圆盘 (`NODE_TYPE_COLOR_LIGHT` / `NODE_TYPE_COLOR_DARK`) [frontend/components/explorationPage/graph/GraphCanvas.tsx:40-130](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/graph/GraphCanvas.tsx#L40-L130) 上绘制固定像素宽度的轮廓 (`NODE_BORDER_WIDTH = 2`)。
 *   **`NoopNodeProgram`**：替换 Sigma 的默认悬停重绘程序 [frontend/components/explorationPage/graph/GraphCanvas.tsx:80-100](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/graph/GraphCanvas.tsx#L80-L100)。标准 Sigma 行为会重新绘制顶部 WebGL 层上的悬停节点，否则这会掩盖居中的文本标签。 `NoopNodeProgram` 抑制二次绘制以保持字幕连续可见。
-*   **`GraphController`**：公开的句柄为图形突变提供命令式控制，包括`addExpansion`、`collapseExpansion`、`highlightPath`，以及与`ZoomControls.tsx`[frontend/components/explorationPage/graph/ZoomControls.tsx:16-53](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/graph/ZoomControls.tsx#L16-L53)一起管理的相机转换。
+*   **`GraphController`**：公开的句柄为图结构更新提供命令式控制，包括`addExpansion`、`collapseExpansion`、`highlightPath`，以及与`ZoomControls.tsx`[frontend/components/explorationPage/graph/ZoomControls.tsx:16-53](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/graph/ZoomControls.tsx#L16-L53)一起管理的相机转换。
 
-### 图：自然语言空间到代码实体空间（渲染和强制管道）
+### 图：自然语言空间到代码实体空间（渲染与力导向布局）
 
-<p><a href="./figures/graph-exploration/02.svg?raw=1"><img src="./figures/graph-exploration/02.svg" alt="图：自然语言空间到代码实体空间（渲染和强制管道）（链接到原图）" width="590"></a></p>
+<p><a href="./figures/graph-exploration/02.svg?raw=1"><img src="./figures/graph-exploration/02.svg" alt="图：自然语言空间到代码实体空间（渲染与力导向布局）（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/graph-exploration/02.svg?raw=1"><img src="./figures/graph-exploration/02.svg" alt="图：自然语言空间到代码实体空间（渲染和强制管道）" width="878"></a></p>
+<p><a href="./figures/graph-exploration/02.svg?raw=1"><img src="./figures/graph-exploration/02.svg" alt="图：自然语言空间到代码实体空间（渲染与力导向布局）" width="878"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/graph-exploration/02.svg?raw=1)
 
@@ -98,7 +98,7 @@
 
 ---
 
-## 3. 节点扩展、嫁接与限制
+## 3. 节点扩展、接入及其限制
 
 当用户点击探索节点时，`ExplorationView.tsx`根据节点实体类型（Term、Table、Column、ColumnAttribute、Sql、Schema）[frontend/components/explorationPage/ExplorationView.tsx:1-138](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/ExplorationView.tsx#L1-L138)执行特定的扩展策略。
 
@@ -115,7 +115,7 @@
 
 ---
 
-## 4. 悬停卡和活动细节面板
+## 4. 悬浮信息卡与当前节点详情面板
 
 图实体支持两层检查：
 1.  **悬停检查 (`HoverNodeCard.tsx`)**：当光标进入节点的边界半径时立即出现。通过启用 `pointer-events-none` 的屏幕坐标 (`style={{ left: x, top: y }}`) 定位，它可以快速显示元数据、实体类型和关系计数，而不会阻塞图形 pan/zoom 操作。
@@ -127,13 +127,13 @@
 
 ---
 
-## 5. 语义链接路径和瞬态节点嫁接
+## 5. 语义链接路径和临时节点接入
 
 当研究两个语义术语之间的关系时，用户可以通过`expandSemanticConnection`[frontend/components/explorationPage/ExplorationView.tsx:1-69](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/ExplorationView.tsx#L1-L69)检查连接它们的底层数据路径。
 
-### 链接路径分辨率
+### 链接路径解析
 1.  **API检索**：调用`explorationApi.getSemanticLinkPath(termId, otherTermId)`，返回一个`ExplorationLinkPathDto`，其中包含`ExplorationLinkPathHopDto`跳的有序列表（e.g.，`Term -> Table -> Column -> ColumnAttribute -> Term`）[frontend/api/exploration.ts:76-79](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/exploration.ts#L76-L79)，[frontend/types/exploration.ts:141-158](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/exploration.ts#L141-L158)。
-2.  **瞬态嫁接**：中间表、列和属性跳节点在唯一的起源前缀下嫁接到图上：
+2.  **临时节点接入**：中间表、列和属性等路径节点以唯一的来源前缀接入现有图：
     `LINK_PATH_ORIGIN_PREFIX = '__link_path__:'` [frontend/components/explorationPage/ExplorationView.tsx:67-68](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/ExplorationView.tsx#L67-L68) 与 `linkPathOriginId(edgeId)` [frontend/components/explorationPage/ExplorationView.tsx:68](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/ExplorationView.tsx#L68) 组合。
 3.  **图 ID 唯一性**：帮助器`pathNodeGraphId(node)`确保列和属性节点接收不同的前缀（`column:`、`attribute:`），以防止独立表 [frontend/components/explorationPage/ExplorationView.tsx:88-92](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/ExplorationView.tsx#L88-L92)之间发生冲突。
 4.  **路径突出显示**：`controller.highlightPath()`在视觉上强调遍历序列，随后在折叠边缘或重置选择 [frontend/components/explorationPage/ExplorationView.tsx:1-138](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/ExplorationView.tsx#L1-L138)时清除该序列。

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-entity-resolution-02" width="611" class="flowchart" viewBox="-20 -31 610.017578125 1459" role="img" height="1459" aria-labelledby="fig-entity-resolution-02-title"><title id="fig-entity-resolution-02-title">管道数据流：自然语言空间到代码实体空间</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-entity-resolution-02" width="611" class="flowchart" viewBox="-20 -31 610.017578125 1459" role="img" height="1459" aria-labelledby="fig-entity-resolution-02-title"><title id="fig-entity-resolution-02-title">从自然语言输入到代码实体的数据流</title><metadata xml:space="preserve">graph TD
     subgraph "NaturalLanguageSpace"
         A["UserQuestion"] --&gt; B["FollowUpConversationHistory"]
         B --&gt; C["RawEvidenceAndTextPrompts"]

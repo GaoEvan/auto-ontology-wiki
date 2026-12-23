@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-getting-started-01" width="1199" class="flowchart" viewBox="-20 -31 1198.8984375 671" role="img" height="671" aria-labelledby="fig-getting-started-01-title"><title id="fig-getting-started-01-title">本地 Docker 容器与端口拓扑</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-getting-started-01" width="1199" class="flowchart" viewBox="-20 -31 1198.8984375 671" role="img" height="671" aria-labelledby="fig-getting-started-01-title"><title id="fig-getting-started-01-title">容器与端口拓扑</title><metadata xml:space="preserve">graph TD
     subgraph "NaturalLanguageSpace：客户端接口"
       UserBrowser["用户浏览器"] --&gt;|HTTP:3000| FrontendContainer["auto-ontology-frontend"]
     end

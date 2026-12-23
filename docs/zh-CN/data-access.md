@@ -63,7 +63,7 @@
 
 ---
 
-## 2. DAL 模块和公共表面 (`dal_surface.json`)
+## 2. DAL 模块和公开接口 (`dal_surface.json`)
 
 DAL 被划分为专门的功能模块。他们的公共合约通过`auto_ontology/dal/tests/dal_surface.json`正式声明和验证。此 JSON 文档将功能域映射到其导出的 Python 函数、签名和预期返回类型。
 
@@ -102,7 +102,7 @@ DAL 被划分为专门的功能模块。他们的公共合约通过`auto_ontolog
 
 ---
 
-## 3.目录商店架构和关系
+## 3. 目录存储的数据模式与关系
 
 底层数据库模式对多租户企业数据目录进行建模，使用 SQLAlchemy Core (`auto_ontology/dal/schema.py`) 将物理数据库模式映射到逻辑语义层。
 
@@ -128,7 +128,7 @@ DAL 被划分为专门的功能模块。他们的公共合约通过`auto_ontolog
 
 ---
 
-## 4. 蒸馏器迁移和状态演化
+## 4. Alembic 迁移与模式演进
 
 数据库模式版本控制通过 Alembic 进行管理。迁移脚本驻留在`alembic/versions/`下，为架构升级建立严格的历史依赖关系。
 

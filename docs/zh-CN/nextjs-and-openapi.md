@@ -37,15 +37,15 @@
 
 </details>
 
-本页详细介绍了 Auto Ontology 前端中Next.js 路由处理程序的实现，重点关注它们作为公共 API 边缘的角色以及OpenAPI 规范的自动生成。前端的 `frontend/app/api` 目录包含这些处理程序，它们提供各种功能，包括管理对话、首字母缩略词、标签、SQL 属性、配置、分析和模型 import/export. 一个关键方面是用于定义 API 模式的并置 `openapi.ts` 模式和将这些定义合并到全面的 OpenAPI 规范中的 `frontend/scripts/generate-openapi.ts` 脚本。
+本页详细介绍了 Auto Ontology 前端中 Next.js 路由处理程序的实现，重点关注它们作为对外 API 入口的角色以及 OpenAPI 规范的自动生成。前端的 `frontend/app/api` 目录包含这些处理程序，它们提供各种功能，包括管理对话、缩略语、标签、SQL 属性、配置、分析和模型导入与导出。与路由同目录的 `openapi.ts` 文件定义 API 模式，`frontend/scripts/generate-openapi.ts` 脚本将这些定义合并为完整的 OpenAPI 规范。
 
 源码出处：
 - [frontend/scripts/generate-openapi.ts:1-21](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/scripts/generate-openapi.ts#L1-L21)
 - [docs/openapi/README.md:21-24](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L21-L24)
 
-## Next.js 路由处理程序作为公共 API 边缘
+## Next.js 路由处理程序作为对外 API 入口
 
-位于`frontend/app/api/**/route.ts`的Next.js路由处理程序构成了汽车本体的公共API表面。与后端服务直接公开其 API 的传统设置不同，Auto Ontology 中的 Python FastAPI 服务仅限于 ClusterIP，这意味着它们只能在集群内部访问。所有外部 API 请求都通过这些 Next.js 处理程序进行代理。该架构允许前端充当统一网关，在将请求或响应转发到适当的后端服务之前强制执行身份验证、授权并可能转换请求或响应。
+位于`frontend/app/api/**/route.ts`的 Next.js 路由处理程序构成了 Auto Ontology 的公开 API。与后端服务直接公开其 API 的传统设置不同，Auto Ontology 中的 Python FastAPI 服务仅限于 ClusterIP，这意味着它们只能在集群内部访问。所有外部 API 请求都通过这些 Next.js 处理程序进行代理。该架构允许前端充当统一网关，在将请求或响应转发到适当的后端服务之前强制执行身份验证、授权并可能转换请求或响应。
 
 Next.js中基于文件的路由确保API路径是确定性的，直接映射到`frontend/app/api`中的目录结构。例如，`frontend/app/api/conversations/[id]/route.ts`对应于`/api/conversations/{id}`端点。
 
@@ -73,7 +73,7 @@ Next.js 路由处理程序在 `route.ts` 文件中实现为 `export const <HTTP_
 
 #### Prisma 支持的处理程序
 
-许多仅前端路由通过 Prisma 直接与 PostgreSQL 数据库交互。 `frontend/lib/prisma.ts`中提供的`getPrisma()`函数为数据库操作提供单例Prisma客户端实例。这些处理程序对对话、首字母缩略词和自定义提示等实体执行 CRUD 操作。
+许多仅前端路由通过 Prisma 直接与 PostgreSQL 数据库交互。 `frontend/lib/prisma.ts`中提供的`getPrisma()`函数为数据库操作提供单例Prisma客户端实例。这些处理程序对对话、缩略语和自定义提示等实体执行 CRUD 操作。
 
 例如，对话处理程序管理用户对话：
 - `GET /api/conversations`：列出经过身份验证的用户的所有对话 [frontend/app/api/conversations/route.ts:14-22](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/api/conversations/route.ts#L14-L22)
@@ -89,7 +89,7 @@ Next.js 路由处理程序在 `route.ts` 文件中实现为 `export const <HTTP_
 - [frontend/app/api/conversations/[id]/route.ts:18-79](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/api/conversations/%5Bid%5D/route.ts#L18-L79)
 - [frontend/app/api/conversations/route.ts:14-36](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/api/conversations/route.ts#L14-L36)
 
-#### 代理处理程序
+#### 转发请求的处理程序
 
 许多处理程序通过 `proxyToBackend` 等实用程序充当内部 FastAPI 后端服务的代理。当处理程序调用`proxyToBackend`时，它将传入的请求路径名逐字转发到后端。诸如 `frontend/app/api/custom-analyses/route.ts` 之类的处理程序说明了这种模式。
 
@@ -120,7 +120,7 @@ Next.js 路由处理程序在 `route.ts` 文件中实现为 `export const <HTTP_
 - [frontend/app/api/custom-analyses/route.ts:5-12](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/api/custom-analyses/route.ts#L5-L12)
 - [docs/openapi/README.md:43-47](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L43-L47)
 
-## OpenAPI一代
+## OpenAPI 规范生成
 
 Auto Ontology公共API的OpenAPI规范由`frontend/scripts/generate-openapi.ts`脚本自动生成。该脚本至关重要，因为 Next.js 路由处理程序是实际的 API 边缘，而后端 FastAPI 服务是内部的。生成的规范`docs/openapi/auto-ontology-api.json`提交到仓库并用于文档和客户端生成。
 
@@ -136,23 +136,23 @@ Auto Ontology公共API的OpenAPI规范由`frontend/scripts/generate-openapi.ts`�
 2. **确定路由路径**：将文件路径（e.g.、`frontend/app/api/terms/[term_id]/route.ts`）转换为`/api/terms/{term_id}`[frontend/scripts/generate-openapi.ts:59-67](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/scripts/generate-openapi.ts#L59-L67)等URL路径。
 3. **提取权限**：它读取`withPermission({...})`或`withPublic`包装器以确定所需的权限，并将它们存储在`x-auto-ontology-permissions`扩展 [frontend/scripts/generate-openapi.ts:69-81](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/scripts/generate-openapi.ts#L69-L81)、[docs/openapi/README.md:28-31](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L28-L31)下。
 4. **识别代理状态**：它检查处理程序是否调用`proxyToBackend`或执行自定义上游获取（`${PYTHON_API_URL}`），记录`x-auto-ontology-proxied`和`x-auto-ontology-upstream`[frontend/scripts/generate-openapi.ts:110-124](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/scripts/generate-openapi.ts#L110-L124)，[docs/openapi/README.md:33-35](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L33-L35)。
-5. **合并架构**：代理处理程序合并来自 `docs/openapi/backend.json` 的架构，而 custom/Prisma 路由依赖于共同定位的 `openapi.ts` 文件 [docs/openapi/README.md:43-51](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L43-L51)。
+5. **合并 API 定义**：转发请求的处理程序合并来自 `docs/openapi/backend.json` 的架构，而 custom/Prisma 路由使用与路由文件同目录的 `openapi.ts` 文件 [docs/openapi/README.md:43-51](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L43-L51)。
 6. **生成输出**：脚本将所有收集到的信息编译为`docs/openapi/auto-ontology-api.json`，并将版本复制到MCP服务器包 [frontend/scripts/generate-openapi.ts:54-56](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/scripts/generate-openapi.ts#L54-L56)。
 
 源码出处：
 - [frontend/scripts/generate-openapi.ts:23-169](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/scripts/generate-openapi.ts#L23-L169)
 - [docs/openapi/README.md:37-54](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L37-L54)
 
-### OpenAPI生成过程
+### OpenAPI 生成流程
 
 下图说明了 `frontend/scripts/generate-openapi.ts`、后端规范和生成的输出工件之间的交互。
 
-<p><a href="./figures/nextjs-and-openapi/02.svg?raw=1"><img src="./figures/nextjs-and-openapi/02.svg" alt="OpenAPI生成过程（链接到原图）" width="590"></a></p>
+<p><a href="./figures/nextjs-and-openapi/02.svg?raw=1"><img src="./figures/nextjs-and-openapi/02.svg" alt="OpenAPI 生成流程（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/nextjs-and-openapi/02.svg?raw=1"><img src="./figures/nextjs-and-openapi/02.svg" alt="OpenAPI生成过程" width="880"></a></p>
+<p><a href="./figures/nextjs-and-openapi/02.svg?raw=1"><img src="./figures/nextjs-and-openapi/02.svg" alt="OpenAPI 生成流程" width="880"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/nextjs-and-openapi/02.svg?raw=1)
 

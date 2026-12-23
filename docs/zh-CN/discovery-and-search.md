@@ -29,11 +29,11 @@
 
 </details>
 
-本页详细介绍了自动本体应用程序中全局搜索功能、发现过滤器和分析仪表板的实现。它涵盖了用于搜索和过滤的前端 UI 组件、后端搜索服务、规则应用程序和分析报告功能。
+本页详细介绍了 Auto Ontology 应用中全局搜索功能、发现过滤器和分析仪表板的实现。它涵盖了用于搜索和过滤的前端 UI 组件、后端搜索服务、规则应用和分析报告功能。
 
 ## 全局搜索 UI
 
-全局搜索UI为用户提供了一个模态界面，可以在自动本体语义层中的各种实体之间进行搜索。它包括搜索输入、按对象类型过滤结果的选项卡 (`SearchObjectType` [frontend/enums/search.ts:6-23](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/enums/search.ts#L6-L23)) 以及搜索结果的显示区域。
+全局搜索使用模态对话框，可搜索 Auto Ontology 语义层中的各种实体。它包括搜索输入、按对象类型过滤结果的选项卡 (`SearchObjectType` [frontend/enums/search.ts:6-23](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/enums/search.ts#L6-L23)) 以及搜索结果的显示区域。
 
 ### 实施细节
 

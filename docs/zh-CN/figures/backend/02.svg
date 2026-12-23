@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-backend-02" width="683" class="flowchart" viewBox="-20 -31 682.9765625 1056" role="img" height="1056" aria-labelledby="fig-backend-02-title"><title id="fig-backend-02-title">检索流程代理流程</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-backend-02" width="683" class="flowchart" viewBox="-20 -31 682.9765625 1056" role="img" height="1056" aria-labelledby="fig-backend-02-title"><title id="fig-backend-02-title">检索智能体执行流程</title><metadata xml:space="preserve">graph TD
     Question["用户问题ChatRequest"] --&gt; Intent["question_intent 节点"]
     Intent --&gt; Retrieval["候选人检索和准备"]
     Retrieval --&gt; Refinement["证据细化节点"]

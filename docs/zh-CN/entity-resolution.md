@@ -27,7 +27,7 @@
 
 ## 目的和范围
 
-本节介绍自动本体文本转 SQL 检索流程的交互模块。交互式子系统通过澄清问题、实体解析、目录向量数据库基础、完整性检查、输出类型检测、后续查询合并以及控制它们的运行时配置和功能标志来处理用户查询歧义。
+本节介绍 Auto Ontology 文本转 SQL 检索流程中的交互模块。它通过澄清问题、解析实体、根据数据目录的向量索引匹配实体、检查查询是否完整、识别输出类型，以及合并追问来处理歧义。各项功能由运行时配置和功能开关控制。
 
 源码出处： [auto_ontology/infra/feature_flags.py:1-163](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/infra/feature_flags.py#L1-L163), [frontend/lib/configurations.ts:1-69](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/configurations.ts#L1-L69)
 
@@ -39,7 +39,7 @@
 
 | 配置键 | 默认行为 | 角色/描述 |
 | ----------------- | ---------------- | ------------------ |
-| `distinct_value_probing_enabled` | 已启用 (`True`) | 选择退出标志控制语义编译是否运行每列 `SELECT DISTINCT` 探针。 |
+| `distinct_value_probing_enabled` | 已启用 (`True`) | 此开关控制语义编译是否对每一列执行 `SELECT DISTINCT` 探测。 |
 | `pii_detection_enabled` | 已禁用 (`False`) | 选择加入标志控制摄取是否对目录列进行分类并附加共享 PII 标签。 |
 | `sql_query_timeout_seconds` | `30`秒 | 有界整数 (1–3600) 确定代理发出的 SQL 语句在取消之前可以运行多长时间。 |
 
@@ -60,16 +60,16 @@ Python 阅读器 (`auto_ontology/infra/feature_flags.py`) 和 TypeScript 配置�
 
 ---
 
-## 管道数据流：自然语言空间到代码实体空间
+## 从自然语言输入到代码实体的数据流
 
 交互模块将自然语言空间中的原始用户查询桥接到代码实体空间中由图代理和向量检索器处理的结构化参数。
 
-<p><a href="./figures/entity-resolution/02.svg?raw=1"><img src="./figures/entity-resolution/02.svg" alt="管道数据流：自然语言空间到代码实体空间（链接到原图）" width="440"></a></p>
+<p><a href="./figures/entity-resolution/02.svg?raw=1"><img src="./figures/entity-resolution/02.svg" alt="从自然语言输入到代码实体的数据流（链接到原图）" width="440"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/entity-resolution/02.svg?raw=1"><img src="./figures/entity-resolution/02.svg" alt="管道数据流：自然语言空间到代码实体空间" width="611"></a></p>
+<p><a href="./figures/entity-resolution/02.svg?raw=1"><img src="./figures/entity-resolution/02.svg" alt="从自然语言输入到代码实体的数据流" width="611"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/entity-resolution/02.svg?raw=1)
 
@@ -79,20 +79,20 @@ Python 阅读器 (`auto_ontology/infra/feature_flags.py`) 和 TypeScript 配置�
 
 ---
 
-## 输出类型检测、意图解析和提示注入
+## 输出类型识别、意图解析与提示补充
 
 问题预处理使用结构化输出模型和计算分类法对传入请求进行分类。意图解析器将问题分解为可执行查询和孤立的证据。
 
 - **计算子类型**：通过`CalculationSubtype`定义并从目录定义加载，类别包括基于匹配、排名、比较、计数、聚合和数值计算`auto_ontology/retrieval/text_to_sql/agents/question_intent.py:32-90`。
 - **意图模型**：`QuestionIntentModel`验证顶级类型（`QuestionType.INFORMATION`、`QuestionType.PREDICTION`、`QuestionType.CALCULATION`）并确保满足条件约束`auto_ontology/retrieval/text_to_sql/agents/question_intent.py:126-184`。
-- **投影规则**：提示格式化实用程序（例如`format_projection_rules`）注入严格的投影指导，确保scalar/tabular输出尊重用户规范并使用`CASE WHEN`结构而不是不受支持的语法 [auto_ontology/retrieval/text_to_sql/prompts.py:29-45](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/prompts.py#L29-L45)。
+- **投影规则**：提示词格式化工具（例如`format_projection_rules`）注入严格的结果列选择规则，确保标量或表格输出尊重用户规范并使用`CASE WHEN`结构而不是不受支持的语法 [auto_ontology/retrieval/text_to_sql/prompts.py:29-45](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/prompts.py#L29-L45)。
 
-<p><a href="./figures/entity-resolution/03.svg?raw=1"><img src="./figures/entity-resolution/03.svg" alt="输出类型检测、意图解析和提示注入（链接到原图）" width="440"></a></p>
+<p><a href="./figures/entity-resolution/03.svg?raw=1"><img src="./figures/entity-resolution/03.svg" alt="输出类型识别、意图解析与提示补充（链接到原图）" width="440"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/entity-resolution/03.svg?raw=1"><img src="./figures/entity-resolution/03.svg" alt="输出类型检测、意图解析和提示注入" width="718"></a></p>
+<p><a href="./figures/entity-resolution/03.svg?raw=1"><img src="./figures/entity-resolution/03.svg" alt="输出类型识别、意图解析与提示补充" width="718"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/entity-resolution/03.svg?raw=1)
 
@@ -102,19 +102,19 @@ Python 阅读器 (`auto_ontology/infra/feature_flags.py`) 和 TypeScript 配置�
 
 ---
 
-## 实体解析、接地机制和状态管理
+## 实体解析、依据匹配与状态管理
 
 实体解析将提取的名词短语和术语与语义目录进行匹配。状态管理将原始提交与标准化处理目标和执行缓冲区分开。
 
 - **状态隔离**：`AgentState`管理隔离路径，通过`get_original_question()`[auto_ontology/retrieval/text_to_sql/state.py:110-112](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/state.py#L110-L112)维护原始用户输入，通过`get_standalone_question()`[auto_ontology/retrieval/text_to_sql/state.py:115-128](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/state.py#L115-L128)维护独立上下文，并通过`get_question_for_processing()`[auto_ontology/retrieval/text_to_sql/state.py:131-141](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/state.py#L131-L141)重写语义搜索。
 - **恢复边界**：`RetryRestoreState`[auto_ontology/retrieval/text_to_sql/state.py:67-77](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/state.py#L67-L77)提供了一个不可变的检查点，允许图清除瞬态路径键（在`_FULL_RETRY_PATH_KEYS_TO_CLEAR`[auto_ontology/retrieval/text_to_sql/main.py:78-132](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/main.py#L78-L132)中定义），同时保留恢复循环的原始上下文。
 
-<p><a href="./figures/entity-resolution/04.svg?raw=1"><img src="./figures/entity-resolution/04.svg" alt="实体解析、接地机制和状态管理（链接到原图）" width="476"></a></p>
+<p><a href="./figures/entity-resolution/04.svg?raw=1"><img src="./figures/entity-resolution/04.svg" alt="实体解析、依据匹配与状态管理（链接到原图）" width="476"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/entity-resolution/04.svg?raw=1"><img src="./figures/entity-resolution/04.svg" alt="实体解析、接地机制和状态管理" width="560"></a></p>
+<p><a href="./figures/entity-resolution/04.svg?raw=1"><img src="./figures/entity-resolution/04.svg" alt="实体解析、依据匹配与状态管理" width="560"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/entity-resolution/04.svg?raw=1)
 

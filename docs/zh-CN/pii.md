@@ -64,13 +64,13 @@ PII 检测模块 (`auto_ontology/pii_detection/`) 在回退到 LLM 语义评估 
 * **`DIRECT_PII_PATTERNS`**：明确的个人数据字段，例如社会安全号码、电子邮件地址、信用卡和电话号码 [auto_ontology/pii_detection/rules.py:77-136](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/pii_detection/rules.py#L77-L136)。
 * **`CONDITIONAL_PII_PATTERNS`**：姓名、地址、年龄和通用 ID 等字段需要针对人员表进行上下文验证 (`PERSON_TABLE_PATTERN`) [auto_ontology/pii_detection/rules.py:138-180](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/pii_detection/rules.py#L138-L180)。
 
-### 图：检测管道（自然语言空间到代码实体空间）
-<p><a href="./figures/pii/01.svg?raw=1"><img src="./figures/pii/01.svg" alt="图：检测管道（自然语言空间到代码实体空间）（链接到原图）" width="590"></a></p>
+### 图：检测流程（自然语言空间到代码实体空间）
+<p><a href="./figures/pii/01.svg?raw=1"><img src="./figures/pii/01.svg" alt="图：检测流程（自然语言空间到代码实体空间）（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/pii/01.svg?raw=1"><img src="./figures/pii/01.svg" alt="图：检测管道（自然语言空间到代码实体空间）" width="761"></a></p>
+<p><a href="./figures/pii/01.svg?raw=1"><img src="./figures/pii/01.svg" alt="图：检测流程（自然语言空间到代码实体空间）" width="761"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/pii/01.svg?raw=1)
 
@@ -104,13 +104,13 @@ PII 检测模块 (`auto_ontology/pii_detection/`) 在回退到 LLM 语义评估 
 1. **列属性 (`_column_attributes_of_tagged_columns`)**：通过 `tag_target` 和 `column__has_attribute` 连接以查找链接到术语层 [auto_ontology/dal/pii.py:53-89](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/pii.py#L53-L89) 的 `ColumnAttribute` 记录。外键列 (`column__semantic_fk`) 不会传播 PII 以避免标记引用的目标列。
 2. **SQL 属性 (`_sql_attributes_of_tagged_columns`)**：通过 `sql_query__column` 和 `sql_attribute__sql` 映射 [auto_ontology/dal/pii.py:92-127](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/pii.py#L92-L127) 访问属性。
 
-### 图：属性传播管道（自然语言空间到代码实体空间）
-<p><a href="./figures/pii/02.svg?raw=1"><img src="./figures/pii/02.svg" alt="图：属性传播管道（自然语言空间到代码实体空间）（链接到原图）" width="590"></a></p>
+### 图：属性传播流程（自然语言空间到代码实体空间）
+<p><a href="./figures/pii/02.svg?raw=1"><img src="./figures/pii/02.svg" alt="图：属性传播流程（自然语言空间到代码实体空间）（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/pii/02.svg?raw=1"><img src="./figures/pii/02.svg" alt="图：属性传播管道（自然语言空间到代码实体空间）" width="833"></a></p>
+<p><a href="./figures/pii/02.svg?raw=1"><img src="./figures/pii/02.svg" alt="图：属性传播流程（自然语言空间到代码实体空间）" width="833"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/pii/02.svg?raw=1)
 

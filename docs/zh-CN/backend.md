@@ -38,7 +38,7 @@
 
 ---
 
-## 2.1. FastAPI 服务器和路由器
+## 2.1 FastAPI 服务与路由
 
 FastAPI 应用程序充当前端和外部客户端的主要 HTTP 和服务器发送事件 (SSE) 入口点。路由器被组织成模块化组件，处理聊天完成、数据源、目录术语、标签、规则、全局搜索、区域、探索图、模型交换和自定义分析。
 
@@ -53,13 +53,13 @@ FastAPI 应用程序充当前端和外部客户端的主要 HTTP 和服务器发
 
 ---
 
-## 2.2.数据访问层（DAL） 和架构
+## 2.2 数据访问层（DAL）与模式
 
 数据访问层使用 SQLAlchemy 核心和 ORM 模式管理PostgreSQL的关系持久性和事务边界。
 
 核心架构元素包括：
 - **会话和事务管理**：上下文管理器处理 DAL 模块 [auto_ontology/dal/schema.py:73-94](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/schema.py#L73-L94) 中定义的 read/write 会话和事务。
-- **DAL 模块和公共表面**：通过定义的公共表面 (`dal_surface.json`) 公开的模块化查询功能，跨属性、连接、自定义分析、数据源和探索 [auto_ontology/dal/schema.py:5-37](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/schema.py#L5-L37) 分离关注点。
+- **DAL 模块和公开接口**：通过定义的公开接口 (`dal_surface.json`) 公开的模块化查询功能，跨属性、连接、自定义分析、数据源和探索 [auto_ontology/dal/schema.py:5-37](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/schema.py#L5-L37) 分离关注点。
 - **目录存储架构和 Alembic**：使用规范化命名约定 (`NAMING_CONVENTION`) [auto_ontology/dal/schema.py:76-93](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/schema.py#L76-L93) 索引数据库、架构、表、目录列、标记目标和约束的关系表。
 
 详情请参见[数据访问层（DAL）与模式](./data-access.md)。
@@ -68,7 +68,7 @@ FastAPI 应用程序充当前端和外部客户端的主要 HTTP 和服务器发
 
 ---
 
-## 2.3.目录摄取和连接器
+## 2.3 目录摄取与连接器
 
 摄取服务从外部数据平台提取结构元数据、索引表格模式、填充向量存储并触发下游语义编译。
 
@@ -83,9 +83,9 @@ FastAPI 应用程序充当前端和外部客户端的主要 HTTP 和服务器发
 
 ---
 
-## 2.4.语义层编译
+## 2.4 语义层编译
 
-语义编译子系统将原始表格模式转换为业务一致的企业模型。它通过确定性传递和启发式管道运行来建立：
+语义编译子系统将原始表格模式转换为业务一致的企业模型。编译过程结合确定性处理和启发式处理：
 - **业务术语和属性**：将物理列和计算的 SQL 表达式映射到业务概念（`ColumnAttribute`、`SqlAttribute`）。
 - **语义外键和桥接表**：识别不同目录模式之间的隐式关系和多对多连接路径。
 - **嵌入生成**：向量化术语和表上下文以进行语义发现和检索基础。
@@ -96,18 +96,18 @@ FastAPI 应用程序充当前端和外部客户端的主要 HTTP 和服务器发
 
 ---
 
-## 2.5.文本转 SQL 检索流程
+## 2.5 文本转 SQL 检索流程
 
 检索流程使用 LangGraph 来编排多步骤代理推理，将自然语言问题转换为可执行的、经过验证的 SQL 查询。
 
-### 检索流程代理流程
+### 检索智能体执行流程
 
-<p><a href="./figures/backend/02.svg?raw=1"><img src="./figures/backend/02.svg" alt="检索流程代理流程（链接到原图）" width="517"></a></p>
+<p><a href="./figures/backend/02.svg?raw=1"><img src="./figures/backend/02.svg" alt="检索智能体执行流程（链接到原图）" width="517"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/backend/02.svg?raw=1"><img src="./figures/backend/02.svg" alt="检索流程代理流程" width="683"></a></p>
+<p><a href="./figures/backend/02.svg?raw=1"><img src="./figures/backend/02.svg" alt="检索智能体执行流程" width="683"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/backend/02.svg?raw=1)
 
@@ -126,7 +126,7 @@ FastAPI 应用程序充当前端和外部客户端的主要 HTTP 和服务器发
 
 ---
 
-## 2.6。 PII 检测和标记规则
+## 2.6 个人身份信息（PII）检测与标记规则
 
 该平台结合了自动 PII 分类和策略驱动的标记机制，以保护整个目录中的敏感数据资产。
 

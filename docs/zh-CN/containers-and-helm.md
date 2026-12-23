@@ -59,7 +59,7 @@ Auto Ontology 项目使用 Docker 来容器化其各种服务。有两个主要�
 **构建阶段：**
 1.  **`base-node`**：在 NVIDIA Ubuntu 基础映像之上安装 Node.js。此阶段由后续阶段共享，以确保Node.js仅安装一次。
 2.  **`deps`**：安装`pnpm`，然后使用`pnpm install --frozen-lockfile`安装项目依赖项。此阶段利用BuildKit的缓存来存储`pnpm`。
-3.  **`builder`**：从`deps`阶段复制依赖项，复制应用程序源代码，然后运行`pnpm build`以创建Next.js独立输出。 `PYTHON_API_URL` 参数被烘焙到构建中以进行 Next.js 重写。
+3.  **`builder`**：从`deps`阶段复制依赖项，复制应用程序源代码，然后运行`pnpm build`以创建Next.js独立输出。 `PYTHON_API_URL` 参数在构建时写入 Next.js 的 URL 重写配置。
 4.  **`runner`**：最后阶段针对生产进行了优化。它复制独立的Next.js服务器、静态资产和公共文件。它还包括 Prisma CLI 和用于迁移作业的架构。
 
 ### Docker 忽略文件
@@ -76,7 +76,7 @@ Auto Ontology 项目使用 Docker 来容器化其各种服务。有两个主要�
 *   [.dockerignore:1-57](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.dockerignore#L1-L57)
 *   [.gitignore:1-97](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.gitignore#L1-L97)
 
-## Docker 组合拓扑
+## Docker Compose 拓扑
 
 `docker-compose.yml`文件 [docker-compose.yml:1-177](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L1-L177)定义了Auto Ontology的本地开发环境，编排了多种服务。
 
@@ -121,7 +121,7 @@ Auto Ontology 项目使用 Docker 来容器化其各种服务。有两个主要�
     *   暴露端口 `3002` [docker-compose.yml:75-76](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L75-L76)。
     *   在端口 `3002` [docker-compose.yml:81-90](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L81-L90) 上有自己的针对 `/health/live` 的运行状况检查。
 
-*   **`auto-ontology-migrate`（蒸馏作业）**：
+*   **`auto-ontology-migrate`（Alembic 迁移作业）**：
     *   通过 `command: ["migrate"]` [docker-compose.yml:108-119](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L108-L119) 运行 `alembic upgrade head` 的一次性容器。
     *   取决于`postgres`是否健康 [docker-compose.yml:121-124](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L121-L124)。
 
@@ -139,11 +139,11 @@ Auto Ontology 项目使用 Docker 来容器化其各种服务。有两个主要�
 *   [.env.example:1-148](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L1-L148)
 *   [README.md:131-139](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L131-L139)
 
-## Helm Chart值和模板
+## Helm Chart 配置值与模板
 
 Auto Ontology 项目使用 Helm 部署到 Kubernetes。 Helm Chart位于 `helm/auto-ontology/`。
 
-### 图表结构
+### Helm Chart 目录结构
 
 *   `helm/auto-ontology/Chart.yaml`：有关图表的元数据。
 *   `helm/auto-ontology/values.yaml`：默认配置值。
@@ -166,7 +166,7 @@ Auto Ontology 项目使用 Helm 部署到 Kubernetes。 Helm Chart位于 `helm/a
 
 Auto Ontology 使用两个不同的迁移系统来管理其数据库模式：用于 Python 后端的 Alembic 和用于Next.js 前端的 Prisma Migrate。两者都针对相同的PostgreSQL数据库，但管理不同的模式。
 
-### 数据库架构所有权
+### 数据库模式的归属
 
 *   **Alembic**：管理`public`模式，包含目录和语义层 [docker-compose.yml:102-107](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L102-L107)。
 *   **Prisma**：管理`frontend`架构，存储用户数据、会话和对话分析 [docker-compose.yml:126-130](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L126-L130)。

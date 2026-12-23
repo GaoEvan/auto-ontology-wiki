@@ -32,22 +32,22 @@
 
 </details>
 
-本页记录了 `auto_ontology` 后端内文本转 SQL 检索流程的内部架构。它详细介绍了各个LangGraph代理、图节点、候选检索和准备机制、证据细化、SQL生成、迭代重建、value/parse验证、实时数据库探测和提示格式化实用程序。
+本页记录了 `auto_ontology` 后端内文本转 SQL 检索流程的内部架构。它详细介绍了各个 LangGraph 智能体、图节点、候选检索和准备机制、证据细化、SQL生成、迭代重建、值校验与语法解析校验、实时数据库探测和提示词格式化工具。
 
 ---
 
-## 1. 管道架构和执行流程
+## 1. 处理架构与执行流程
 
-文本转 SQL 管道通过一系列确定性和 LLM 驱动的图节点传递共享字典状态 (`AgentState`)，将用户的自然语言问题转换为经过验证的可执行 SQL 查询。
+文本转 SQL 流程通过一系列按固定逻辑执行或由大语言模型（LLM）驱动的图节点传递共享字典状态 (`AgentState`)，将用户的自然语言问题转换为经过验证的可执行 SQL 查询。
 
 下图将自然语言功能阶段与其底层 Python 代码实体联系起来：
 
-<p><a href="./figures/agents-and-nodes/01.svg?raw=1"><img src="./figures/agents-and-nodes/01.svg" alt="1. 管道架构和执行流程（链接到原图）" width="700"></a></p>
+<p><a href="./figures/agents-and-nodes/01.svg?raw=1"><img src="./figures/agents-and-nodes/01.svg" alt="1. 处理架构与执行流程（链接到原图）" width="700"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/agents-and-nodes/01.svg?raw=1"><img src="./figures/agents-and-nodes/01.svg" alt="1. 管道架构和执行流程" width="880"></a></p>
+<p><a href="./figures/agents-and-nodes/01.svg?raw=1"><img src="./figures/agents-and-nodes/01.svg" alt="1. 处理架构与执行流程" width="880"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/agents-and-nodes/01.svg?raw=1)
 
@@ -64,9 +64,9 @@
 ## 2. 意图分析和候选检索
 
 ### 问题意图和信息收集
-在查询编译之前，管道通过意图识别和实体提取来评估问题的要求。 `CandidateRetrievalAgent` 搜索每个提取实体的向量数据库（`ontology_retriever` 和 `semantic_retriever`）以定位相关的 `ColumnAttribute`、`CustomAnalysis` 和 `Term` 候选`auto_ontology/retrieval/text_to_sql/agents/candidates_retrieval.py:6-18`。
+在生成 SQL 之前，检索流程通过意图识别和实体提取来评估问题的要求。 `CandidateRetrievalAgent` 针对每个提取出的实体查询向量数据库（`ontology_retriever` 和 `semantic_retriever`）以定位相关的 `ColumnAttribute`、`CustomAnalysis` 和 `Term` 候选`auto_ontology/retrieval/text_to_sql/agents/candidates_retrieval.py:6-18`。
 
-### 候选人准备
+### 准备候选项
 `CandidatePreparationAgent` (`auto_ontology/retrieval/text_to_sql/agents/candidates_preparation.py`) 在 SQL 生成之前处理原始语义命中：
 - 使用 `fetch_tables_by_ids` `auto_ontology/retrieval/text_to_sql/agents/candidates_preparation.py:44` 获取相关表。
 - 使用基于 LLM 的相关性检查 (`TABLE_RELEVANCE_FILTER_PROMPT`) `auto_ontology/retrieval/text_to_sql/agents/candidates_preparation.py:66` 过滤表。
@@ -78,9 +78,9 @@
 
 ---
 
-## 3. 证据提炼和价值锚定
+## 3. 证据细化与值锚定
 
-### 证据提炼剂
+### 证据细化智能体
 `EvidenceRefinementAgent` (`auto_ontology/retrieval/text_to_sql/agents/evidence_refinement.py`) 在 SQL 生成之前根据准备好的模式保守地建立证据文字和模式元素。
 
 主要验证方法包括：
@@ -98,14 +98,14 @@
 
 ---
 
-## 4. SQL生成与重构
+## 4. SQL 生成与重构
 
-<p><a href="./figures/agents-and-nodes/02.svg?raw=1"><img src="./figures/agents-and-nodes/02.svg" alt="4. SQL生成与重构（链接到原图）" width="590"></a></p>
+<p><a href="./figures/agents-and-nodes/02.svg?raw=1"><img src="./figures/agents-and-nodes/02.svg" alt="4. SQL 生成与重构（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/agents-and-nodes/02.svg?raw=1"><img src="./figures/agents-and-nodes/02.svg" alt="4. SQL生成与重构" width="880"></a></p>
+<p><a href="./figures/agents-and-nodes/02.svg?raw=1"><img src="./figures/agents-and-nodes/02.svg" alt="4. SQL 生成与重构" width="880"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/agents-and-nodes/02.svg?raw=1)
 
@@ -115,10 +115,10 @@
 - `auto_ontology/retrieval/text_to_sql/agents/sql_reconstruction.py:1-171` `auto_ontology/retrieval/text_to_sql/agents/sql_reconstruction.py`
 - `auto_ontology/retrieval/text_to_sql/agents/sql_value_validation.py:1-183` `auto_ontology/retrieval/text_to_sql/agents/sql_value_validation.py`
 
-### 来自语义的 SQL (`sql_from_semantic.py`)
+### 根据语义模型生成 SQL (`sql_from_semantic.py`)
 `SQLFromCandidatesAgent` 通过推理 LLM 客户端 `auto_ontology/retrieval/text_to_sql/tests/test_sql_from_semantic.py:111-153` 使用结构化输出 (`SQLGenerationModel`) 编译最终 SQL 查询。它融合了权威证据、投影规则和结构计算模板`auto_ontology/retrieval/text_to_sql/tests/test_sql_from_semantic.py:95-109`。
 
-### SQL重构(`sql_reconstruction.py`)
+### SQL 重构（`sql_reconstruction.py`）
 当生成的 SQL 查询验证或执行失败时，`SQLReconstructionAgent` (`auto_ontology/retrieval/text_to_sql/agents/sql_reconstruction.py`) 会处理修复：
 - 对第一次重建尝试`auto_ontology/retrieval/text_to_sql/agents/sql_reconstruction.py:8-10`时的错误类型进行分类。
 - 对于`MISSING_DATA`错误，执行向量存储表搜索并合并新的架构信息`auto_ontology/retrieval/text_to_sql/agents/sql_reconstruction.py:10-14`。
@@ -146,7 +146,7 @@
 
 ---
 
-## 6. 提示格式化实用程序
+## 6. 提示词格式化工具
 
 提示生成依赖于位于`formatters_util.py`和`prompts.py`的辅助实用程序：
 - `format_tables_for_prompt()`：将架构定义、表属性、列、数据类型和示例值序列化为 LLM 上下文的文本块。

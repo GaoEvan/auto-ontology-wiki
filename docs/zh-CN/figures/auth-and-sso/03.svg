@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 694 580" id="fig-auth-and-sso-03" width="694" height="580" role="img" aria-labelledby="fig-auth-and-sso-03-title"><title id="fig-auth-and-sso-03-title">访问控制矩阵和角色</title><metadata xml:space="preserve">graph TD
     subgraph Roles
         AdminRole["管理员角色"]
-        ViewerRole["观众角色"]
+        ViewerRole["查看者角色"]
     end
 
     subgraph Resources

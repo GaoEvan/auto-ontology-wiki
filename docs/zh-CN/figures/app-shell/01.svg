@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-app-shell-01" width="719" class="flowchart" viewBox="-20 -9 718.57421875 1321.5531005859375" role="img" height="1322" aria-labelledby="fig-app-shell-01-title"><title id="fig-app-shell-01-title">1. RootLayout和App Chrome架构</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-app-shell-01" width="719" class="flowchart" viewBox="-20 -9 718.57421875 1321.5531005859375" role="img" height="1322" aria-labelledby="fig-app-shell-01-title"><title id="fig-app-shell-01-title">1. RootLayout 与应用外壳</title><metadata xml:space="preserve">graph TD
     RootLayout["RootLayout(frontend/app/layout.tsx)"] --&gt; CheckSession["getCurrentSession()"]
     CheckSession --&gt; Authenticated{Session Valid &amp; Not Login Path?}
     Authenticated --&gt;|是的| AppChrome["渲染应用程序 Chrome &amp; HydrationBoundary"]

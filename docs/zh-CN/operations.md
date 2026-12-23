@@ -54,13 +54,13 @@
 
 该项目利用GitHub Actions 进行持续集成和交付。 `release-all.yml` `release-all.yml:1-72` 等工作流程编排多组件构建和发布。可重用逻辑封装在复合操作中，包括`determine-release-version`[.github/actions/determine-release-version/action.yml:1-54](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/actions/determine-release-version/action.yml#L1-L54)和`docker-login-ngc`[.github/actions/docker-login-ngc/action.yml:1-28](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/actions/docker-login-ngc/action.yml#L1-L28)，确保一致的标记和安全的注册表身份验证。
 
-### CI/CD 管道映射
-<p><a href="./figures/operations/02.svg?raw=1"><img src="./figures/operations/02.svg" alt="CI/CD 管道映射（链接到原图）" width="590"></a></p>
+### CI/CD 流水线映射
+<p><a href="./figures/operations/02.svg?raw=1"><img src="./figures/operations/02.svg" alt="CI/CD 流水线映射（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/operations/02.svg?raw=1"><img src="./figures/operations/02.svg" alt="CI/CD 管道映射" width="847"></a></p>
+<p><a href="./figures/operations/02.svg?raw=1"><img src="./figures/operations/02.svg" alt="CI/CD 流水线映射" width="847"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/operations/02.svg?raw=1)
 
@@ -80,17 +80,17 @@
 
 应用程序组件使用 Docker 进行容器化（`Dockerfile`、`frontend/Dockerfile`）。本地开发环境通过 `dev_tools/setup_env.sh` [dev_tools/README.md:15-83](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/dev_tools/README.md#L15-L83) 进行管理，提供带有 Postgres、pgAdmin 和摄取服务的容器化拓扑。对于 Kubernetes，该项目在 `helm/auto-ontology/` [dev_tools/README.md:147-148](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/dev_tools/README.md#L147-L148) 下提供了 Helm Chart，并通过 `dev_tools/release_helm_chart.py` [dev_tools/release_helm_chart.py:1-55](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/dev_tools/release_helm_chart.py#L1-L55) 自动发布图表。数据库架构和迁移由 Alembic 和 Prisma 管理。
 
-### 部署流程到登台
+### 部署到预发布环境
 
-暂存环境使用 GitOps 模型，其中容器映像和 Helm Chart被推送到 `nvcr.io/nvstaging`，然后自动更新到部署配置仓库。
+预发布环境使用 GitOps 模型，其中容器镜像和 Helm Chart 被推送到 `nvcr.io/nvstaging`，然后自动更新到部署配置仓库。
 
-#### 分阶段部署架构
-<p><a href="./figures/operations/03.svg?raw=1"><img src="./figures/operations/03.svg" alt="分阶段部署架构（链接到原图）" width="700"></a></p>
+#### 预发布环境部署架构
+<p><a href="./figures/operations/03.svg?raw=1"><img src="./figures/operations/03.svg" alt="预发布环境部署架构（链接到原图）" width="700"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/operations/03.svg?raw=1"><img src="./figures/operations/03.svg" alt="分阶段部署架构" width="880"></a></p>
+<p><a href="./figures/operations/03.svg?raw=1"><img src="./figures/operations/03.svg" alt="预发布环境部署架构" width="880"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/operations/03.svg?raw=1)
 

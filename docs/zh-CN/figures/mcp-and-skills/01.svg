@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-mcp-and-skills-01" width="560" class="flowchart" viewBox="-129.5234375 -31 560 869" role="img" height="869" aria-labelledby="fig-mcp-and-skills-01-title"><title id="fig-mcp-and-skills-01-title">自动本体MCP服务器架构</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-mcp-and-skills-01" width="560" class="flowchart" viewBox="-129.5234375 -31 560 869" role="img" height="869" aria-labelledby="fig-mcp-and-skills-01-title"><title id="fig-mcp-and-skills-01-title">Auto Ontology MCP 服务器架构</title><metadata xml:space="preserve">graph TD
     subgraph "代理工作区"
         A["AgentHarness"] -- "MCP协议" --&gt; B["auto-ontology-mcp"]
     end

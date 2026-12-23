@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-agents-and-nodes-02" width="1080" class="flowchart" viewBox="-20 -9 1079.3359375 640.5999755859375" role="img" height="641" aria-labelledby="fig-agents-and-nodes-02-title"><title id="fig-agents-and-nodes-02-title">4. SQL生成与重构</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-agents-and-nodes-02" width="1080" class="flowchart" viewBox="-20 -9 1079.3359375 640.5999755859375" role="img" height="641" aria-labelledby="fig-agents-and-nodes-02-title"><title id="fig-agents-and-nodes-02-title">4. SQL 生成与重构</title><metadata xml:space="preserve">graph TD
     Start["SQLGeneration / sql_from_semantic.py"] --&gt; GenModel["SQLGenerationModel 输出"]
     GenModel --&gt; ParseVal["解析验证代理"]
     ParseVal --&gt;|语法错误| Reconstruct["SQL重建代理&lt;br/&gt;sql_reconstruction.py"]

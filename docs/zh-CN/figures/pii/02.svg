@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-pii-02" width="833" class="flowchart" viewBox="-20 -9 832.328125 510.79998779296875" role="img" height="511" aria-labelledby="fig-pii-02-title"><title id="fig-pii-02-title">图：属性传播管道（自然语言空间到代码实体空间）</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-pii-02" width="833" class="flowchart" viewBox="-20 -9 832.328125 510.79998779296875" role="img" height="511" aria-labelledby="fig-pii-02-title"><title id="fig-pii-02-title">图：属性传播流程（自然语言空间到代码实体空间）</title><metadata xml:space="preserve">graph TD
   TagTargetTable["tag_target (auto_ontology/dal/schema.py)"] --&gt; ColAttrFunc["_column_attributes_of_tagged_columns() (auto_ontology/dal/pii.py)"]
   TagTargetTable --&gt; SqlAttrFunc["_sql_attributes_of_tagged_columns() (auto_ontology/dal/pii.py)"]
   ColAttrFunc --&gt; PropagateFunc["tag_attributes_of_tagged_columns() (auto_ontology/dal/pii.py)"]

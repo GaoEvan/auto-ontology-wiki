@@ -29,7 +29,7 @@
 
 工作区的根编排组件是 `DataWorkspaceView` (`[frontend/components/dataPage/DataWorkspaceView.tsx:101](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/dataPage/DataWorkspaceView.tsx#L101)`)，托管在 Next.js 应用程序路由器布局 (`[frontend/app/data/page.tsx:9-28](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/data/page.tsx#L9-L28)`) 内。它维护全局数据库状态，解析 URL 搜索参数以确定当前 `focus` 路径 (`[frontend/components/dataPage/DataWorkspaceView.tsx:109-111](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/dataPage/DataWorkspaceView.tsx#L109-L111)`)，处理窗口焦点上的错误恢复 (`[frontend/components/dataPage/DataWorkspaceView.tsx:163-168](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/dataPage/DataWorkspaceView.tsx#L163-L168)`)，并驱动面包屑生成 (`[frontend/components/dataPage/DataWorkspaceView.tsx:45-84](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/dataPage/DataWorkspaceView.tsx#L45-L84)`)。
 
-标题：工作空间初始化和焦点分辨率
+工作区初始化与焦点解析
 <p><a href="./figures/catalog-workspace/01.svg?raw=1"><img src="./figures/catalog-workspace/01.svg" alt="1. 工作空间架构和DataWorkspaceView（链接到原图）" width="512"></a></p>
 
 <details>
@@ -41,13 +41,13 @@
 
 </details>
 
-*图1：`DataWorkspaceView`初始化和焦点分辨率数据流。*
+*图1：`DataWorkspaceView`初始化和焦点解析数据流。*
 
 源码出处： `[frontend/components/dataPage/DataWorkspaceView.tsx:45-168](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/dataPage/DataWorkspaceView.tsx#L45-L168)`, `[frontend/app/data/page.tsx:9-28](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/data/page.tsx#L9-L28)`
 
 ---
 
-## 2. 延迟加载和焦点路径路由
+## 2. 按需加载与焦点定位
 
 为了避免在初始加载期间出现详尽的有效负载大小，当用户通过 `focus` 查询参数扩展树或深层链接时，数据目录会延迟加载数据库节点。
 
@@ -88,23 +88,23 @@
 
 ---
 
-## 4.目录节点修补和API集成
+## 4. 目录节点更新与 API 集成
 
-用户可以直接在工作区中修改目录属性（例如描述、示例值和认证标志）。这些突变流经 `datasources.updateNode` (`[frontend/api/datasources.ts:117-120](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/datasources.ts#L117-L120)`)，后者使用 `NodePatch` 负载 (`[frontend/api/types.ts:40-46](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/types.ts#L40-L46)`) 向 `/nodes/{nodeId}` 端点发出 `PATCH` 请求。
+用户可以直接在工作区中修改目录属性（例如描述、示例值和认证标志）。这些写入操作调用 `datasources.updateNode` (`[frontend/api/datasources.ts:117-120](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/datasources.ts#L117-L120)`)，后者使用 `NodePatch` 负载 (`[frontend/api/types.ts:40-46](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/types.ts#L40-L46)`) 向 `/nodes/{nodeId}` 端点发出 `PATCH` 请求。
 
-标题：目录节点补丁突变和树更新
-<p><a href="./figures/catalog-workspace/03.svg?raw=1"><img src="./figures/catalog-workspace/03.svg" alt="4.目录节点修补和API集成（链接到原图）" width="512"></a></p>
+目录节点更新与目录树同步
+<p><a href="./figures/catalog-workspace/03.svg?raw=1"><img src="./figures/catalog-workspace/03.svg" alt="4.目录节点更新与 API 集成（链接到原图）" width="512"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/catalog-workspace/03.svg?raw=1"><img src="./figures/catalog-workspace/03.svg" alt="4.目录节点修补和API集成" width="560"></a></p>
+<p><a href="./figures/catalog-workspace/03.svg?raw=1"><img src="./figures/catalog-workspace/03.svg" alt="4.目录节点更新与 API 集成" width="560"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/catalog-workspace/03.svg?raw=1)
 
 </details>
 
-*图 3：目录节点补丁突变和树更新生命周期。*
+*图 3：目录节点更新与目录树同步流程。*
 
 在本地，`patchNodeInTree` (`[frontend/lib/data/datasource-tree-merge.ts:168-211](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/data/datasource-tree-merge.ts#L168-L211)`) 通过仅克隆从根到节点的特定分支路径，将补丁应用到目标节点，保持不受影响的兄弟分支引用相等，以获得最佳的 React 重新渲染性能。
 

@@ -32,18 +32,18 @@
 
 </details>
 
-本页详细介绍了自动本体模型上下文协议 (MCP) 服务器 (`auto-ontology-mcp`)、其配置、准备情况检查、聊天工具和 unit/integration 测试。它还涵盖智能体技能包（`nvidia-ontology-setup`、`nvidia-ontology-query`、`nvidia-ontology-management`）及其技能卡、参考文档和评估基准结果。
+本页详细介绍了 Auto Ontology 的模型上下文协议 (MCP) 服务器 (`auto-ontology-mcp`)、其配置、准备情况检查、聊天工具和 单元测试和集成测试。它还涵盖智能体技能包（`nvidia-ontology-setup`、`nvidia-ontology-query`、`nvidia-ontology-management`）及其技能卡、参考文档和评估基准结果。
 
-## 自动本体MCP服务器架构
+## Auto Ontology MCP 服务器架构
 
 `auto-ontology-mcp`服务器是一个FastMCP Python应用程序，它通过模型上下文协议 [docs/mcp.md:7-12](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L7-L12)公开自动本体API。它充当公共 Auto Ontology API 的 HTTP 客户端，不维护数据库凭证、模型配置或独立服务凭证 [docs/mcp.md:16-17](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L16-L17)。相反，权限检查和用户身份验证直接从Next.js前端网关层 [docs/mcp.md:20-27](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L20-L27)继承。
 
-<p><a href="./figures/mcp-and-skills/01.svg?raw=1"><img src="./figures/mcp-and-skills/01.svg" alt="自动本体MCP服务器架构（链接到原图）" width="512"></a></p>
+<p><a href="./figures/mcp-and-skills/01.svg?raw=1"><img src="./figures/mcp-and-skills/01.svg" alt="Auto Ontology MCP 服务器架构（链接到原图）" width="512"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/mcp-and-skills/01.svg?raw=1"><img src="./figures/mcp-and-skills/01.svg" alt="自动本体MCP服务器架构" width="560"></a></p>
+<p><a href="./figures/mcp-and-skills/01.svg?raw=1"><img src="./figures/mcp-and-skills/01.svg" alt="Auto Ontology MCP 服务器架构" width="560"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/mcp-and-skills/01.svg?raw=1)
 
@@ -66,7 +66,7 @@ uvx --from "git+https://github.com/NVIDIA/auto-ontology.git#subdirectory=mcp" au
 
 源码出处： [docs/mcp.md:37-46](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L37-L46), [docs/mcp.md:110-111](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L110-L111), [mcp/pyproject.toml:5-6](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/mcp/pyproject.toml#L5-L6), [mcp/pyproject.toml:19-24](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/mcp/pyproject.toml#L19-L24)
 
-### 身份验证和用户模拟
+### 身份验证和以指定用户身份操作
 
 MCP服务器依赖Auto Ontology作为其授权服务器 [docs/mcp.md:81](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L81)。客户端自行注册 Auto Ontology，无需预先配置客户端 ID 或密钥 [docs/mcp.md:82-85](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L82-L85)。
 
@@ -93,14 +93,14 @@ MCP 服务器公开了一组在 `mcp/auto_ontology_mcp/tools.py` [skills/nvidia-
 
 源码出处： [docs/mcp.md:131-139](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L131-L139), [docs/mcp.md:151-156](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L151-L156)
 
-### 精心设计的工具表面
+### MCP 对外提供的工具
 
 服务器发布了以下精选阅读工具 [docs/mcp.md:129-140](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L129-L140)：
 
 | 工具名称 | 目的/后端交互 |
 | --- | --- |
 | `ask_question` | 执行 `POST /api/chat/completions` 以运行完整文本转 SQL 代理，返回结构化答案、SQL 和行（上限为 100 行）[docs/mcp.md:131](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L131)、[docs/mcp.md:151-159](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L151-L159)。 |
-| `check_answerable` | 通过 `POST /api/question-entity-coverage` [docs/mcp.md:132](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L132) 进行飞行前覆盖评估。 |
+| `check_answerable` | 通过 `POST /api/question-entity-coverage` [docs/mcp.md:132](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L132) 在执行查询前进行覆盖评估。 |
 | `check_readiness` | 验证编译的语义层和实时数据库连接 [docs/mcp.md:132](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L132)、[skills/nvidia-ontology-query/SKILL.md:61](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/skills/nvidia-ontology-query/SKILL.md#L61)。 |
 | `search_terms` | 通过 `GET /api/terms` [docs/mcp.md:134](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L134) 搜索业务术语表。 |
 | `get_term` | 通过 `GET /api/terms/{term_id}` [docs/mcp.md:135](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L135) 检索单个术语元数据。 |
@@ -111,12 +111,12 @@ MCP 服务器公开了一组在 `mcp/auto_ontology_mcp/tools.py` [skills/nvidia-
 
 源码出处： [docs/mcp.md:129-140](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L129-L140), [docs/mcp.md:151-159](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L151-L159), [skills/nvidia-ontology-query/SKILL.md:61](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/skills/nvidia-ontology-query/SKILL.md#L61)
 
-<p><a href="./figures/mcp-and-skills/03.svg?raw=1"><img src="./figures/mcp-and-skills/03.svg" alt="精心设计的工具表面（链接到原图）" width="590"></a></p>
+<p><a href="./figures/mcp-and-skills/03.svg?raw=1"><img src="./figures/mcp-and-skills/03.svg" alt="MCP 对外提供的工具（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/mcp-and-skills/03.svg?raw=1"><img src="./figures/mcp-and-skills/03.svg" alt="精心设计的工具表面" width="814"></a></p>
+<p><a href="./figures/mcp-and-skills/03.svg?raw=1"><img src="./figures/mcp-and-skills/03.svg" alt="MCP 对外提供的工具" width="814"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/mcp-and-skills/03.svg?raw=1)
 
@@ -136,7 +136,7 @@ MCP 服务器公开了一组在 `mcp/auto_ontology_mcp/tools.py` [skills/nvidia-
 
 源码出处： [mcp/tests/test_server.py:62-213](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/mcp/tests/test_server.py#L62-L213), [mcp/tests/test_readiness.py:1-1](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/mcp/tests/test_readiness.py#L1), [mcp/tests/test_chat.py:1-1](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/mcp/tests/test_chat.py#L1), [mcp/tests/test_config.py:1-1](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/mcp/tests/test_config.py#L1)
 
-## 特工技能包
+## 智能体技能包
 
 Auto Ontology 提供了三个结构化智能体技能包，旨在指导开发人员和 AI 工具交互。每个包都包含一个 `SKILL.md` 文件、元数据 `skill-card.md` 和严格的基准遥测 (`BENCHMARK.md`)。
 
@@ -150,7 +150,7 @@ Auto Ontology 提供了三个结构化智能体技能包，旨在指导开发人
 
 ### 2. `nvidia-ontology-query`
 
-*   **目的：** 查询自动本体，验证语义层覆盖范围，并验证生成的 SQL、行计数、截断标志和散文答案 [skills/nvidia-ontology-query/SKILL.md:3-6](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/skills/nvidia-ontology-query/SKILL.md#L3-L6)。
+*   **目的：** 查询 Auto Ontology，验证语义层覆盖范围，并验证生成的 SQL、行计数、截断标志和自然语言回答 [skills/nvidia-ontology-query/SKILL.md:3-6](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/skills/nvidia-ontology-query/SKILL.md#L3-L6)。
 *   **关键工作流程：** 按照序列 `check_readiness` $\rightarrow$ `search_terms` $\rightarrow$ `check_answerable` $\rightarrow$ `ask_question` 强制执行 MCP 优先读取操作，并使用经过身份验证的 Next.js REST 网关(`/api/chat/completions`) 作为后备 [skills/nvidia-ontology-query/SKILL.md:54-65](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/skills/nvidia-ontology-query/SKILL.md#L54-L65)。
 *   **评估：** 以 13 项积极任务为基准，克劳德代码实现 100.0% 正确率（较基线提升 +52.3 点）[skills/nvidia-ontology-query/skill-card.md:21-78](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/skills/nvidia-ontology-query/skill-card.md#L21-L78)。
 

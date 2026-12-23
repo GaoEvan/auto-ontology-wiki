@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-semantic-compilation-04" width="937" class="flowchart" viewBox="-20 -31 936.14453125 763.7999877929688" role="img" height="764" aria-labelledby="fig-semantic-compilation-04-title"><title id="fig-semantic-compilation-04-title">PII 标记和属性传播管道。</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-semantic-compilation-04" width="937" class="flowchart" viewBox="-20 -31 936.14453125 763.7999877929688" role="img" height="764" aria-labelledby="fig-semantic-compilation-04-title"><title id="fig-semantic-compilation-04-title">PII 标记和属性传播流程。</title><metadata xml:space="preserve">graph TD
     subgraph PIISpace ["PII 检测和传播"]
         PI1["realign_sql_attribute_pii"] --&gt; PI2["get_tag_by_name"]
         PI2 --&gt; PI3["_embed_sql_attribute"]

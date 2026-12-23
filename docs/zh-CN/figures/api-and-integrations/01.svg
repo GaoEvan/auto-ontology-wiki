@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-api-and-integrations-01" width="733" class="flowchart" viewBox="-20 -31 732.923828125 840" role="img" height="840" aria-labelledby="fig-api-and-integrations-01-title"><title id="fig-api-and-integrations-01-title">API 表面概述</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-api-and-integrations-01" width="733" class="flowchart" viewBox="-20 -31 732.923828125 840" role="img" height="840" aria-labelledby="fig-api-and-integrations-01-title"><title id="fig-api-and-integrations-01-title">API 接口概览</title><metadata xml:space="preserve">graph TD
     subgraph "前端 (Next.js)"
         FE_UI["UserInterface"]
         FE_API["ApiRouteHandlers"]

@@ -31,9 +31,9 @@
 
 Auto Ontology 堆栈通过 Docker Compose 进行编排，为关系和向量持久性、后端 REST 服务、后台工作人员、迁移作业和 Next.js 前端应用程序 [docker-compose.yml:5-174](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L5-L174) 定义独立容器。
 
-持久性由 PostgreSQL 17 管理，并启用 `pgvector` 扩展 [docker-compose.yml:6-7](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L6-L7)。架构管理分为两个专用初始化作业：`auto-ontology-migrate`，用于`public`架构 [docker-compose.yml:108-123](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L108-L123)上的后端Alembic迁移，以及`frontend-migrate`，用于Prisma架构同步 [docker-compose.yml:130-149](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L130-L149)。
+数据持久化由 PostgreSQL 17 提供，数据库启用了 `pgvector` 扩展 [docker-compose.yml:6-7](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L6-L7)。数据库模式由两个专用初始化作业管理：`auto-ontology-migrate`，用于`public`架构 [docker-compose.yml:108-123](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L108-L123)中的后端 Alembic 迁移，以及`frontend-migrate`，用于同步 Prisma 数据库模式 [docker-compose.yml:130-149](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L130-L149)。
 
-### 标题：集装箱和港口拓扑
+### 容器与端口拓扑
 
 <p><a href="./figures/getting-started/01.svg?raw=1"><img src="./figures/getting-started/01.svg" alt="本地 Docker 容器与端口拓扑（链接到原图）" width="700"></a></p>
 
@@ -67,7 +67,7 @@ Auto Ontology 堆栈通过 Docker Compose 进行编排，为关系和向量持�
 环境模式还控制解析器规则、交互式澄清工作流程和主动数据库探测 [.env.example:88-147](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L88-L147)。关键标志包括：
 *   `INTERACTIVE`：启用澄清和实体解析管道的主开关 [.env.example:88-93](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L88-L93)。
 *   `ASK_OUTPUT_TYPE`：控制模式提示是否评估问题是否需要标量或表格响应 [.env.example:95-103](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L95-L103)。
-*   `DB_PROBE_PROACTIVE`、`DB_PROBE_JSONB_PATH_CHECK`、`DB_PROBE_JOIN_PATH_CHECK`：实时数据库验证检查，对源数据库执行预执行探测，以防止幻觉过滤器或无效连接 [.env.example:118-137](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L118-L137)。
+*   `DB_PROBE_PROACTIVE`、`DB_PROBE_JSONB_PATH_CHECK`、`DB_PROBE_JOIN_PATH_CHECK`：实时数据库验证检查，对源数据库执行预执行探测，以防止模型虚构的筛选条件或无效连接 [.env.example:118-137](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L118-L137)。
 
 源码出处： [README.md:55-87](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L55-L87), [.env.example:1-148](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L1-L148)
 
@@ -86,21 +86,21 @@ Auto Ontology 堆栈通过 Docker Compose 进行编排，为关系和向量持�
 
 ---
 
-## 4. 开发者工具和本地摄取管道
+## 4. 开发者工具和本地摄取流程
 
 `dev_tools.local_ingest` 等开发人员实用程序可自动执行模式提取、密集向量嵌入生成和批量向量存储持久化 [dev_tools/local_ingest.py:1-72](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/dev_tools/local_ingest.py#L1-L72)。
 
 ### 本地摄取数据流 (`local_ingest.py`)
 该管道连接到`CONNECTION_STRINGS`中定义的外部源数据库，通过`ingest_catalog`提取数据库模式，计算向量表示，并将记录写入`PostgresVDB`[dev_tools/local_ingest.py:32-52](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/dev_tools/local_ingest.py#L32-L52)。
 
-### 标题：本地摄取数据流
+### 本地摄取流程示意
 
-<p><a href="./figures/getting-started/02.svg?raw=1"><img src="./figures/getting-started/02.svg" alt="标题：本地摄取数据流（链接到原图）" width="440"></a></p>
+<p><a href="./figures/getting-started/02.svg?raw=1"><img src="./figures/getting-started/02.svg" alt="本地摄取流程示意（链接到原图）" width="440"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/getting-started/02.svg?raw=1"><img src="./figures/getting-started/02.svg" alt="标题：本地摄取数据流" width="560"></a></p>
+<p><a href="./figures/getting-started/02.svg?raw=1"><img src="./figures/getting-started/02.svg" alt="本地摄取流程示意" width="560"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/getting-started/02.svg?raw=1)
 
@@ -117,6 +117,6 @@ Auto Ontology 堆栈通过 Docker Compose 进行编排，为关系和向量持�
 ### 配置的启动目标
 *   **调试本地摄取**：使用从 `.env` [.vscode/launch.json:7-17](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.vscode/launch.json#L7-L17) 加载的环境变量执行 `dev_tools.local_ingest`。
 *   **调试摄取服务**：启动后台摄取工作模块`auto_ontology.ingestion_service`[.vscode/launch.json:18-28](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.vscode/launch.json#L18-L28)。
-*   **调试自动本体服务器**：运行FastAPI服务器入口点`auto_ontology.server`，并禁用热重载以进行断点检查 [.vscode/launch.json:29-40](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.vscode/launch.json#L29-L40)。
+*   **调试 Auto Ontology 服务端**：运行FastAPI服务器入口点`auto_ontology.server`，并禁用热重载以进行断点检查 [.vscode/launch.json:29-40](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.vscode/launch.json#L29-L40)。
 
 源码出处： [.vscode/launch.json:1-41](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.vscode/launch.json#L1-L41)

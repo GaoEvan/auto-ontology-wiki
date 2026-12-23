@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-entity-resolution-03" width="718" class="flowchart" viewBox="-20 -9 717.88671875 1446.8046875" role="img" height="1447" aria-labelledby="fig-entity-resolution-03-title"><title id="fig-entity-resolution-03-title">输出类型检测、意图解析和提示注入</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-entity-resolution-03" width="718" class="flowchart" viewBox="-20 -9 717.88671875 1446.8046875" role="img" height="1447" aria-labelledby="fig-entity-resolution-03-title"><title id="fig-entity-resolution-03-title">输出类型识别、意图解析与提示补充</title><metadata xml:space="preserve">graph TD
     subgraph "OutputResolutionFlow"
         M["IncomingUserQuestion"] --&gt; N{"QuestionIntentAgent.execute()"}
         N --&gt; O["QuestionIntentModelValidation"]

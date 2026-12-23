@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-text-to-sql-01" width="560" class="flowchart" viewBox="-75.7421875 -9 560 830.5999755859375" role="img" height="831" aria-labelledby="fig-text-to-sql-01-title"><title id="fig-text-to-sql-01-title">管道架构和状态管理</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-text-to-sql-01" width="560" class="flowchart" viewBox="-75.7421875 -9 560 830.5999755859375" role="img" height="831" aria-labelledby="fig-text-to-sql-01-title"><title id="fig-text-to-sql-01-title">处理架构与状态管理</title><metadata xml:space="preserve">graph TD
     sub5["ClientPayload TextToSQLPayload"] --&gt;|"_build_state"| sub6["StateBuilder main.py"]
     sub6 --&gt;|"AgentState"| sub1["QuestionIntent QuestionIntentAgent"]
     sub1 --&gt;|"CandidateRetrieval"| sub2["CandidatePreparation CandidatePreparationAgent"]

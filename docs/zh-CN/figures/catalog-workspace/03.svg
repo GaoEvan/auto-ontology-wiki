@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-catalog-workspace-03" width="560" class="flowchart" viewBox="-124.8515625 -9 560 573" role="img" height="573" aria-labelledby="fig-catalog-workspace-03-title"><title id="fig-catalog-workspace-03-title">4.目录节点修补和API集成</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-catalog-workspace-03" width="560" class="flowchart" viewBox="-124.8515625 -9 560 573" role="img" height="573" aria-labelledby="fig-catalog-workspace-03-title"><title id="fig-catalog-workspace-03-title">4.目录节点更新与 API 集成</title><metadata xml:space="preserve">graph TD
     ComposerUI["SinglePageComposer UI 编辑"] --&gt; UpdateNode["datasources.updateNode()"]
     UpdateNode --&gt; PatchEndpoint["PATCH /nodes/:id"]
     PatchEndpoint --&gt; PatchTree["patchNodeInTree()"]

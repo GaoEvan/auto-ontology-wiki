@@ -33,16 +33,16 @@
 
 ---
 
-## 1. SSE 流媒体架构和 API 客户端
+## 1. SSE 流式传输架构与 API 客户端
 
 聊天子系统使用服务器发送事件 (SSE) 从后端传输实时代理执行状态、生成的 SQL、结果和图表。由于 Next.js 开发服务器会重写缓冲区流响应，因此专用的自定义路由处理程序 (`frontend/app/api/chat/completions/route.ts`) 将 HTTP 流量代理到 FastAPI 后端，同时保留分块传输编码 (`text/event-stream`) [frontend/app/api/chat/completions/route.ts:5-15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/api/chat/completions/route.ts#L5-L15)。
 
-<p><a href="./figures/chat/01.svg?raw=1"><img src="./figures/chat/01.svg" alt="1. SSE 流媒体架构和 API 客户端（链接到原图）" width="590"></a></p>
+<p><a href="./figures/chat/01.svg?raw=1"><img src="./figures/chat/01.svg" alt="1. SSE 流式传输架构与 API 客户端（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/chat/01.svg?raw=1"><img src="./figures/chat/01.svg" alt="1. SSE 流媒体架构和 API 客户端" width="718"></a></p>
+<p><a href="./figures/chat/01.svg?raw=1"><img src="./figures/chat/01.svg" alt="1. SSE 流式传输架构与 API 客户端" width="718"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/chat/01.svg?raw=1)
 
@@ -102,11 +102,11 @@
 
 ---
 
-## 4. 消息管道和 Illumex 风格的两部分响应
+## 4. 消息处理流程和 Illumex 风格的两部分响应
 
 Auto Ontology 采用 Illumex 风格的 2 部分辅助响应格式，由 `frontend/lib/answerMessages.ts` 管理：
 
-1. **消息 1 (Prose + SQL)**：当代理完成 SQL 查询和自然语言答案 (`buildSqlAnswerMessage`) [frontend/lib/answerMessages.ts:61-75](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/answerMessages.ts#L61-L75) 的制定后立即发送。图表栅栏（` ```图表`）已从消息 1 中删除，因此散文保持干净 [frontend/lib/answerMessages.ts:42-46](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/answerMessages.ts#L42-L46)。
+1. **消息 1 (自然语言回答 + SQL)**：当智能体生成 SQL 查询和自然语言回答 (`buildSqlAnswerMessage`) [frontend/lib/answerMessages.ts:61-75](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/answerMessages.ts#L61-L75) 后立即发送。消息 1 会移除图表代码块（`` ```chart ``），保证正文只显示应有的文本 [frontend/lib/answerMessages.ts:42-46](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/answerMessages.ts#L42-L46)。
 2. **消息 2（图表或结果表）**：在 `_pump` SSE 阶段期间在服务器端生成，并通过后续 `charts` 事件传递，包含结构化图表、轮播或后备结果网格 [frontend/types/chat.ts:75-86](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/chat.ts#L75-L86)。
 
 源码出处： [frontend/lib/answerMessages.ts:1-75](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/answerMessages.ts#L1-L75), [frontend/types/chat.ts:75-86](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/chat.ts#L75-L86)

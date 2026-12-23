@@ -40,7 +40,7 @@ Auto Ontology的前端是一个使用React 19（`frontend/package.json:37`，`fr
 
 ## 数据获取和状态管理
 
-前端的数据获取主要使用`TanStack Query`[frontend/package.json:29](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/package.json#L29)进行管理。 `RootLayout` 预取共享数据，例如词汇标签、区域和连接，以确保这些公共列表在页面加载后立即可用 [frontend/app/layout.tsx:76-84](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/layout.tsx#L76-L84)。这种预取机制与`HydrationBoundary`[frontend/app/layout.tsx:113](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/layout.tsx#L113)相结合，确保数据在客户端得到水化。 API 客户端模块和自定义挂钩抽象数据获取逻辑。前端通过代理请求 [frontend/next.config.ts:11-15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/next.config.ts#L11-L15) 的专用 Next.js 路由处理程序与 Python 后端通信。
+前端的数据获取主要使用`TanStack Query`[frontend/package.json:29](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/package.json#L29)进行管理。 `RootLayout` 预取共享数据，例如标签、区域和连接，以确保这些公共列表在页面加载后立即可用 [frontend/app/layout.tsx:76-84](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/layout.tsx#L76-L84)。这种预取机制与`HydrationBoundary`[frontend/app/layout.tsx:113](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/layout.tsx#L113)相结合，确保数据在客户端得到水化。 API 客户端模块和自定义挂钩抽象数据获取逻辑。前端通过代理请求 [frontend/next.config.ts:11-15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/next.config.ts#L11-L15) 的专用 Next.js 路由处理程序与 Python 后端通信。
 
 详情请参见[应用框架、路由与数据获取](./app-shell.md)。
 
@@ -63,7 +63,7 @@ Auto Ontology的前端是一个使用React 19（`frontend/package.json:37`，`fr
 
 ## 专题页面
 
-前端分为几个关键功能区域，每个区域都解决汽车本体平台的特定方面：
+前端分为几个关键功能区域，每个区域都负责 Auto Ontology 平台的一项功能：
 
 ### 聊天体验
 该部分提供自然语言聊天界面，允许用户与语义层进行交互。它包括用于流式传输聊天响应、显示思考步骤和呈现结果图表的组件。
@@ -76,12 +76,12 @@ Auto Ontology的前端是一个使用React 19（`frontend/package.json:37`，`fr
 详情请参见[数据目录工作区](./catalog-workspace.md)。
 
 ### 术语、属性与 SinglePageComposer
-该领域侧重于定义和管理语义层。它利用基于部分的编写器框架来编辑术语、列属性和 SQL 属性，支持认证工作流程和延迟补丁保存。
+该领域侧重于定义和管理语义层。它利用按区块组织的页面编辑框架来编辑术语、列属性和 SQL 属性，支持认证工作流程和延迟保存修改。
 
 详情请参见[术语、属性与 SinglePageComposer](./terms-and-attributes.md)。
 
 ### 图探索
-图形探索功能提供了用于理解数据和语义关系的可视化界面。它使用`Sigma.js`[frontend/package.json:41](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/package.json#L41)来渲染交互式图形，支持节点扩展、悬停卡和路径可视化。
+图探索功能提供了用于理解数据和语义关系的可视化界面。它使用`Sigma.js`[frontend/package.json:41](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/package.json#L41)来渲染交互式图形，支持节点扩展、悬停卡和路径可视化。
 
 详情请参见[图探索](./graph-exploration.md)。
 
@@ -94,7 +94,7 @@ Auto Ontology的前端是一个使用React 19（`frontend/package.json:37`，`fr
 详情请参见[发现、全局搜索与分析](./discovery-and-search.md)。
 
 ### 设置与管理
-设置和管理区域提供用于管理平台各个方面的界面，包括连接、区域、标签、规则、PII 设置、语义编译、代理设置、用户管理、SSO 配置和模型 import/export.
+设置和管理区域提供用于管理平台各个方面的界面，包括连接、区域、标签、规则、PII 设置、语义编译、智能体设置、用户管理、SSO 配置和模型导入与导出。
 
 详情请参见[设置与管理](./settings.md)。
 

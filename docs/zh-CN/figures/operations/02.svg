@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-operations-02" width="847" class="flowchart" viewBox="-20 -31 846.15625 546.7999877929688" role="img" height="547" aria-labelledby="fig-operations-02-title"><title id="fig-operations-02-title">CI/CD 管道映射</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-operations-02" width="847" class="flowchart" viewBox="-20 -31 846.15625 546.7999877929688" role="img" height="547" aria-labelledby="fig-operations-02-title"><title id="fig-operations-02-title">CI/CD 流水线映射</title><metadata xml:space="preserve">graph TD
   subgraph NaturalLanguage["自然语言空间"]
     G["发布编排"]
     H["版本解析器操作"]

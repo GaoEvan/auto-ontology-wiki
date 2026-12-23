@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-pii-01" width="761" class="flowchart" viewBox="-20 -9 760.875 977" role="img" height="977" aria-labelledby="fig-pii-01-title"><title id="fig-pii-01-title">图：检测管道（自然语言空间到代码实体空间）</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-pii-01" width="761" class="flowchart" viewBox="-20 -9 760.875 977" role="img" height="977" aria-labelledby="fig-pii-01-title"><title id="fig-pii-01-title">图：检测流程（自然语言空间到代码实体空间）</title><metadata xml:space="preserve">graph TD
   ColumnInputNode["ColumnInput (auto_ontology/pii_detection/models.py)"] --&gt; NormalizeFunc["标准化（）（auto_ontology/pii_detection/rules.py）"]
   NormalizeFunc --&gt; EvalRules["evaluate_rules() (auto_ontology/pii_detection/rules.py)"]
   EvalRules --&gt; MatchDecision{"直接匹配还是条件匹配？"}

@@ -33,17 +33,17 @@
 
 </details>
 
-本页详细介绍了用于管理“术语”、“列属性”和“SQL 属性”的前端组件架构、数据流和 API 绑定。该系统的核心是基于部分的编写器框架 (`SinglePageComposer`) [frontend/common/SinglePageComposer.tsx:7-139](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L7-L139)，它标准化了跨目录和语义实体的渲染、编辑状态、认证控制和延迟补丁持久性。
+本页详细介绍了用于管理“术语”、“列属性”和“SQL 属性”的前端组件架构、数据流和 API 绑定。该系统的核心是按区块组织的页面编辑框架 (`SinglePageComposer`) [frontend/common/SinglePageComposer.tsx:7-139](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L7-L139)，它标准化了跨目录和语义实体的渲染、编辑状态、认证控制和延迟保存修改。
 
 ---
 
-## 1. SinglePageComposer 框架和截面类型
+## 1. SinglePageComposer 框架与区块类型
 
 `SinglePageComposer` 组件 [frontend/common/SinglePageComposer.tsx:100-155](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L100-L155) 充当结构化细节视图的多态引擎。它使用一组类型化的 `ComposerSection` 定义 [frontend/types/composer-section.ts:204-215](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/composer-section.ts#L204-L215) 并呈现一个由标题、可选 left/right 面板 [frontend/common/SinglePageComposer.tsx:106-107](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L106-L107) 和垂直堆叠部分组成的布局。
 
-### 部分种类和接口
+### 区块类型与接口
 
-部分的类型由`ComposerSectionKind`[frontend/enums/datasources.ts:28-46](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/enums/datasources.ts#L28-L46)枚举，将自然语言概念映射到具体的React渲染块：
+区块的类型由`ComposerSectionKind`[frontend/enums/datasources.ts:28-46](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/enums/datasources.ts#L28-L46)枚举，将自然语言概念映射到具体的React渲染块：
 * `TEXT_CARD`：渲染文本块，支持编辑和AI驱动的描述建议 [frontend/types/composer-section.ts:14-23](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/composer-section.ts#L14-L23)。
 * `TAG_LIST`：处理纯字符串集合（e.g.、同义词或样本值）[frontend/types/composer-section.ts:25-36](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/composer-section.ts#L25-L36)。
 * `INFO_GRID`：显示标签值键对 [frontend/types/composer-section.ts:38-43](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/composer-section.ts#L38-L43)。
@@ -52,12 +52,12 @@
 * `SQL_BLOCK`：使用 `SqlBlock` [frontend/common/SinglePageComposer.tsx:32](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L32) 呈现语法突出显示的 SQL 表达式。
 * `OWNER`：通过`OwnersSelect`[frontend/common/SinglePageComposer.tsx:38](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L38)和`OwnerLabel`[frontend/common/SinglePageComposer.tsx:37](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L37)管理user/group所有权分配。
 
-<p><a href="./figures/terms-and-attributes/01.svg?raw=1"><img src="./figures/terms-and-attributes/01.svg" alt="部分种类和接口（链接到原图）" width="590"></a></p>
+<p><a href="./figures/terms-and-attributes/01.svg?raw=1"><img src="./figures/terms-and-attributes/01.svg" alt="区块类型与接口（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/terms-and-attributes/01.svg?raw=1"><img src="./figures/terms-and-attributes/01.svg" alt="部分种类和接口" width="880"></a></p>
+<p><a href="./figures/terms-and-attributes/01.svg?raw=1"><img src="./figures/terms-and-attributes/01.svg" alt="区块类型与接口" width="880"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/terms-and-attributes/01.svg?raw=1)
 
@@ -73,7 +73,7 @@
 
 ---
 
-## 2. TermsView和页面构成
+## 2. TermsView 与页面组成
 
 `TermsView` 组件 [frontend/components/termsPage/TermsView.tsx:6-48](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/termsPage/TermsView.tsx#L6-L48) 管理分页术语列表 (`TermCard`) [frontend/components/termsPage/TermsView.tsx:119-184](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/termsPage/TermsView.tsx#L119-L184) 以及单个术语、列属性和 SQL 属性详细信息页面。
 
@@ -101,11 +101,11 @@
 
 ---
 
-## 3.列和SQL属性编辑
+## 3. 列属性与 SQL 属性编辑
 
 属性表示业务术语和物理数据库结构或语义 SQL 表达式之间的联系。
 
-### 数据契约和API集成
+### 数据契约与 API 集成
 
 * **列属性 (`ColumnAttribute`)**：表示通过 `HAS_ATTRIBUTE` 映射到术语或通过 `SEMANTIC_FK` [frontend/types/terms.ts:77-96](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/terms.ts#L77-L96) 引用的列。通过`termsApi.updateColumnAttribute`[frontend/api/terms.ts:101-109](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/terms.ts#L101-L109)编辑。
 * **SQL 属性 (`SqlAttribute`)**：表示由 SQL 表达式 [frontend/types/terms.ts:97-111](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/terms.ts#L97-L111) 定义的虚拟计算指标。通过 `sqlAttributesApi` [frontend/api/sqlAttributes.ts:50-67](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/sqlAttributes.ts#L50-L67) 和代理路由 [frontend/app/api/sql-attributes/[attr_id]/route.ts:11-30](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/api/sql-attributes/%5Battr_id%5D/route.ts#L11-L30) 进行管理。
@@ -123,7 +123,7 @@
 
 ---
 
-## 4. 认证和延期补丁保存
+## 4. 认证状态与延迟保存修改
 
 该框架使用延迟补丁机制将 UI 表单输入与后端持久性分离。
 

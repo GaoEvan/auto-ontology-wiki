@@ -143,9 +143,9 @@ Auto Ontology中的授权是通过`frontend/auth/auth-access.ts`[frontend/auth/a
 - [frontend/auth/auth-access.ts:62-64](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth-access.ts#L62-L64)
 - [frontend/auth/auth-access.ts:90](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth-access.ts#L90)
 
-## Bearer/API代币
+## Bearer 令牌与 API 令牌
 
-Auto Ontology支持使用API令牌和不记名令牌的机器对机器身份验证。
+Auto Ontology 支持使用 API 令牌和 Bearer 令牌进行服务间身份验证。
 
 ### API 令牌
 
@@ -153,9 +153,9 @@ API 令牌为脚本编写和自动化提供长期凭证。 `better-auth` 中的 
 *   令牌以`auto_ontology_`为前缀以进行识别。
 *   如果用户拥有`apiToken: manage`权限 [frontend/common/UserMenu.tsx:32-35](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/UserMenu.tsx#L32-L35)，则可以通过用户菜单下拉菜单（`UserMenu.tsx`）管理自己的API令牌。
 
-### 承载令牌（SSO ID 令牌）
+### Bearer 令牌（SSO ID 令牌）
 
-对于服务到服务的调用，不记名令牌（特别是 SSO ID 令牌）使用 `frontend/auth/bearer.ts` 进行验证。
+对于服务间调用，系统使用 `frontend/auth/bearer.ts` 验证 Bearer 令牌（尤其是 SSO ID 令牌）。
 *   `verifyBearer` 函数从 `Authorization` 标头中提取令牌，并根据配置的 SSO 提供商的 JWKS 端点对其进行验证。
 *   如果有效，则返回包含主题、电子邮件和姓名的 `BearerPrincipal` 以授权 API 事务。
 
@@ -192,13 +192,13 @@ Auto Ontology 通过 Better Auth [frontend/auth/auth.ts:12](https://github.com/N
 
 ### 单点登录发现
 
-自动本体通过`/.well-known/oauth-authorization-server`公开SSO发现元数据，以允许OIDC/OAuth客户端发现端点和配置选项。助手`isSsoConfigured`查询数据库以检查是否存在`SsoProvider`记录 [frontend/auth/auth.ts:63](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth.ts#L63)。
+Auto Ontology通过`/.well-known/oauth-authorization-server`公开SSO发现元数据，以允许OIDC/OAuth客户端发现端点和配置选项。辅助函数`isSsoConfigured`查询数据库以检查是否存在`SsoProvider`记录 [frontend/auth/auth.ts:63](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth.ts#L63)。
 
-### 用户分辨率
+### 用户身份解析
 
 用户身份通过三个主要途径解析：
 1.  **会话 Cookie**：通过客户端视图上的 Better Auth 的 `useSession()` 以及服务器端点上的权威上下文检查 [frontend/app/login/page.tsx:77](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/login/page.tsx#L77) 进行验证。
-2.  **不记名令牌**：通过用于编程和 AI 代理调用的 JWKS 解析进行验证。
+2.  **Bearer 令牌**：通过用于程序化调用和 AI 智能体调用的 JWKS 解析进行验证。
 3.  **邀请和配置流程**：由 `frontend/lib/invitations.ts` 处理，它管理邀请令牌生成、TTL 过期（48 小时）、密码哈希和 Prisma [frontend/lib/invitations.ts:1-306](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/invitations.ts#L1-L306) 中的帐户创建。
 
 <p><a href="./figures/auth-and-sso/05.svg?raw=1"><img src="./figures/auth-and-sso/05.svg" alt="单点登录发现与用户身份解析（链接到原图）" width="590"></a></p>

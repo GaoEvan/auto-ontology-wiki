@@ -34,7 +34,7 @@
 
 ---
 
-## 封装和模块图
+## 软件包与模块分布图
 
 该仓库分为不同的子目录，分隔 Python 后端、Next.js 前端、模型上下文协议 (MCP) 服务器、Kubernetes 配置和智能体技能包。
 
@@ -61,7 +61,7 @@ Auto Ontology 在 Python 后端和 Next.js 前端强制执行严格的编码规�
 
 ### 后端标准 (`auto_ontology`)
 * **数据访问层：** 所有查询均使用 SQLAlchemy Core 执行（无 ORM）； `auto_ontology/dal/schema.py` 充当模式 [CLAUDE.md:33](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/CLAUDE.md#L33) 的单一事实来源。
-* **迁移：** 模式突变必须经过 Alembic 修订 (`uv run alembic revision --autogenerate -m "..."`) [CLAUDE.md:33](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/CLAUDE.md#L33)。禁止手动编辑应用的迁移 [CLAUDE.md:33](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/CLAUDE.md#L33)。
+* **迁移：** 数据库模式变更必须经过 Alembic 修订 (`uv run alembic revision --autogenerate -m "..."`) [CLAUDE.md:33](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/CLAUDE.md#L33)。禁止手动编辑应用的迁移 [CLAUDE.md:33](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/CLAUDE.md#L33)。
 * **API 路由：** 所有路由都位于 `/api/` 前缀下，在 `auto_ontology/server/datasources/router.py` 等模块中实现，并在 `service.py` [CLAUDE.md:36](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/CLAUDE.md#L36) 中处理编排。
 * **类型安全和处理程序：** 所有函数签名 [CLAUDE.md:37](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/CLAUDE.md#L37) 都需要类型提示。异常处理程序使用普通的 `def` 而不是 `async def` [CLAUDE.md:38](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/CLAUDE.md#L38)。
 * **检查和格式化：** 通过 `ruff check` 和 `ruff format` [CLAUDE.md:34](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/CLAUDE.md#L34) 强制执行。
@@ -72,18 +72,18 @@ Auto Ontology 在 Python 后端和 Next.js 前端强制执行严格的编码规�
 * **样式和组件：** Tailwind CSS 4 专用；禁止使用内联样式和单独的组件 CSS 文件 [frontend/CLAUDE.md:15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/CLAUDE.md#L15)。组件被写成箭头函数 [frontend/CLAUDE.md:14](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/CLAUDE.md#L14)。
 * **格式化：** Prettier 格式化通过 CI 检查 [frontend/CLAUDE.md:12](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/CLAUDE.md#L12) 进行验证。
 
-<p><a href="./figures/contributing/02.svg?raw=1"><img src="./figures/contributing/02.svg" alt="验证管道展示了从本地执行到代码验证的质量关卡。（链接到原图）" width="590"></a></p>
+<p><a href="./figures/contributing/02.svg?raw=1"><img src="./figures/contributing/02.svg" alt="验证流程展示了从本地执行到代码验证的质量关卡。（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
 
-<p><a href="./figures/contributing/02.svg?raw=1"><img src="./figures/contributing/02.svg" alt="验证管道展示了从本地执行到代码验证的质量关卡。" width="723"></a></p>
+<p><a href="./figures/contributing/02.svg?raw=1"><img src="./figures/contributing/02.svg" alt="验证流程展示了从本地执行到代码验证的质量关卡。" width="723"></a></p>
 
 [单独打开 SVG，用浏览器缩放](./figures/contributing/02.svg?raw=1)
 
 </details>
 
-*图 2：验证管道展示了从本地执行到代码验证的质量关卡。*
+*图 2：验证流程展示了从本地执行到代码验证的质量关卡。*
 
 源码出处： [CLAUDE.md:31-39](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/CLAUDE.md#L31-L39), [frontend/CLAUDE.md:9-18](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/CLAUDE.md#L9-L18)
 
@@ -106,12 +106,12 @@ Auto Ontology 在 Python 后端和 Next.js 前端强制执行严格的编码规�
 
 ## 贡献和审查自动化
 
-贡献生命周期依赖于本地飞行前测试套件、持续集成检查和自动化 AI 代码审查配置。
+贡献生命周期依赖于提交前在本地运行的测试、持续集成检查和自动化 AI 代码审查配置。
 
-### 外部捐款政策
+### 外部贡献政策
 根据`CONTRIBUTING.md`，该项目目前不接受外部贡献；从维护团队外部提交的问题和 PR 不会被审查或合并 [CONTRIBUTING.md:9-13](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/CONTRIBUTING.md#L9-L13)。
 
-### 本地飞行前验证命令
+### 提交前的本地检查命令
 在打开拉取请求之前，维护人员运行与 CI 门匹配的本地验证脚本 [CLAUDE.md:52-60](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/CLAUDE.md#L52-L60)：
 
 | 验证目标 | 命令 | 目的 |

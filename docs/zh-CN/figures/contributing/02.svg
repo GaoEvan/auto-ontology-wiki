@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-contributing-02" width="723" class="flowchart" viewBox="-20 -9 722.796875 787.8125" role="img" height="788" aria-labelledby="fig-contributing-02-title"><title id="fig-contributing-02-title">验证管道展示了从本地执行到代码验证的质量关卡。</title><metadata xml:space="preserve">graph TD
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-contributing-02" width="723" class="flowchart" viewBox="-20 -9 722.796875 787.8125" role="img" height="788" aria-labelledby="fig-contributing-02-title"><title id="fig-contributing-02-title">验证流程展示了从本地执行到代码验证的质量关卡。</title><metadata xml:space="preserve">graph TD
     DevChange["开发者代码修改"] --&gt; FormatCheck{File Type?}
 
     FormatCheck --&gt;|Python /auto_ontology| RuffCheck["uv run ruff 检查和格式"]

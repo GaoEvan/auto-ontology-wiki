@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-text-to-sql-02" width="843" class="flowchart" viewBox="-20 -31 842.5390625 599.5999755859375" role="img" height="600" aria-labelledby="fig-text-to-sql-02-title"><title id="fig-text-to-sql-02-title">管道架构和状态管理（图 2）</title><metadata xml:space="preserve">graph LR
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="fig-text-to-sql-02" width="843" class="flowchart" viewBox="-20 -31 842.5390625 599.5999755859375" role="img" height="600" aria-labelledby="fig-text-to-sql-02-title"><title id="fig-text-to-sql-02-title">处理架构与状态管理（图 2）</title><metadata xml:space="preserve">graph LR
     subgraph NaturalLanguageSpace ["自然语言空间"]
         NL1["用户问题和证据"]
         NL2["问题意图和子类型"]
