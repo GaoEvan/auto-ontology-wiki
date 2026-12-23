@@ -68,7 +68,16 @@ MCP 服务端点通过 Helm Chart值 [helm/auto-ontology/values.yaml:81-82](http
 
 ### API 表面概述
 
-[![API 表面概述](./figures/api-and-integrations/01.svg)](./figures/api-and-integrations/01.svg?raw=1)
+<p><a href="./figures/api-and-integrations/01.svg?raw=1"><img src="./figures/api-and-integrations/01.svg" alt="API 表面概述（预览，链接到原图）" width="200"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/api-and-integrations/01.svg?raw=1"><img src="./figures/api-and-integrations/01.svg" alt="API 表面概述" width="733"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/api-and-integrations/01.svg?raw=1)
+
+</details>
 
 源码出处：
 - [docs/openapi/README.md:21-24](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L21-L24)
@@ -77,7 +86,16 @@ MCP 服务端点通过 Helm Chart值 [helm/auto-ontology/values.yaml:81-82](http
 
 ### OpenAPI 规格生成流程
 
-[![OpenAPI 规格生成流程](./figures/api-and-integrations/02.svg)](./figures/api-and-integrations/02.svg?raw=1)
+<p><a href="./figures/api-and-integrations/02.svg?raw=1"><img src="./figures/api-and-integrations/02.svg" alt="OpenAPI 规格生成流程（预览，链接到原图）" width="274"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/api-and-integrations/02.svg?raw=1"><img src="./figures/api-and-integrations/02.svg" alt="OpenAPI 规格生成流程" width="880"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/api-and-integrations/02.svg?raw=1)
+
+</details>
 
 源码出处：
 - [docs/openapi/README.md:13-59](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L13-L59)
@@ -87,7 +105,16 @@ MCP 服务端点通过 Helm Chart值 [helm/auto-ontology/values.yaml:81-82](http
 
 数据访问层（DAL）公开`auto_ontology/dal/tests/dal_surface.json`[auto_ontology/dal/tests/dal_surface.json](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tests/dal_surface.json)中记录的编程入口点，为内部后端消费者建立函数签名契约。
 
-[![DAL 表面](./figures/api-and-integrations/03.svg)](./figures/api-and-integrations/03.svg?raw=1)
+<p><a href="./figures/api-and-integrations/03.svg?raw=1"><img src="./figures/api-and-integrations/03.svg" alt="DAL 表面（预览，链接到原图）" width="300"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/api-and-integrations/03.svg?raw=1"><img src="./figures/api-and-integrations/03.svg" alt="DAL 表面" width="694"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/api-and-integrations/03.svg?raw=1)
+
+</details>
 
 源码出处：
 - [auto_ontology/dal/tests/dal_surface.json:2-69](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tests/dal_surface.json#L2-L69)

@@ -36,7 +36,16 @@
 检索流程通过`auto_ontology/retrieval/text_to_sql/state.py`中定义的类型化状态结构来管理执行状态。传入的 HTTP 请求提供一个 `TextToSQLPayload` [auto_ontology/retrieval/text_to_sql/state.py:34-65](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/state.py#L34-L65)，它通过 `_build_state` 标准化为 `AgentState` 图形容器 [auto_ontology/retrieval/text_to_sql/state.py:79-108](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/state.py#L79-L108)。
 
 标题：“PipelineExecutionFlow”
-[![管道架构和状态管理](./figures/text-to-sql/01.svg)](./figures/text-to-sql/01.svg?raw=1)
+<p><a href="./figures/text-to-sql/01.svg?raw=1"><img src="./figures/text-to-sql/01.svg" alt="管道架构和状态管理（预览，链接到原图）" width="154"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/text-to-sql/01.svg?raw=1"><img src="./figures/text-to-sql/01.svg" alt="管道架构和状态管理" width="560"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/text-to-sql/01.svg?raw=1)
+
+</details>
 
 源码出处：
 - `auto_ontology/retrieval/text_to_sql/state.py:34-108`
@@ -46,7 +55,16 @@
 为了将自然语言概念与底层执行结构联系起来，管道将传入查询和域规则直接映射到 Python 类和状态字典：
 
 标题：“NaturalLanguageToCodeEntityMapping”
-[![管道架构和状态管理（图 2）](./figures/text-to-sql/02.svg)](./figures/text-to-sql/02.svg?raw=1)
+<p><a href="./figures/text-to-sql/02.svg?raw=1"><img src="./figures/text-to-sql/02.svg" alt="管道架构和状态管理（图 2）（预览，链接到原图）" width="320"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/text-to-sql/02.svg?raw=1"><img src="./figures/text-to-sql/02.svg" alt="管道架构和状态管理（图 2）" width="843"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/text-to-sql/02.svg?raw=1)
+
+</details>
 
 源码出处：
 - `auto_ontology/retrieval/text_to_sql/state.py:34-65`

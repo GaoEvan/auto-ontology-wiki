@@ -37,7 +37,16 @@
 
 后端提供用于列出、创建、更新和验证自定义 SQL 查询的端点（`custom_analyses/service.py` 和 [auto_ontology/server/datasources/router.py:151-186](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/datasources/router.py#L151-L186)）。在持久化之前，使用验证例程根据目录模式检查 SQL 表达式。
 
-[![将自然语言接口桥接到自定义分析中的代码实体](./figures/visualization-and-analyses/01.svg)](./figures/visualization-and-analyses/01.svg?raw=1)
+<p><a href="./figures/visualization-and-analyses/01.svg?raw=1"><img src="./figures/visualization-and-analyses/01.svg" alt="将自然语言接口桥接到自定义分析中的代码实体（预览，链接到原图）" width="120"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/visualization-and-analyses/01.svg?raw=1"><img src="./figures/visualization-and-analyses/01.svg" alt="将自然语言接口桥接到自定义分析中的代码实体" width="560"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/visualization-and-analyses/01.svg?raw=1)
+
+</details>
 
 *图 1：将自然语言接口桥接到自定义分析中的代码实体*
 
@@ -50,7 +59,16 @@
 
 这些分析利用供应的 `kumorfm` 机器学习和图形预测轮 (`vendor/wheels/kumorfm-2.29.0-...whl`) 来执行预测关系特征建模查询。
 
-[![用于 PQL 和 KumoRFM 预测的自然语言编码实体空间](./figures/visualization-and-analyses/02.svg)](./figures/visualization-and-analyses/02.svg?raw=1)
+<p><a href="./figures/visualization-and-analyses/02.svg?raw=1"><img src="./figures/visualization-and-analyses/02.svg" alt="用于 PQL 和 KumoRFM 预测的自然语言编码实体空间（预览，链接到原图）" width="217"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/visualization-and-analyses/02.svg?raw=1"><img src="./figures/visualization-and-analyses/02.svg" alt="用于 PQL 和 KumoRFM 预测的自然语言编码实体空间" width="717"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/visualization-and-analyses/02.svg?raw=1)
+
+</details>
 
 *图 2：用于 PQL 和 KumoRFM 预测的自然语言编码实体空间*
 

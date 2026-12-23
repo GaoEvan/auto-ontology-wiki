@@ -130,7 +130,16 @@
 
 该应用程序使用 `Modal`、`ConfirmModal` 以及专门的组合包装器（如 `ModalCreateNewItem` [frontend/common/modal/ModalCreateNewItem.tsx:31-42](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/modal/ModalCreateNewItem.tsx#L31-L42)、`DataDetailsModal` [frontend/common/modal/DataDetailsModal.tsx:46-46](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/modal/DataDetailsModal.tsx#L46) 和 `SqlAttributesModal` [frontend/common/modal/SqlAttributesModal.tsx:47-47](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/modal/SqlAttributesModal.tsx#L47)）来显示覆盖对话框。
 
-[![模态对话框组件架构](./figures/shared-ui/01.svg)](./figures/shared-ui/01.svg?raw=1)
+<p><a href="./figures/shared-ui/01.svg?raw=1"><img src="./figures/shared-ui/01.svg" alt="模态对话框组件架构（预览，链接到原图）" width="320"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/shared-ui/01.svg?raw=1"><img src="./figures/shared-ui/01.svg" alt="模态对话框组件架构" width="880"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/shared-ui/01.svg?raw=1)
+
+</details>
 
 **图：模态组件架构**
 
@@ -168,7 +177,16 @@
 
 要使用图标，您需要导入 `Icon` 组件，并将所需的 `IconName` 作为 `name` 属性 [frontend/common/icons/Icon.tsx:132-135](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/icons/Icon.tsx#L132-L135) 传递。可以直接传递其他 SVG 属性来自定义图标的外观。
 
-[![图标组件数据流](./figures/shared-ui/02.svg)](./figures/shared-ui/02.svg?raw=1)
+<p><a href="./figures/shared-ui/02.svg?raw=1"><img src="./figures/shared-ui/02.svg" alt="图标组件数据流（预览，链接到原图）" width="212"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/shared-ui/02.svg?raw=1"><img src="./figures/shared-ui/02.svg" alt="图标组件数据流" width="560"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/shared-ui/02.svg?raw=1)
+
+</details>
 
 **图：图标组件数据流**
 

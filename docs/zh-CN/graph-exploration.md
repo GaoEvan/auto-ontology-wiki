@@ -51,7 +51,16 @@
 
 ### 图：自然语言空间到代码实体空间（探索数据管道）
 
-[![图：自然语言空间到代码实体空间（探索数据管道）](./figures/graph-exploration/01.svg)](./figures/graph-exploration/01.svg?raw=1)
+<p><a href="./figures/graph-exploration/01.svg?raw=1"><img src="./figures/graph-exploration/01.svg" alt="图：自然语言空间到代码实体空间（探索数据管道）（预览，链接到原图）" width="180"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/graph-exploration/01.svg?raw=1"><img src="./figures/graph-exploration/01.svg" alt="图：自然语言空间到代码实体空间（探索数据管道）" width="839"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/graph-exploration/01.svg?raw=1)
+
+</details>
 
 源码出处：
 - [frontend/components/explorationPage/ExplorationView.tsx](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/ExplorationView.tsx)
@@ -72,7 +81,16 @@
 
 ### 图：自然语言空间到代码实体空间（渲染和强制管道）
 
-[![图：自然语言空间到代码实体空间（渲染和强制管道）](./figures/graph-exploration/02.svg)](./figures/graph-exploration/02.svg?raw=1)
+<p><a href="./figures/graph-exploration/02.svg?raw=1"><img src="./figures/graph-exploration/02.svg" alt="图：自然语言空间到代码实体空间（渲染和强制管道）（预览，链接到原图）" width="282"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/graph-exploration/02.svg?raw=1"><img src="./figures/graph-exploration/02.svg" alt="图：自然语言空间到代码实体空间（渲染和强制管道）" width="878"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/graph-exploration/02.svg?raw=1)
+
+</details>
 
 源码出处：
 - [frontend/components/explorationPage/graph/GraphCanvas.tsx](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/graph/GraphCanvas.tsx)

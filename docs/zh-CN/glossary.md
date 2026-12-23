@@ -131,12 +131,30 @@ DAL（数据访问层）表面是指`auto_ontology.dal`模块的公共API契约�
 
 ### 自然语言到代码实体映射
 
-[![自然语言到代码实体映射](./figures/glossary/01.svg)](./figures/glossary/01.svg?raw=1)
+<p><a href="./figures/glossary/01.svg?raw=1"><img src="./figures/glossary/01.svg" alt="自然语言到代码实体映射（预览，链接到原图）" width="264"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/glossary/01.svg?raw=1"><img src="./figures/glossary/01.svg" alt="自然语言到代码实体映射" width="880"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/glossary/01.svg?raw=1)
+
+</details>
 
 源码出处： [docs/openapi/backend.json:36-98](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/backend.json#L36-L98), [frontend/types/terms.ts](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/terms.ts), [docs/openapi/backend.json:99-241](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/backend.json#L99-L241), [frontend/types/composer-section.ts](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/composer-section.ts), [frontend/enums/certification.ts](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/enums/certification.ts), [.env.example:88-117](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L88-L117), [.env.example:119-137](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L119-L137), [auto_ontology/dal/tests/dal_surface.json:28-45](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tests/dal_surface.json#L28-L45), [auto_ontology/ingestion_service/ingest.py](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/ingestion_service/ingest.py), [.env.example:64-66](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L64-L66), `auto_ontology/semantic_compiler/compiler.py`, [docker-compose.yml:6](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L6)
 
 ### 前端作曲家部分种类
 
-[![SinglePageComposer 分区类型与源码映射](./figures/glossary/02.svg)](./figures/glossary/02.svg?raw=1)
+<p><a href="./figures/glossary/02.svg?raw=1"><img src="./figures/glossary/02.svg" alt="SinglePageComposer 分区类型与源码映射（预览，链接到原图）" width="320"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/glossary/02.svg?raw=1"><img src="./figures/glossary/02.svg" alt="SinglePageComposer 分区类型与源码映射" width="880"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/glossary/02.svg?raw=1)
+
+</details>
 
 源码出处： [frontend/enums/datasources.ts](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/enums/datasources.ts), [frontend/common/SinglePageComposer.tsx:157-172](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L157-L172), [frontend/types/composer-section.ts](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/composer-section.ts)

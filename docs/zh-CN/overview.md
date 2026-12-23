@@ -28,7 +28,16 @@ Auto Ontology 是一个开源语义层和上下文平台，它将企业关系数
 
 Auto Ontology 堆栈围绕现代多语言架构构建，其中包括 Next.js Web 应用程序 (`frontend/`)、FastAPI 后端服务 (`auto_ontology.server`)、异步摄取工作进程 (`auto_ontology.ingestion_service`)、由 `pgvector` (`auto_ontology.dal.schema`) 支持的 Postgres 数据库，和 MCP 服务器（`auto_ontology_mcp`）[README.md:47-54](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L47-L54)；[docker-compose.yml:6-174](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L6-L174)。
 
-[![Auto Ontology 总体架构](./figures/overview/01.svg)](./figures/overview/01.svg?raw=1)
+<p><a href="./figures/overview/01.svg?raw=1"><img src="./figures/overview/01.svg" alt="Auto Ontology 总体架构（预览，链接到原图）" width="320"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/overview/01.svg?raw=1"><img src="./figures/overview/01.svg" alt="Auto Ontology 总体架构" width="880"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/overview/01.svg?raw=1)
+
+</details>
 
 *图 1：将用户自然语言查询桥接到后端执行模块（`auto_ontology.server`、`auto_ontology.retrieval`）和数据库存储（`auto_ontology.dal.schema`）的总体架构。*
 
@@ -46,13 +55,31 @@ Auto Ontology 堆栈围绕现代多语言架构构建，其中包括 Next.js Web
 
 源码出处： [README.md:47-54](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L47-L54), [docker-compose.yml:6-174](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L6-L174), [.env.example:60-66](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L60-L66), [auto_ontology/dal/schema.py:5-37](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/schema.py#L5-L37)
 
-[![Docker Compose 服务交互拓扑](./figures/overview/02.svg)](./figures/overview/02.svg?raw=1)
+<p><a href="./figures/overview/02.svg?raw=1"><img src="./figures/overview/02.svg" alt="Docker Compose 服务交互拓扑（预览，链接到原图）" width="190"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/overview/02.svg?raw=1"><img src="./figures/overview/02.svg" alt="Docker Compose 服务交互拓扑" width="649"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/overview/02.svg?raw=1)
+
+</details>
 
 *图 2：跨 Docker Compose 服务的容器交互拓扑 (`docker-compose.yml`)。*
 
 源码出处： [docker-compose.yml:6-174](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L6-L174)
 
-[![自然语言转 SQL 的检索与执行路径](./figures/overview/03.svg)](./figures/overview/03.svg?raw=1)
+<p><a href="./figures/overview/03.svg?raw=1"><img src="./figures/overview/03.svg" alt="自然语言转 SQL 的检索与执行路径（预览，链接到原图）" width="170"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/overview/03.svg?raw=1"><img src="./figures/overview/03.svg" alt="自然语言转 SQL 的检索与执行路径" width="608"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/overview/03.svg?raw=1)
+
+</details>
 
 *图 3：自然语言到代码实体空间的映射，从用户提示 (`ChatRequest`) 通过后端处理程序 (`auto_ontology.server`) 到数据库连接器 (`auto_ontology.connectors`) 和向量存储 (`auto_ontology.dal.schema`)。*
 

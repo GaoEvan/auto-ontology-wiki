@@ -39,7 +39,16 @@
 
 全局搜索模式的主要组成部分是`GlobalSearchModal`[frontend/common/GlobalSearch.tsx:158-164](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/GlobalSearch.tsx#L158-L164)。该组件管理搜索查询、选定的选项卡，并使用 `searchApi` [frontend/common/GlobalSearch.tsx:12-13](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/GlobalSearch.tsx#L12-L13) 显示结果。
 
-[![全局搜索模态组件流程](./figures/discovery-and-search/01.svg)](./figures/discovery-and-search/01.svg?raw=1)
+<p><a href="./figures/discovery-and-search/01.svg?raw=1"><img src="./figures/discovery-and-search/01.svg" alt="全局搜索模态组件流程（预览，链接到原图）" width="231"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/discovery-and-search/01.svg?raw=1"><img src="./figures/discovery-and-search/01.svg" alt="全局搜索模态组件流程" width="880"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/discovery-and-search/01.svg?raw=1)
+
+</details>
 
 **全局搜索模态组件流程**
 源码出处： [frontend/common/GlobalSearch.tsx:12-13](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/GlobalSearch.tsx#L12-L13), [frontend/common/GlobalSearch.tsx:34](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/GlobalSearch.tsx#L34), [frontend/common/GlobalSearch.tsx:158-164](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/GlobalSearch.tsx#L158-L164), [frontend/common/GlobalSearch.tsx:184-185](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/GlobalSearch.tsx#L184-L185), [frontend/common/GlobalSearch.tsx:199-200](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/GlobalSearch.tsx#L199-L200), [frontend/common/GlobalSearchResults.tsx:43-69](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/GlobalSearchResults.tsx#L43-L69), [frontend/common/GlobalSearchResults.tsx:157](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/GlobalSearchResults.tsx#L157)
@@ -69,7 +78,16 @@
 
 `DiscoveryView` 组件 [frontend/components/discoveryPage/DiscoveryView.tsx:179](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/discoveryPage/DiscoveryView.tsx#L179) 是 Discovery 页面的主入口点。它管理搜索查询、过滤并显示结果。
 
-[![发现页面的查询与筛选流程](./figures/discovery-and-search/02.svg)](./figures/discovery-and-search/02.svg?raw=1)
+<p><a href="./figures/discovery-and-search/02.svg?raw=1"><img src="./figures/discovery-and-search/02.svg" alt="发现页面的查询与筛选流程（预览，链接到原图）" width="320"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/discovery-and-search/02.svg?raw=1"><img src="./figures/discovery-and-search/02.svg" alt="发现页面的查询与筛选流程" width="880"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/discovery-and-search/02.svg?raw=1)
+
+</details>
 
 **发现页面组件流程**
 源码出处： [frontend/components/discoveryPage/DiscoveryView.tsx:53](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/discoveryPage/DiscoveryView.tsx#L53), [frontend/components/discoveryPage/DiscoveryView.tsx:179](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/discoveryPage/DiscoveryView.tsx#L179), [frontend/components/discoveryPage/DiscoveryFiltersPanel.tsx](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/discoveryPage/DiscoveryFiltersPanel.tsx), [frontend/common/RuleTagPopover.tsx](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/RuleTagPopover.tsx)
@@ -99,7 +117,16 @@
 
 `AnalyticsView`组件 [frontend/components/analyticsPage/AnalyticsView.tsx:79](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/analyticsPage/AnalyticsView.tsx#L79)负责以表格格式显示分析数据。
 
-[![分析页面的数据获取流程](./figures/discovery-and-search/03.svg)](./figures/discovery-and-search/03.svg?raw=1)
+<p><a href="./figures/discovery-and-search/03.svg?raw=1"><img src="./figures/discovery-and-search/03.svg" alt="分析页面的数据获取流程（预览，链接到原图）" width="184"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/discovery-and-search/03.svg?raw=1"><img src="./figures/discovery-and-search/03.svg" alt="分析页面的数据获取流程" width="824"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/discovery-and-search/03.svg?raw=1)
+
+</details>
 
 **分析仪表板数据流**
 源码出处： [frontend/components/analyticsPage/AnalyticsView.tsx:79](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/analyticsPage/AnalyticsView.tsx#L79), [frontend/api/analytics.ts:14](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/analytics.ts#L14), [frontend/app/api/analytics/route.ts:21](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/api/analytics/route.ts#L21), [frontend/prisma/schema.prisma:88-102](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/prisma/schema.prisma#L88-L102), [frontend/common/Table.tsx](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/Table.tsx)

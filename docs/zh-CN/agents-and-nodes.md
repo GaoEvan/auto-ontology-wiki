@@ -42,7 +42,16 @@
 
 下图将自然语言功能阶段与其底层 Python 代码实体联系起来：
 
-[![1. 管道架构和执行流程](./figures/agents-and-nodes/01.svg)](./figures/agents-and-nodes/01.svg?raw=1)
+<p><a href="./figures/agents-and-nodes/01.svg?raw=1"><img src="./figures/agents-and-nodes/01.svg" alt="1. 管道架构和执行流程（预览，链接到原图）" width="320"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/agents-and-nodes/01.svg?raw=1"><img src="./figures/agents-and-nodes/01.svg" alt="1. 管道架构和执行流程" width="880"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/agents-and-nodes/01.svg?raw=1)
+
+</details>
 
 源码出处：
 - `auto_ontology/retrieval/text_to_sql/agents/candidates_retrieval.py:1-198` `auto_ontology/retrieval/text_to_sql/agents/candidates_retrieval.py`
@@ -91,7 +100,16 @@
 
 ## 4. SQL生成与重构
 
-[![4. SQL生成与重构](./figures/agents-and-nodes/02.svg)](./figures/agents-and-nodes/02.svg?raw=1)
+<p><a href="./figures/agents-and-nodes/02.svg?raw=1"><img src="./figures/agents-and-nodes/02.svg" alt="4. SQL生成与重构（预览，链接到原图）" width="320"></a></p>
+
+<details>
+<summary>放大查看</summary>
+
+<p><a href="./figures/agents-and-nodes/02.svg?raw=1"><img src="./figures/agents-and-nodes/02.svg" alt="4. SQL生成与重构" width="880"></a></p>
+
+[单独打开 SVG，用浏览器缩放](./figures/agents-and-nodes/02.svg?raw=1)
+
+</details>
 
 源码出处：
 - `auto_ontology/retrieval/text_to_sql/agents/sql_reconstruction.py:1-171` `auto_ontology/retrieval/text_to_sql/agents/sql_reconstruction.py`
