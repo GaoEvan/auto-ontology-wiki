@@ -82,7 +82,7 @@ Auto Ontology 项目使用 Docker 来容器化其各种服务。有两个主要�
 
 ### Docker Compose 服务图
 
-<p><a href="./figures/containers-and-helm/01.svg?raw=1"><img src="./figures/containers-and-helm/01.svg" alt="Docker Compose 服务图（预览，链接到原图）" width="320"></a></p>
+<p><a href="./figures/containers-and-helm/01.svg?raw=1"><img src="./figures/containers-and-helm/01.svg" alt="Docker Compose 服务图（链接到原图）" width="700"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -173,7 +173,7 @@ Auto Ontology 使用两个不同的迁移系统来管理其数据库模式：用
 
 ### 迁移流程图
 
-<p><a href="./figures/containers-and-helm/02.svg?raw=1"><img src="./figures/containers-and-helm/02.svg" alt="迁移流程图（预览，链接到原图）" width="182"></a></p>
+<p><a href="./figures/containers-and-helm/02.svg?raw=1"><img src="./figures/containers-and-helm/02.svg" alt="迁移流程图（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>

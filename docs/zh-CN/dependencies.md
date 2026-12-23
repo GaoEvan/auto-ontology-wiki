@@ -44,7 +44,7 @@ Auto Ontology仓库中的Python项目，特别是`auto-ontology-server`和`auto-
 
 ### 图：Python 依赖解析流程
 
-<p><a href="./figures/dependencies/01.svg?raw=1"><img src="./figures/dependencies/01.svg" alt="图：Python 依赖解析流程（预览，链接到原图）" width="320"></a></p>
+<p><a href="./figures/dependencies/01.svg?raw=1"><img src="./figures/dependencies/01.svg" alt="图：Python 依赖解析流程（链接到原图）" width="700"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -83,7 +83,7 @@ Auto Ontology仓库中的Python项目，特别是`auto-ontology-server`和`auto-
 
 ### 图：Prisma 配置和迁移流程
 
-<p><a href="./figures/dependencies/02.svg?raw=1"><img src="./figures/dependencies/02.svg" alt="图：Prisma 配置和迁移流程（预览，链接到原图）" width="320"></a></p>
+<p><a href="./figures/dependencies/02.svg?raw=1"><img src="./figures/dependencies/02.svg" alt="图：Prisma 配置和迁移流程（链接到原图）" width="700"></a></p>
 
 <details>
 <summary>放大查看</summary>

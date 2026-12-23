@@ -131,7 +131,7 @@ DAL（数据访问层）表面是指`auto_ontology.dal`模块的公共API契约�
 
 ### 自然语言到代码实体映射
 
-<p><a href="./figures/glossary/01.svg?raw=1"><img src="./figures/glossary/01.svg" alt="自然语言到代码实体映射（预览，链接到原图）" width="264"></a></p>
+<p><a href="./figures/glossary/01.svg?raw=1"><img src="./figures/glossary/01.svg" alt="自然语言到代码实体映射（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -146,7 +146,7 @@ DAL（数据访问层）表面是指`auto_ontology.dal`模块的公共API契约�
 
 ### 前端作曲家部分种类
 
-<p><a href="./figures/glossary/02.svg?raw=1"><img src="./figures/glossary/02.svg" alt="SinglePageComposer 分区类型与源码映射（预览，链接到原图）" width="320"></a></p>
+<p><a href="./figures/glossary/02.svg?raw=1"><img src="./figures/glossary/02.svg" alt="SinglePageComposer 分区类型与源码映射（链接到原图）" width="700"></a></p>
 
 <details>
 <summary>放大查看</summary>

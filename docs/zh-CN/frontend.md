@@ -101,7 +101,7 @@ Auto Ontology的前端是一个使用React 19（`frontend/package.json:37`，`fr
 ## 前端应用架构
 
 图：《前端组件与代码实体映射》
-<p><a href="./figures/frontend/01.svg?raw=1"><img src="./figures/frontend/01.svg" alt="前端应用架构（预览，链接到原图）" width="320"></a></p>
+<p><a href="./figures/frontend/01.svg?raw=1"><img src="./figures/frontend/01.svg" alt="前端应用架构（链接到原图）" width="700"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -119,7 +119,7 @@ Auto Ontology的前端是一个使用React 19（`frontend/package.json:37`，`fr
 ## 前后端交互
 
 图：“从自然语言请求到代码执行实体的数据流”
-<p><a href="./figures/frontend/02.svg?raw=1"><img src="./figures/frontend/02.svg" alt="前后端交互（预览，链接到原图）" width="147"></a></p>
+<p><a href="./figures/frontend/02.svg?raw=1"><img src="./figures/frontend/02.svg" alt="前后端交互（链接到原图）" width="512"></a></p>
 
 <details>
 <summary>放大查看</summary>

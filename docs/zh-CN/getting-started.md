@@ -35,7 +35,7 @@ Auto Ontology 堆栈通过 Docker Compose 进行编排，为关系和向量持�
 
 ### 标题：集装箱和港口拓扑
 
-<p><a href="./figures/getting-started/01.svg?raw=1"><img src="./figures/getting-started/01.svg" alt="本地 Docker 容器与端口拓扑（预览，链接到原图）" width="320"></a></p>
+<p><a href="./figures/getting-started/01.svg?raw=1"><img src="./figures/getting-started/01.svg" alt="本地 Docker 容器与端口拓扑（链接到原图）" width="700"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -95,7 +95,7 @@ Auto Ontology 堆栈通过 Docker Compose 进行编排，为关系和向量持�
 
 ### 标题：本地摄取数据流
 
-<p><a href="./figures/getting-started/02.svg?raw=1"><img src="./figures/getting-started/02.svg" alt="标题：本地摄取数据流（预览，链接到原图）" width="110"></a></p>
+<p><a href="./figures/getting-started/02.svg?raw=1"><img src="./figures/getting-started/02.svg" alt="标题：本地摄取数据流（链接到原图）" width="440"></a></p>
 
 <details>
 <summary>放大查看</summary>

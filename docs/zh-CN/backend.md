@@ -23,7 +23,7 @@
 
 ### 系统架构概述
 
-<p><a href="./figures/backend/01.svg?raw=1"><img src="./figures/backend/01.svg" alt="系统架构概述（预览，链接到原图）" width="320"></a></p>
+<p><a href="./figures/backend/01.svg?raw=1"><img src="./figures/backend/01.svg" alt="系统架构概述（链接到原图）" width="700"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -102,7 +102,7 @@ FastAPI 应用程序充当前端和外部客户端的主要 HTTP 和服务器发
 
 ### 检索流程代理流程
 
-<p><a href="./figures/backend/02.svg?raw=1"><img src="./figures/backend/02.svg" alt="检索流程代理流程（预览，链接到原图）" width="148"></a></p>
+<p><a href="./figures/backend/02.svg?raw=1"><img src="./figures/backend/02.svg" alt="检索流程代理流程（链接到原图）" width="517"></a></p>
 
 <details>
 <summary>放大查看</summary>

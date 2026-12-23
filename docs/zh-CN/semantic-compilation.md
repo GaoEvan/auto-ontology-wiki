@@ -27,7 +27,7 @@
 
 语义编译周期通过后台调度程序或按需管理界面进行协调。编译服务协调连接器提取、目录写入、PII 检测、分析和嵌入生成。
 
-<p><a href="./figures/semantic-compilation/01.svg?raw=1"><img src="./figures/semantic-compilation/01.svg" alt="操作空间和代码库实体之间的管道映射。（预览，链接到原图）" width="236"></a></p>
+<p><a href="./figures/semantic-compilation/01.svg?raw=1"><img src="./figures/semantic-compilation/01.svg" alt="操作空间和代码库实体之间的管道映射。（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -51,7 +51,7 @@
 ### 分析执行和类型展开
 分析引擎使用与驱动程序无关的限定 (`connector.qualify`) 对连接的数据库执行聚合探测。特定于驱动程序的输出（例如 numpy 类型、小数和日期）通过 `_json_ready_sample` 进行标准化，以确保可串行化。
 
-<p><a href="./figures/semantic-compilation/02.svg?raw=1"><img src="./figures/semantic-compilation/02.svg" alt="确定性分析过程。（预览，链接到原图）" width="262"></a></p>
+<p><a href="./figures/semantic-compilation/02.svg?raw=1"><img src="./figures/semantic-compilation/02.svg" alt="确定性分析过程。（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -87,7 +87,7 @@
 
 一旦表格元数据和语义属性被编译，文本块就会被批处理并嵌入到`pgvector`中进行基于向量的检索。
 
-<p><a href="./figures/semantic-compilation/03.svg?raw=1"><img src="./figures/semantic-compilation/03.svg" alt="嵌入和向量存储持久化流程。（预览，链接到原图）" width="165"></a></p>
+<p><a href="./figures/semantic-compilation/03.svg?raw=1"><img src="./figures/semantic-compilation/03.svg" alt="嵌入和向量存储持久化流程。（链接到原图）" width="512"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -111,7 +111,7 @@
 
 在摄取扫描期间执行自动 PII 检测，分析列元数据并应用安全分类标签。
 
-<p><a href="./figures/semantic-compilation/04.svg?raw=1"><img src="./figures/semantic-compilation/04.svg" alt="PII 标记和属性传播管道。（预览，链接到原图）" width="282"></a></p>
+<p><a href="./figures/semantic-compilation/04.svg?raw=1"><img src="./figures/semantic-compilation/04.svg" alt="PII 标记和属性传播管道。（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>

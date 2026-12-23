@@ -28,7 +28,7 @@ Auto Ontology 是一个开源语义层和上下文平台，它将企业关系数
 
 Auto Ontology 堆栈围绕现代多语言架构构建，其中包括 Next.js Web 应用程序 (`frontend/`)、FastAPI 后端服务 (`auto_ontology.server`)、异步摄取工作进程 (`auto_ontology.ingestion_service`)、由 `pgvector` (`auto_ontology.dal.schema`) 支持的 Postgres 数据库，和 MCP 服务器（`auto_ontology_mcp`）[README.md:47-54](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L47-L54)；[docker-compose.yml:6-174](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L6-L174)。
 
-<p><a href="./figures/overview/01.svg?raw=1"><img src="./figures/overview/01.svg" alt="Auto Ontology 总体架构（预览，链接到原图）" width="320"></a></p>
+<p><a href="./figures/overview/01.svg?raw=1"><img src="./figures/overview/01.svg" alt="Auto Ontology 总体架构（链接到原图）" width="720"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -55,7 +55,7 @@ Auto Ontology 堆栈围绕现代多语言架构构建，其中包括 Next.js Web
 
 源码出处： [README.md:47-54](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L47-L54), [docker-compose.yml:6-174](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L6-L174), [.env.example:60-66](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L60-L66), [auto_ontology/dal/schema.py:5-37](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/schema.py#L5-L37)
 
-<p><a href="./figures/overview/02.svg?raw=1"><img src="./figures/overview/02.svg" alt="Docker Compose 服务交互拓扑（预览，链接到原图）" width="190"></a></p>
+<p><a href="./figures/overview/02.svg?raw=1"><img src="./figures/overview/02.svg" alt="Docker Compose 服务交互拓扑（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -70,7 +70,7 @@ Auto Ontology 堆栈围绕现代多语言架构构建，其中包括 Next.js Web
 
 源码出处： [docker-compose.yml:6-174](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L6-L174)
 
-<p><a href="./figures/overview/03.svg?raw=1"><img src="./figures/overview/03.svg" alt="自然语言转 SQL 的检索与执行路径（预览，链接到原图）" width="170"></a></p>
+<p><a href="./figures/overview/03.svg?raw=1"><img src="./figures/overview/03.svg" alt="自然语言转 SQL 的检索与执行路径（链接到原图）" width="560"></a></p>
 
 <details>
 <summary>放大查看</summary>

@@ -42,7 +42,7 @@
 
 下图将自然语言功能阶段与其底层 Python 代码实体联系起来：
 
-<p><a href="./figures/agents-and-nodes/01.svg?raw=1"><img src="./figures/agents-and-nodes/01.svg" alt="1. 管道架构和执行流程（预览，链接到原图）" width="320"></a></p>
+<p><a href="./figures/agents-and-nodes/01.svg?raw=1"><img src="./figures/agents-and-nodes/01.svg" alt="1. 管道架构和执行流程（链接到原图）" width="700"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -100,7 +100,7 @@
 
 ## 4. SQL生成与重构
 
-<p><a href="./figures/agents-and-nodes/02.svg?raw=1"><img src="./figures/agents-and-nodes/02.svg" alt="4. SQL生成与重构（预览，链接到原图）" width="320"></a></p>
+<p><a href="./figures/agents-and-nodes/02.svg?raw=1"><img src="./figures/agents-and-nodes/02.svg" alt="4. SQL生成与重构（链接到原图）" width="590"></a></p>
 
 <details>
 <summary>放大查看</summary>
