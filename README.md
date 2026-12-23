@@ -7,6 +7,7 @@
 ## 目录
 
 - [1 项目概览](docs/zh-CN/overview.md)
+  - [上游 README 中文译文](docs/zh-CN/nvidia-readme.md)
   - [1.1 快速入门与本地开发](docs/zh-CN/getting-started.md)
   - [1.2 仓库布局与贡献流程](docs/zh-CN/contributing.md)
 - [2 后端平台（auto_ontology）](docs/zh-CN/backend.md)
