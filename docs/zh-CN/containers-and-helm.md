@@ -16,7 +16,7 @@
 - [.vscode/launch.json](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.vscode/launch.json)
 - [DEPLOYMENT.md](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/DEPLOYMENT.md)
 - [Dockerfile](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/Dockerfile)
-- [README.md](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md)
+- [上游 README 中文译文](./nvidia-readme.md)
 - [auto_ontology/dal/tests/test_groups.py](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tests/test_groups.py)
 - [dev_tools/README.md](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/dev_tools/README.md)
 - [dev_tools/release_helm_chart.py](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/dev_tools/release_helm_chart.py)
@@ -137,7 +137,7 @@ Auto Ontology 项目使用 Docker 来容器化其各种服务。有两个主要�
 源码出处：
 *   [docker-compose.yml:1-177](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L1-L177)
 *   [.env.example:1-148](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L1-L148)
-*   [README.md:131-139](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L131-L139)
+*   [README 中文译文：快速入门](./nvidia-readme.md#快速入门)
 
 ## Helm Chart 配置值与模板
 

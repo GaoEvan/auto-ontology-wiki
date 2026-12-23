@@ -10,7 +10,7 @@
 - [.env.example](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example)
 - [.gitignore](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.gitignore)
 - [.vscode/launch.json](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.vscode/launch.json)
-- [README.md](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md)
+- [上游 README 中文译文](./nvidia-readme.md)
 - [dev_tools/generate_permission_resource.py](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/dev_tools/generate_permission_resource.py)
 - [dev_tools/local_ingest.py](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/dev_tools/local_ingest.py)
 - [dev_tools/setup_env.sh](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/dev_tools/setup_env.sh)
@@ -23,7 +23,7 @@
 ## 目的和范围
 本文档涵盖了运行和开发 Auto Ontology 平台所需的技术设置、本地执行、容器编排、环境配置模型和 IDE 调试集成。它详细介绍了PostgreSQL矢量持久性、Docker Compose 拓扑、模型端点三元组、开发人员实用程序 (`dev_tools`) 和 VS Code 启动配置。
 
-源码出处： [README.md:1-139](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L1-L139), [.env.example:1-148](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L1-L148)
+源码出处： [上游 README 中文译文](./nvidia-readme.md), [.env.example:1-148](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L1-L148)
 
 ---
 
@@ -55,13 +55,13 @@ Auto Ontology 堆栈通过 Docker Compose 进行编排，为关系和向量持�
 运行时参数、数据库端点和 LLM 提供程序绑定通过从 `.env` [.env.example:1-148](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L1-L148) 加载的环境变量进行配置。
 
 ### 模型端点三元组
-推理、嵌入和重新排名功能使用包含 `<PREFIX>_ENDPOINT`、`<PREFIX>_API_KEY` 和 `<PREFIX>_MODEL` [README.md:69-87](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L69-L87) 的 **三元组** 模式来构建。未配置的三元组字段继承来自 `DEFAULT_MODELS` 命名空间 [README.md:76-86](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L76-L86) 的值。
+推理、嵌入和重新排名功能使用包含 `<PREFIX>_ENDPOINT`、`<PREFIX>_API_KEY` 和 `<PREFIX>_MODEL` [README 中文译文：模型](./nvidia-readme.md#模型) 的 **三元组** 模式来构建。未配置的三元组字段继承来自 `DEFAULT_MODELS` 命名空间 [README 中文译文：模型](./nvidia-readme.md#模型) 的值。
 
-*   `DEFAULT_MODELS_*`：所有推理角色 [README.md:76](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L76)的基线回退。
-*   `REASONING_*`：用于聊天和文本转 SQL 生成的主要推理模型 [README.md:77](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L77)。
-*   `NON_REASONING_*`：用于实体提取的轻量级模型 [README.md:78](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L78)。
-*   `EMBED_*`：摄取和检索流程 [README.md:79](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L79)所需的文本嵌入模型。
-*   `RERANK_*`：检索重排序运算符 [README.md:80](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L80)使用的交叉编码器模型。
+*   `DEFAULT_MODELS_*`：所有推理角色 [README 中文译文：模型](./nvidia-readme.md#模型)的基线回退。
+*   `REASONING_*`：用于聊天和文本转 SQL 生成的主要推理模型 [README 中文译文：模型](./nvidia-readme.md#模型)。
+*   `NON_REASONING_*`：用于实体提取的轻量级模型 [README 中文译文：模型](./nvidia-readme.md#模型)。
+*   `EMBED_*`：摄取和检索流程 [README 中文译文：模型](./nvidia-readme.md#模型)所需的文本嵌入模型。
+*   `RERANK_*`：检索重排序运算符 [README 中文译文：模型](./nvidia-readme.md#模型)使用的交叉编码器模型。
 
 ### 功能标志和探测控制
 环境模式还控制解析器规则、交互式澄清工作流程和主动数据库探测 [.env.example:88-147](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L88-L147)。关键标志包括：
@@ -69,7 +69,7 @@ Auto Ontology 堆栈通过 Docker Compose 进行编排，为关系和向量持�
 *   `ASK_OUTPUT_TYPE`：控制模式提示是否评估问题是否需要标量或表格响应 [.env.example:95-103](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L95-L103)。
 *   `DB_PROBE_PROACTIVE`、`DB_PROBE_JSONB_PATH_CHECK`、`DB_PROBE_JOIN_PATH_CHECK`：实时数据库验证检查，对源数据库执行预执行探测，以防止模型虚构的筛选条件或无效连接 [.env.example:118-137](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L118-L137)。
 
-源码出处： [README.md:55-87](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L55-L87), [.env.example:1-148](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L1-L148)
+源码出处： [README 中文译文：模型](./nvidia-readme.md#模型), [.env.example:1-148](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L1-L148)
 
 ---
 

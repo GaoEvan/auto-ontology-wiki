@@ -10,7 +10,7 @@
 - [.env.example](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example)
 - [.gitignore](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.gitignore)
 - [.vscode/launch.json](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.vscode/launch.json)
-- [README.md](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md)
+- [上游 README 中文译文](./nvidia-readme.md)
 - [auto_ontology/dal/schema.py](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/schema.py)
 - [auto_ontology/server/owners.py](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/owners.py)
 - [docker-compose.yml](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml)
@@ -31,7 +31,7 @@
 
 ## 语义层
 语义层是 Auto Ontology 的核心概念，代表原始企业数据的抽象层。它定义了业务友好的术语、属性和关系，使自然语言查询能够转换为可执行的 SQL。该层由摄取的元数据构建并编译成知识图。
-源码出处： [README.md:36](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L36), [README.md:38-39](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L38-L39)
+源码出处： [README 中文译文：工作原理](./nvidia-readme.md#工作原理)
 
 ## 术语
 术语是语义层的基本构建块。它代表一个业务概念或实体，例如“客户”或“收入”。术语可以具有关联的 `ColumnAttribute` 和 `SqlAttribute` 条目。
@@ -79,7 +79,7 @@
 
 ## 模型端点三元组
 模型端点三元组是 NVIDIA NIM 模型的配置集，由端点 URL、API 密钥和模型名称组成，用于推理、嵌入和重新排名。
-源码出处： [README.md:69-87](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L69-L87), [.env.example:21-26](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L21-L26)
+源码出处： [README 中文译文：模型](./nvidia-readme.md#模型), [.env.example:21-26](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L21-L26)
 
 ## 互动澄清
 交互式澄清是文本转 SQL 流程的一项功能，系统会提出后续问题来优化查询、解决歧义或确认意图。
@@ -103,11 +103,11 @@ PQL 分析使用预测查询语言（Predictive Query Language，PQL）来描述
 
 ## MCP
 MCP（多云平台/模型上下文协议）是 Auto Ontology 用于向外部智能体运行框架公开其功能和语义上下文的集成框架。
-源码出处： [README.md:9](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L9), [README.md:16](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L16), [README.md:43](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L43)
+源码出处： [README 中文译文：简介](./nvidia-readme.md#简介), [README 中文译文：MCP 服务器](./nvidia-readme.md#mcp-服务器), [README 中文译文：架构](./nvidia-readme.md#架构)
 
 ## Better Auth
 Better Auth 是 Auto Ontology 用于管理用户会话、访问控制矩阵和 SSO 流程的身份验证和授权中间件。
-源码出处： [README.md:40](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L40), [README.md:49](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L49)
+源码出处： [README 中文译文：架构](./nvidia-readme.md#架构)
 
 ## DAL 公开接口
 DAL（数据访问层）的公开接口指 `auto_ontology.dal` 模块对外提供的 API 契约，通过`dal_surface.json`记录以定义数据库操作。
@@ -119,7 +119,7 @@ DAL（数据访问层）的公开接口指 `auto_ontology.dal` 模块对外提�
 
 ## pgvector
 `pgvector`是PostgreSQL扩展，提供向量相似性搜索功能，Auto Ontology 利用它来存储和查询嵌入向量。
-源码出处： [README.md:52](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L52), [docker-compose.yml:7](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L7)
+源码出处： [README 中文译文：架构](./nvidia-readme.md#架构), [docker-compose.yml:7](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L7)
 
 ## 定期摄取任务
 定期摄取任务由摄取服务按计划执行：连接数据源、提取元数据并更新目录存储。
@@ -127,7 +127,7 @@ DAL（数据访问层）的公开接口指 `auto_ontology.dal` 模块对外提�
 
 ## 语义编译
 语义编译将原始目录元数据、术语和关系转换为结构化语义模型，生成嵌入和语义外键。
-源码出处： [README.md:9](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L9), `auto_ontology/semantic_compiler/compiler.py`
+源码出处： [README 中文译文：工作原理](./nvidia-readme.md#工作原理), `auto_ontology/semantic_compiler/compiler.py`
 
 ### 自然语言到代码实体映射
 

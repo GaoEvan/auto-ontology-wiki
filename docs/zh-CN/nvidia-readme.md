@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 
 # Auto Ontology
 
-> 本文是 NVIDIA Auto Ontology [上游 README](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md) 非官方简体中文译文。内容以英文原文为准。
+> 本文是 NVIDIA Auto Ontology 上游 README 非官方简体中文译文。内容以英文原文为准。
 
 [Wiki 项目概览](./overview.md) · [英文原文](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md)
 
@@ -94,7 +94,7 @@ Auto Ontology 分两个阶段运行：先生成本体并由人工认证，再由
 <img src="https://raw.githubusercontent.com/NVIDIA/auto-ontology/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/assets/qa-example.png" alt="Chat 回答哪些产品贡献的营收最高、客户数最多，并展示生成的 SQL 和营收图表" width="550">
 </p>
 
-架构：
+### 架构
 
 ```mermaid
 flowchart LR
