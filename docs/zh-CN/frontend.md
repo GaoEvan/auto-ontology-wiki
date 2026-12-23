@@ -101,26 +101,8 @@ Auto Ontology的前端是一个使用React 19（`frontend/package.json:37`，`fr
 ## 前端应用架构
 
 图：《前端组件与代码实体映射》
-```mermaid
-graph TD
-    NextApp["Next.js 应用"] --> RootLayout["RootLayout (frontend/app/layout.tsx)"]
-    RootLayout --> QueryProvider["QueryProvider"]
-    RootLayout --> AppTopBar["AppTopBar"]
-    RootLayout --> NavRail["NavRail"]
-    RootLayout --> FeaturePages["专题页面 (frontend/app/**)"]
+[![前端应用架构](./figures/frontend/01.svg)](./figures/frontend/01.svg?raw=1)
 
-    QueryProvider --> TanStackQuery["TanStack查询(frontend/package.json)"]
-    TanStackQuery --> TagPrefetch["tagQueries.vocabulary"]
-    TanStackQuery --> ZonePrefetch["zoneQueries.list"]
-    TanStackQuery --> ConnPrefetch["connectionQueries.list"]
-
-    FeaturePages --> ChatView["聊天体验"]
-    FeaturePages --> DataWorkspaceView["数据目录工作区"]
-    FeaturePages --> TermsView["术语、属性、作曲家"]
-    FeaturePages --> GraphCanvas["图探索 (sigma)"]
-    FeaturePages --> GlobalSearch["发现和全球搜索"]
-    FeaturePages --> SettingsPanels["设置和管理"]
-```
 源码出处：
 * [frontend/app/layout.tsx:87-130](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/layout.tsx#L87-L130)
 * [frontend/package.json:29](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/package.json#L29)
@@ -128,19 +110,8 @@ graph TD
 ## 前后端交互
 
 图：“从自然语言请求到代码执行实体的数据流”
-```mermaid
-graph TD
-    User["用户自然语言输入"] --> FrontendApp["前端 UI（Next.js 应用程序）"]
-    FrontendApp --> RouteHandler["Next.js 路由处理程序 (frontend/app/api/**)"]
-    RouteHandler --> AuthMiddleware["Better Auth和权限中间件"]
-    AuthMiddleware --> FastAPIBackend["FastAPI 后端服务"]
-    FastAPIBackend --> DAL["数据访问层 (auto_ontology.dal)"]
-    DAL --> PostgresDB["PostgreSQL 数据库 (pgvector)"]
+[![前后端交互](./figures/frontend/02.svg)](./figures/frontend/02.svg?raw=1)
 
-    FastAPIBackend -- "返回响应" --> RouteHandler
-    RouteHandler -- "JSON 负载" --> FrontendApp
-    FrontendApp -- "渲染结果" --> User
-```
 源码出处：
 * [frontend/next.config.ts:11-15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/next.config.ts#L11-L15)
 * [frontend/app/api/health/route.ts:27-34](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/api/health/route.ts#L27-L34)

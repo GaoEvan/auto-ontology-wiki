@@ -36,33 +36,8 @@
 
 数据库连接器注册表根据连接字符串方案 [auto_ontology/connectors/registry.py:44-56](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/connectors/registry.py#L44-L56)动态解析和实例化 SQL 数据库适配器。每个注册的连接器都会公开一个与 `sqlglot` 兼容的 `dialect` 属性，以解析、转换和验证表达式，而无需中间转换层 [auto_ontology/connectors/registry.py:31-36](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/connectors/registry.py#L31-L36)。
 
-```mermaid
-graph TD
-    subgraph "自然语言空间"
-        N1["PostgreSQL 连接"]
-        N2["雪花连接"]
-        N3["数据块连接"]
-    end
+[![连接字符串如何映射到数据库适配器](./figures/ingestion/01.svg)](./figures/ingestion/01.svg?raw=1)
 
-    subgraph "代码实体空间：auto_ontology/connectors/registry.py"
-        C1["PostgresDatabase"]
-        C2["SnowflakeDatabase"]
-        C3["DatabricksDatabase"]
-        REG["CONNECTOR_REGISTRY"]
-        FUNC["create_connector()"]
-    end
-
-    N1 -->|方案：postgresql| REG
-    N2 -->|方案：雪花| REG
-    N3 -->|方案：databricks| REG
-    REG --> C1
-    REG --> C2
-    REG --> C3
-    FUNC --> REG
-
-    style REG fill:#fff,stroke:#333,stroke-width:2px
-    style FUNC fill:#fff,stroke:#333,stroke-width:2px
-```
 *图 1：通过 `CONNECTOR_REGISTRY`.*
 
 将连接字符串规范桥接到具体数据库适配器类
@@ -77,39 +52,8 @@ graph TD
 
 核心摄取编排器`run_ingest()`为给定的`SQLDatabase`连接器 [auto_ontology/ingestion_service/ingest.py:97-114](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/ingestion_service/ingest.py#L97-L114)执行元数据提取、向量嵌入和持久化。
 
-```mermaid
-graph TD
-    subgraph "执行理念"
-        E1["连接初始化"]
-        E2["目录内省"]
-        E3["嵌入生成"]
-        E4["矢量数据库存储"]
-    end
+[![将摄取里程碑映射到 ingest.py.](./figures/ingestion/02.svg)](./figures/ingestion/02.svg?raw=1)
 
-    subgraph "代码实体空间：auto_ontology/ingestion_service/ingest.py"
-        F1["_shared_connection()"]
-        F2["ingest_catalog()"]
-        F3["CatalogEmbeddingRowsOp"]
-        F4["batch_embed_chunks()"]
-        F5["get_data_vdb()"]
-    end
-
-    E1 --> F1
-    E2 --> F2
-    E3 --> F3
-    E3 --> F4
-    E4 --> F5
-
-    F1 --> F2
-    F2 --> F3
-    F3 --> F4
-    F4 --> F5
-
-    style F1 fill:#fff,stroke:#333,stroke-width:2px
-    style F2 fill:#fff,stroke:#333,stroke-width:2px
-    style F4 fill:#fff,stroke:#333,stroke-width:2px
-    style F5 fill:#fff,stroke:#333,stroke-width:2px
-```
 *图 2：将摄取里程碑映射到 `ingest.py`.*
 
 中的代码实体的执行流程
@@ -136,18 +80,8 @@ graph TD
 
 目录数据和语义层通过继承于`IntervalScheduler`：`DataScheduler`和`SemanticScheduler`[auto_ontology/ingestion_service/semantic_scheduler.py:79-82](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/ingestion_service/semantic_scheduler.py#L79-L82)的后台间隔调度程序进行同步。
 
-```mermaid
-graph TD
-    A["SemanticScheduler._run_once"] --> B["is_semantic_compilation_enabled"]
-    B --> C["_depends_on.first_pass_done"]
-    C --> D["run_semantic_compilation"]
-    D --> E["SemanticScheduler._reapply_rules"]
-    E --> F["replay_rules_in_thread"]
+[![语义调度器执行流程和规则重新应用协调。](./figures/ingestion/03.svg)](./figures/ingestion/03.svg?raw=1)
 
-    style A fill:#fff,stroke:#333,stroke-width:2px
-    style D fill:#fff,stroke:#333,stroke-width:2px
-    style F fill:#fff,stroke:#333,stroke-width:2px
-```
 *图3：语义调度器执行流程和规则重新应用协调。*
 
 ### 启动协调和节奏

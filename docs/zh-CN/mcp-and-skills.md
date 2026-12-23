@@ -38,25 +38,8 @@
 
 `auto-ontology-mcp`服务器是一个FastMCP Python应用程序，它通过模型上下文协议 [docs/mcp.md:7-12](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L7-L12)公开自动本体API。它充当公共 Auto Ontology API 的 HTTP 客户端，不维护数据库凭证、模型配置或独立服务凭证 [docs/mcp.md:16-17](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L16-L17)。相反，权限检查和用户身份验证直接从Next.js前端网关层 [docs/mcp.md:20-27](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L20-L27)继承。
 
-```mermaid
-graph TD
-    subgraph "代理工作区"
-        A["AgentHarness"] -- "MCP协议" --> B["auto-ontology-mcp"]
-    end
-    subgraph "公共网关"
-        B -- "HTTPS（转发令牌）" --> C["NextjsFrontend"]
-    end
-    subgraph "后端服务"
-        C -- "内部路由" --> D["FastAPIBackend"]
-        D -- "SQL执行" --> E["PostgresPgvector"]
-    end
+[![自动本体MCP服务器架构](./figures/mcp-and-skills/01.svg)](./figures/mcp-and-skills/01.svg?raw=1)
 
-    style A fill:none,stroke:#333,stroke-width:2px
-    style B fill:none,stroke:#333,stroke-width:2px
-    style C fill:none,stroke:#333,stroke-width:2px
-    style D fill:none,stroke:#333,stroke-width:2px
-    style E fill:none,stroke:#333,stroke-width:2px
-```
 **图：MCP 服务器请求流程**
 
 源码出处： [docs/mcp.md:16-24](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L16-L24)
@@ -86,40 +69,8 @@ MCP服务器依赖Auto Ontology作为其授权服务器 [docs/mcp.md:81](https:/
 
 MCP 服务器公开了一组在 `mcp/auto_ontology_mcp/tools.py` [skills/nvidia-ontology-query/SKILL.md:54-56](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/skills/nvidia-ontology-query/SKILL.md#L54-L56) 中定义的精选只读工具。这些工具将自然语言提示映射到后端网关上的特定 API 端点。
 
-```mermaid
-graph TD
-    subgraph "NaturalLanguageSpace"
-        NL_Q["UserQuestion: ask_question"]
-        NL_C["UserQuestion: check_readiness"]
-        NL_T["UserQuestion: search_terms"]
-    end
+[![MCP 工具和自然语言映射](./figures/mcp-and-skills/02.svg)](./figures/mcp-and-skills/02.svg?raw=1)
 
-    subgraph "MCPToolkit"
-        MCP_T1["ask_question()"]
-        MCP_T2["check_readiness()"]
-        MCP_T3["search_terms()"]
-    end
-
-    subgraph "CodeEntitySpace"
-        API_1["POST /api/chat/completions"]
-        API_2["GET /api/semantic-compilation/status"]
-        API_3["GET /api/terms"]
-    end
-
-    NL_Q --> MCP_T1 --> API_1
-    NL_C --> MCP_T2 --> API_2
-    NL_T --> MCP_T3 --> API_3
-
-    style NL_Q fill:none,stroke:#333,stroke-width:2px
-    style NL_C fill:none,stroke:#333,stroke-width:2px
-    style NL_T fill:none,stroke:#333,stroke-width:2px
-    style MCP_T1 fill:none,stroke:#333,stroke-width:2px
-    style MCP_T2 fill:none,stroke:#333,stroke-width:2px
-    style MCP_T3 fill:none,stroke:#333,stroke-width:2px
-    style API_1 fill:none,stroke:#333,stroke-width:2px
-    style API_2 fill:none,stroke:#333,stroke-width:2px
-    style API_3 fill:none,stroke:#333,stroke-width:2px
-```
 **图表：核心 MCP 工具的自然语言到代码实体映射**
 
 源码出处： [docs/mcp.md:131-139](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L131-L139), [docs/mcp.md:151-156](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L151-L156)
@@ -142,33 +93,8 @@ graph TD
 
 源码出处： [docs/mcp.md:129-140](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L129-L140), [docs/mcp.md:151-159](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L151-L159), [skills/nvidia-ontology-query/SKILL.md:61](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/skills/nvidia-ontology-query/SKILL.md#L61)
 
-```mermaid
-graph TD
-    subgraph "SemanticLayerDiscovery"
-        NL_DT["UserQuestion: describe_table"]
-        NL_GT["UserQuestion: get_term_columns"]
-    end
+[![精心设计的工具表面](./figures/mcp-and-skills/03.svg)](./figures/mcp-and-skills/03.svg?raw=1)
 
-    subgraph "MCPToolkit"
-        MCP_DT["describe_table()"]
-        MCP_GC["get_term_columns()"]
-    end
-
-    subgraph "CodeEntitySpace"
-        API_DT["GET /api/exploration/tables/{table_id}/details"]
-        API_GC["GET /api/terms/{term_id}/column-attributes"]
-    end
-
-    NL_DT --> MCP_DT --> API_DT
-    NL_GT --> MCP_GC --> API_GC
-
-    style NL_DT fill:none,stroke:#333,stroke-width:2px
-    style NL_GT fill:none,stroke:#333,stroke-width:2px
-    style MCP_DT fill:none,stroke:#333,stroke-width:2px
-    style MCP_GC fill:none,stroke:#333,stroke-width:2px
-    style API_DT fill:none,stroke:#333,stroke-width:2px
-    style API_GC fill:none,stroke:#333,stroke-width:2px
-```
 **图：语义探索工具映射**
 
 源码出处： [docs/mcp.md:136-139](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/mcp.md#L136-L139)

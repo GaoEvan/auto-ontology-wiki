@@ -36,16 +36,8 @@
 检索流程通过`auto_ontology/retrieval/text_to_sql/state.py`中定义的类型化状态结构来管理执行状态。传入的 HTTP 请求提供一个 `TextToSQLPayload` [auto_ontology/retrieval/text_to_sql/state.py:34-65](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/state.py#L34-L65)，它通过 `_build_state` 标准化为 `AgentState` 图形容器 [auto_ontology/retrieval/text_to_sql/state.py:79-108](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/state.py#L79-L108)。
 
 标题：“PipelineExecutionFlow”
-```mermaid
-graph TD
-    sub5["ClientPayload TextToSQLPayload"] -->|"_build_state"| sub6["StateBuilder main.py"]
-    sub6 -->|"AgentState"| sub1["QuestionIntent QuestionIntentAgent"]
-    sub1 -->|"CandidateRetrieval"| sub2["CandidatePreparation CandidatePreparationAgent"]
-    sub2 -->|"SQLFromCandidates"| sub3["SQL重建 SQLFromCandidatesAgent"]
-    sub3 -->|"SQLExecutionAgent"| sub4["ResponseFormatting format_and_respond"]
+[![管道架构和状态管理](./figures/text-to-sql/01.svg)](./figures/text-to-sql/01.svg?raw=1)
 
-    classDef default fill:#fff,stroke:#333,stroke-width:1px;
-```
 源码出处：
 - `auto_ontology/retrieval/text_to_sql/state.py:34-108`
 - `auto_ontology/retrieval/text_to_sql/main.py:135-190`
@@ -54,29 +46,8 @@ graph TD
 为了将自然语言概念与底层执行结构联系起来，管道将传入查询和域规则直接映射到 Python 类和状态字典：
 
 标题：“NaturalLanguageToCodeEntityMapping”
-```mermaid
-graph LR
-    subgraph NaturalLanguageSpace ["自然语言空间"]
-        NL1["用户问题和证据"]
-        NL2["问题意图和子类型"]
-        NL3["语义候选者和列"]
-        NL4["SQL 代码生成"]
-    end
+[![管道架构和状态管理（图 2）](./figures/text-to-sql/02.svg)](./figures/text-to-sql/02.svg?raw=1)
 
-    subgraph CodeEntitySpace ["代码实体空间"]
-        CE1["TextToSQLPayload auto_ontology/retrieval/text_to_sql/state.py"]
-        CE2["QuestionIntentAgent auto_ontology/retrieval/text_to_sql/agents/question_intent.py"]
-        CE3["CandidatePreparationAgent auto_ontology/retrieval/text_to_sql/agents/"]
-        CE4["SQLFromCandidatesAgent auto_ontology/retrieval/text_to_sql/agents/sql_from_semantic.py"]
-    end
-
-    NL1 --> CE1
-    NL2 --> CE2
-    NL3 --> CE3
-    NL4 --> CE4
-
-    classDef default fill:#fff,stroke:#333,stroke-width:1px;
-```
 源码出处：
 - `auto_ontology/retrieval/text_to_sql/state.py:34-65`
 - `auto_ontology/retrieval/text_to_sql/agents/question_intent.py:32-53`

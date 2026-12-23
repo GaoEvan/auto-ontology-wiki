@@ -27,30 +27,8 @@
 
 语义编译周期通过后台调度程序或按需管理界面进行协调。编译服务协调连接器提取、目录写入、PII 检测、分析和嵌入生成。
 
-```mermaid
-graph TD
-    subgraph NaturalLanguageSpace ["自然语言空间"]
-        A["目录摄取和源数据库"] --> B["语义编译通行证"]
-        B --> C["PII 检测和标记"]
-        C --> D["矢量嵌入和 pgvector 同步"]
-    end
+[![操作空间和代码库实体之间的管道映射。](./figures/semantic-compilation/01.svg)](./figures/semantic-compilation/01.svg?raw=1)
 
-    subgraph CodeEntitySpace ["代码实体空间"]
-        E["auto_ontology/semantic/visit_enter.py:process_table"] --> F["auto_ontology/dal/terms.py:upsert_table_term"]
-        F --> G["auto_ontology/semantic/visit_enter.py:_step"]
-        G --> H["auto_ontology/utils/embedding:embed_docs_into_vdb"]
-        H --> I["auto_ontology/vdb:get_semantic_vdb"]
-    end
-
-    A ==> E
-    B ==> F
-    C ==> G
-    D ==> H
-    H ==> I
-
-    style NaturalLanguageSpace fill:none
-    style CodeEntitySpace fill:none
-```
 *图 1：操作空间和代码库实体之间的管道映射。*
 
 源码出处： [auto_ontology/semantic/visit_enter.py:104-127](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/semantic/visit_enter.py#L104-L127), [auto_ontology/dal/terms.py:31-35](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/terms.py#L31-L35)
@@ -64,18 +42,8 @@ graph TD
 ### 分析执行和类型展开
 分析引擎使用与驱动程序无关的限定 (`connector.qualify`) 对连接的数据库执行聚合探测。特定于驱动程序的输出（例如 numpy 类型、小数和日期）通过 `_json_ready_sample` 进行标准化，以确保可串行化。
 
-```mermaid
-graph TD
-    subgraph ProfilingFlow ["分析通道流程"]
-        P1["process_table"] --> P2["calculate_columns_profiling"]
-        P2 --> P3["_json_ready_sample"]
-        P2 --> P4["_distinct_values_if_low_cardinality"]
-        P3 --> P5["存储色谱柱配置文件和样品"]
-        P4 --> P5
-    end
+[![确定性分析过程。](./figures/semantic-compilation/02.svg)](./figures/semantic-compilation/02.svg?raw=1)
 
-    style ProfilingFlow fill:none
-```
 *图 2：确定性分析过程。*
 
 * **类型展开：** NumPy 标量、小数和 date/time 对象转换为原生 Python 类型以进行序列化和存储 [auto_ontology/semantic/tests/test_visit_enter.py:66-72](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/semantic/tests/test_visit_enter.py#L66-L72)。
@@ -101,17 +69,8 @@ graph TD
 
 一旦表格元数据和语义属性被编译，文本块就会被批处理并嵌入到`pgvector`中进行基于向量的检索。
 
-```mermaid
-graph TD
-    subgraph VectorSync ["矢量同步"]
-        V1["_embed_sql_attribute"] --> V2["fetch_sql_attribute_docs"]
-        V2 --> V3["embed_docs_into_vdb"]
-        V3 --> V4["get_semantic_vdb"]
-        V4 --> V5["pgvector持久性"]
-    end
+[![嵌入和向量存储持久化流程。](./figures/semantic-compilation/03.svg)](./figures/semantic-compilation/03.svg?raw=1)
 
-    style VectorSync fill:none
-```
 *图 3：嵌入和向量存储持久化流程。*
 
 * **流块：**为了防止大型模式消耗过多的内存，嵌入生成流块并将它们更新插入矢量数据库 [auto_ontology/server/sql_attributes/service.py:136-151](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/sql_attributes/service.py#L136-L151)。
@@ -125,24 +84,8 @@ graph TD
 
 在摄取扫描期间执行自动 PII 检测，分析列元数据并应用安全分类标签。
 
-```mermaid
-graph TD
-    subgraph PIISpace ["PII 检测和传播"]
-        PI1["realign_sql_attribute_pii"] --> PI2["get_tag_by_name"]
-        PI2 --> PI3["_embed_sql_attribute"]
-    end
+[![PII 标记和属性传播管道。](./figures/semantic-compilation/04.svg)](./figures/semantic-compilation/04.svg?raw=1)
 
-    subgraph CodeEntities ["代码实体"]
-        CE1["auto_ontology/dal/pii.py:realign_sql_attribute_pii"] --> CE2["auto_ontology/server/sql_attributes/service.py:_embed_sql_attribute"]
-        CE2 --> CE3["auto_ontology/utils/embedding:embed_docs_into_vdb"]
-    end
-
-    PI1 ==> CE1
-    PI3 ==> CE2
-
-    style PIISpace fill:none
-    style CodeEntities fill:none
-```
 *图 4：PII 标记和属性传播管道。*
 
 * **属性传播：** 应用于物理列的标签会自动级联到派生属性和 PII 重新调整通道 [auto_ontology/server/sql_attributes/service.py:23](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/sql_attributes/service.py#L23)。

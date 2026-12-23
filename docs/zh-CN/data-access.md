@@ -48,16 +48,8 @@
 - `write_transaction()`：上下文管理器，将写入操作范围限定为原子数据库事务，成功时自动提交或异常时回滚 [auto_ontology/dal/pii.py:13-13](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/pii.py#L13)。
 - `IN_QUERY_BATCH`：一个常量阈值（通常与查询参数限制匹配），用于在批量`IN (...)`操作期间对大型集合（例如目录列或PII目标）进行分块，防止数据库驱动程序绑定参数溢出 [auto_ontology/dal/pii.py:13-13](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/pii.py#L13)。
 
-```mermaid
----
-title: "事务与会话的数据流"
----
-graph TD
-    A["FastAPI / 摄取请求"] --> B["write_transaction()"]
-    B --> C["store().query_write()"]
-    C --> D["Postgres 数据库实例"]
-    D --> E["提交或回滚"]
-```
+[![1. 会话和事务管理](./figures/data-access/01.svg)](./figures/data-access/01.svg?raw=1)
+
 *来源：`auto_ontology/dal/tags.py:73-74`、`auto_ontology/dal/pii.py:13-13`*
 
 ---
@@ -73,35 +65,12 @@ DAL 被划分为专门的功能模块。他们的公共合约通过`auto_ontolog
 - **`exploration.py`**：为探索接口（`fetch_data_exploration_graph`、`fetch_semantic_exploration_graph`）[auto_ontology/dal/tests/dal_surface.json:79-85](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tests/dal_surface.json#L79-L85)提供图遍历和邻域节点。
 - **`custom_analyses.py`**：处理自定义PQL/KumoRFM分析定义和SQL边缘映射（`list_custom_analyses`、`get_custom_analysis_by_id`）[auto_ontology/dal/tests/dal_surface.json:28-45](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tests/dal_surface.json#L28-L45)。
 
-```mermaid
----
-title: "从自然语言到代码实体：标记与 PII 发现"
----
-graph TD
-    NLP["用户/PII 检测请求"] -->|calls| PIISVC["detect_and_tag_pii() auto_ontology/pii_detection/service.py"]
-    PIISVC -->|invokes| TAGS["get_or_create_tag() auto_ontology/dal/tags.py"]
-    PIISVC -->|invokes| ATTACH["attach_tag() auto_ontology/dal/tags.py"]
-    ATTACH -->|writes row| DB["tag_target 表格 auto_ontology/dal/schema.py"]
-```
+[![主要 DAL 模块](./figures/data-access/02.svg)](./figures/data-access/02.svg?raw=1)
+
 *来源：`auto_ontology/pii_detection/service.py:107-127`、`auto_ontology/dal/tags.py:5-42`、`auto_ontology/dal/schema.py:1-60`*
 
-```mermaid
----
-title: "DAL 模块接口与代码实体映射"
----
-graph TD
-    SF["dal_surface.json"] --> AT["attributes.py"]
-    SF --> DS["datasources.py"]
-    SF --> TG["tags.py"]
-    SF --> EX["exploration.py"]
-    SF --> CA["custom_analyses.py"]
+[![主要 DAL 模块（图 2）](./figures/data-access/03.svg)](./figures/data-access/03.svg?raw=1)
 
-    AT --> F1["merge_column_attribute()"]
-    DS --> F2["patch_catalog_node()"]
-    TG --> F3["attach_tag()"]
-    EX --> F4["fetch_data_exploration_graph()"]
-    CA --> F5["list_custom_analyses()"]
-```
 *来源：`auto_ontology/dal/tests/dal_surface.json:3-85`、`auto_ontology/dal/tags.py:5-42`*
 
 ---
@@ -117,19 +86,8 @@ graph TD
 - **`catalog_column`**：表示提取的数据库列，通过`pii_processed`标志 [auto_ontology/dal/pii.py:41-47](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/pii.py#L41-L47)跟踪摄取状态。
 - **属性链接（`column__has_attribute`、`sql_attribute__sql`）**：将物理目录实体连接到逻辑语义属性 [auto_ontology/dal/pii.py:68-121](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/pii.py#L68-L121)。
 
-```mermaid
----
-title: "模式实体关系映射"
----
-graph TD
-    T["tag"] -->|has targets| TT["tag_target"]
-    CC["catalog_column"] -->|is linked by| TT
-    CC -->|has attribute| CHA["column__has_attribute"]
-    CHA -->|references| CA["column_attribute"]
-    SQC["sql_query__column"] -->|reads column| CC
-    SQC -->|maps to query| SAS["sql_attribute__sql"]
-    SAS -->|references| SA["sql_attribute"]
-```
+[![关键模式构造](./figures/data-access/04.svg)](./figures/data-access/04.svg?raw=1)
+
 *来源：`auto_ontology/dal/tags.py:48-121`、`auto_ontology/dal/pii.py:53-127`、`auto_ontology/dal/schema.py:76-107`*
 
 ---
@@ -143,15 +101,8 @@ graph TD
 - **初始化容器**：后端 Pod 使用 `wait-for-catalog-schema` 初始化容器，该容器会阻止启动，直到 `public.alembic_version` 与预期修订版匹配，从而防止架构迁移作业和 API 服务器副本 [helm/auto-ontology/values.yaml:133-136](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/helm/auto-ontology/values.yaml#L133-L136) 之间的竞争条件。
 - **增量更新**：诸如`b3aed65e49b7_add_pii_processed_to_attributes.py`、`f3a91c0e5b27_add_owner_id.py`和`e4850fd803d6_add_user_groups.py`之类的迁移引入了状态列和安全结构，以支持多租户所有权和增量处理扫描。
 
-```mermaid
----
-title: "迁移执行与验证流程"
----
-graph TD
-    M["Alembic 迁移脚本"] --> DB["Postgres public.alembic_version"]
-    DB --> IC["等待目录模式初始化容器"]
-    IC --> BE["FastAPI 后端 Pod 启动"]
-```
+[![迁移部署和检查](./figures/data-access/05.svg)](./figures/data-access/05.svg?raw=1)
+
 *来源：`helm/auto-ontology/values.yaml:132-137`、`alembic/versions/b3aed65e49b7_add_pii_processed_to_attributes.py:1-25`*
 
 ---

@@ -73,37 +73,8 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
         *   如果依赖测试夹具的测试默默地跳过，则失败，确保所有预期的测试运行。 [.github/workflows/ci-python.yml:175-181](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L175-L181)
     *   **工具**：`astral-sh/setup-uv@v7`[.github/workflows/ci-python.yml:133-137](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L133-L137)
 
-```mermaid
-graph TD
-    A["推送到主站 / PR 到主站"] --> B{"路径改变了？"};
-    B -- "Yes" --> C["ci-python 工作流程已触发"];
+[![ci-python 工作流程](./figures/ci-cd/01.svg)](./figures/ci-cd/01.svg?raw=1)
 
-    C --> J1["工作：lint_and_format"];
-    J1 --> J1a["Checkout"];
-    J1a --> J1b["绒毛：auto_ontology、蒸馏器、dev_tools"];
-    J1b --> J1c["Ruff 格式检查：auto_ontology、alembic、dev_tools"];
-
-    C --> J2["工作：build_image"];
-    J2 --> J2a["可用磁盘空间"];
-    J2a --> J2b["Checkout"];
-    J2b --> J2c["设置 Docker Buildx"];
-    J2c --> J2d{"NGC_API_KEY存在吗？"};
-    J2d -- "Yes" --> J2e["登录nvcr.io"];
-    J2e --> J2f["构建自动本体服务器镜像（无推送）"];
-    J2d -- "No" --> J2f;
-
-    C --> J3["工作：测试"];
-    J3 --> J3s["服务：pgvector/pgvector:pg17"];
-    J3s --> J3a["Checkout"];
-    J3a --> J3b["安装uv"];
-    J3b --> J3c["安装依赖项（uv同步--extra kumo）"];
-    J3c --> J3d["种子夹具数据库"];
-    J3d --> J3e["迁移自动本体架构"];
-    J3e --> J3f["种子确定性图形夹具"];
-    J3f --> J3g["Alembic 检查（模式漂移）"];
-    J3g --> J3h["运行 Pytest 套件"];
-    J3h --> J3i["如果跳过了依赖测试夹具的测试，则失败"];
-```
 **图表：`ci-python`工作流程概述**
 源码出处：
 - [.github/workflows/ci-python.yml](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml)
@@ -145,30 +116,8 @@ graph TD
         *   从 `frontend/Dockerfile` 构建前端 Docker 镜像，无需推送。 `PYTHON_API_URL` 构建参数设置为 `http://auto-ontology:3001`。缓存已启用。 [.github/workflows/ci-client.yml:105-117](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-client.yml#L105-L117)
     *   **工具**：`docker/setup-buildx-action@v4`、`docker/login-action@v4`、`docker/build-push-action@v7` [.github/workflows/ci-client.yml:94-117](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-client.yml#L94-L117)
 
-```mermaid
-graph TD
-    A["推送到主站 / PR 到主站"] --> B{"前端路径已更改/**？"};
-    B -- "Yes" --> C["ci-client 工作流程已触发"];
+[![ci-client 工作流程](./figures/ci-cd/02.svg)](./figures/ci-cd/02.svg?raw=1)
 
-    C --> J1["工作：lint_and_build"];
-    J1 --> J1a["Checkout"];
-    J1a --> J1b["安装 pnpm"];
-    J1b --> J1c["设置Node.js"];
-    J1c --> J1d["设置 pnpm 缓存"];
-    J1d --> J1e["安装依赖项（pnpm install）"];
-    J1e --> J1f["更漂亮的检查（pnpm 格式：检查）"];
-    J1f --> J1g["ESLint（pnpm lint）"];
-    J1g --> J1h["构建（pnpm 构建）"];
-
-    C --> J2["工作：build_image"];
-    J2 --> J2a["可用磁盘空间"];
-    J2a --> J2b["Checkout"];
-    J2b --> J2c["设置 Docker Buildx"];
-    J2c --> J2d{"NGC_API_KEY存在吗？"};
-    J2d -- "Yes" --> J2e["登录nvcr.io"];
-    J2e --> J2f["使用 PYTHON_API_URL"];
-    J2d -- "No" --> J2f;
-```
 构建前端图像（无推送）
 
 **图表：`ci-client`工作流程概述**
@@ -206,26 +155,8 @@ graph TD
         *   如果 `docs/openapi/backend.json` 或 `docs/openapi/ingestion.json` 发生漂移，则失败。 [.github/workflows/ci-openapi.yml:89-92](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-openapi.yml#L89-L92)
     *   **工具**：`astral-sh/setup-uv@v7`[.github/workflows/ci-openapi.yml:78-82](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-openapi.yml#L78-L82)
 
-```mermaid
-graph TD
-    A["推送到主站 / PR 到主站"] --> B{"OpenAPI相关文件的路径已更改？"};
-    B -- "Yes" --> C["ci-openapi 工作流程已触发"];
+[![ci-openapi 工作流程](./figures/ci-cd/03.svg)](./figures/ci-cd/03.svg?raw=1)
 
-    C --> J1["工作：public_spec"];
-    J1 --> J1a["Checkout"];
-    J1a --> J1b["安装 pnpm"];
-    J1b --> J1c["设置Node.js"];
-    J1c --> J1d["安装前端依赖项"];
-    J1d --> J1e["重新生成公共规范（pnpm openapi）"];
-    J1e --> J1f["如果承诺的公共规范发生偏差，则失败"];
-
-    C --> J2["工作：backend_spec"];
-    J2 --> J2a["Checkout"];
-    J2a --> J2b["安装uv"];
-    J2b --> J2c["同步 Python 依赖项"];
-    J2c --> J2d["重新生成后端规格 (dev_tools.generate_backend_openapi)"];
-    J2d --> J2e["如果提交的后端规范发生偏差，则失败"];
-```
 **图表：`ci-openapi`工作流程概述**
 源码出处：
 - [.github/workflows/ci-openapi.yml](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-openapi.yml)
@@ -267,29 +198,8 @@ graph TD
         *   以编程方式启动服务器并断言它列出了预期的工具并带有图标，确认OpenAPI规范和资产已打包。 [.github/workflows/ci-mcp.yml:95-125](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-mcp.yml#L95-L125)
     *   **工具**：`astral-sh/setup-uv@v7`[.github/workflows/ci-mcp.yml:77-81](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-mcp.yml#L77-L81)
 
-```mermaid
-graph TD
-    A["推送到主站 / PR 到主站"] --> B{"mcp/** 中的路径已更改？"};
-    B -- "Yes" --> C["ci-mcp 工作流程已触发"];
+[![ci-mcp 工作流程](./figures/ci-cd/04.svg)](./figures/ci-cd/04.svg?raw=1)
 
-    C --> J1["工作：lint_and_format"];
-    J1 --> J1a["Checkout"];
-    J1a --> J1b["绒毛：mcp"];
-    J1b --> J1c["Ruff 格式检查：mcp"];
-
-    C --> J2["工作：测试"];
-    J2 --> J2a["Checkout"];
-    J2a --> J2b["安装uv"];
-    J2b --> J2c["同步依赖项（mcp 中的 uv 同步）"];
-    J2c --> J2d["Pytest（uv 在 mcp 中运行 pytest）"];
-
-    C --> J3["工作：包装"];
-    J3 --> J3a["Checkout"];
-    J3a --> J3b["安装uv"];
-    J3b --> J3c["构建轮（mcp 中的 UV 构建）"];
-    J3c --> J3d["将轮子安装到干净的环境中"];
-    J3d --> J3e["验证服务器启动并列出 tools/icons"];
-```
 **图表：`ci-mcp`工作流程概述**
 源码出处：
 - [.github/workflows/ci-mcp.yml](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-mcp.yml)
@@ -385,33 +295,8 @@ graph TD
 源码出处：
 - [.github/workflows/staging-publish-chart.yml](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-chart.yml)
 
-```mermaid
-graph TD
-    subgraph Staging Publish Workflows
-        A["推至main/feat/astra-nightly-deploy或workflow_dispatch"] --> B{"组件改变了？"};
+[![staging-publish-chart.yml](./figures/ci-cd/05.svg)](./figures/ci-cd/05.svg?raw=1)
 
-        B -- "auto_ontology/**，Dockerfile" --> C1["staging-publish-image.yml"];
-        C1 --> C1a["计算图像标签"];
-        C1a --> C1b["登录nvcr.io"];
-        C1b --> C1c["构建并推送自动本体镜像"];
-
-        B -- "前端/**" --> C2["staging-publish-frontend.yml"];
-        C2 --> C2a["计算图像标签"];
-        C2a --> C2b["登录nvcr.io"];
-        C2b --> C2c["构建并推送自动本体前端镜像"];
-
-        B -- "mcp/**" --> C3["staging-publish-mcp.yml"];
-        C3 --> C3a["计算图像标签"];
-        C3a --> C3b["登录nvcr.io"];
-        C3b --> C3c["构建并推送 auto-ontology-mcp 镜像"];
-
-        B -- "helm/auto-ontology/**" --> C4["staging-publish-chart.yml"];
-        C4 --> C4a["计算图表版本"];
-        C4a --> C4b["Lint 图表"];
-        C4b --> C4c["登录nvcr.io"];
-        C4c --> C4d["包装及推舵图"];
-    end
-```
 **图：暂存发布工作流程概述**
 源码出处：
 - [.github/workflows/staging-publish-image.yml](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-image.yml)

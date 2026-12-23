@@ -65,15 +65,8 @@ PII 检测模块 (`auto_ontology/pii_detection/`) 在回退到 LLM 语义评估 
 * **`CONDITIONAL_PII_PATTERNS`**：姓名、地址、年龄和通用 ID 等字段需要针对人员表进行上下文验证 (`PERSON_TABLE_PATTERN`) [auto_ontology/pii_detection/rules.py:138-180](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/pii_detection/rules.py#L138-L180)。
 
 ### 图：检测管道（自然语言空间到代码实体空间）
-```mermaid
-graph TD
-  ColumnInputNode["ColumnInput (auto_ontology/pii_detection/models.py)"] --> NormalizeFunc["标准化（）（auto_ontology/pii_detection/rules.py）"]
-  NormalizeFunc --> EvalRules["evaluate_rules() (auto_ontology/pii_detection/rules.py)"]
-  EvalRules --> MatchDecision{"直接匹配还是条件匹配？"}
-  MatchDecision -- "Yes" --> RuleDecision["PiiDecision（来源='规则'）"]
-  MatchDecision -- "No" --> LLMClassifier["LlmPiiClassifier (auto_ontology/pii_detection/detector.py)"]
-  LLMClassifier --> LLMDecision["PiiDecision（来源='llm'）"]
-```
+[![图：检测管道（自然语言空间到代码实体空间）](./figures/pii/01.svg)](./figures/pii/01.svg?raw=1)
+
 源码出处： [auto_ontology/pii_detection/rules.py:13-214](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/pii_detection/rules.py#L13-L214), `auto_ontology/pii_detection/detector.py`
 
 源码出处： [auto_ontology/pii_detection/rules.py:1-214](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/pii_detection/rules.py#L1-L214), `auto_ontology/pii_detection/detector.py`
@@ -103,14 +96,8 @@ graph TD
 2. **SQL 属性 (`_sql_attributes_of_tagged_columns`)**：通过 `sql_query__column` 和 `sql_attribute__sql` 映射 [auto_ontology/dal/pii.py:92-127](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/pii.py#L92-L127) 访问属性。
 
 ### 图：属性传播管道（自然语言空间到代码实体空间）
-```mermaid
-graph TD
-  TagTargetTable["tag_target (auto_ontology/dal/schema.py)"] --> ColAttrFunc["_column_attributes_of_tagged_columns() (auto_ontology/dal/pii.py)"]
-  TagTargetTable --> SqlAttrFunc["_sql_attributes_of_tagged_columns() (auto_ontology/dal/pii.py)"]
-  ColAttrFunc --> PropagateFunc["tag_attributes_of_tagged_columns() (auto_ontology/dal/pii.py)"]
-  SqlAttrFunc --> PropagateFunc
-  PropagateFunc --> InsertTarget["s.tag_target 数据库插入"]
-```
+[![图：属性传播管道（自然语言空间到代码实体空间）](./figures/pii/02.svg)](./figures/pii/02.svg?raw=1)
+
 源码出处： [auto_ontology/dal/pii.py:53-157](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/pii.py#L53-L157)
 
 源码出处： [auto_ontology/dal/pii.py:53-157](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/pii.py#L53-L157)

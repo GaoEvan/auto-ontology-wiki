@@ -57,26 +57,8 @@
 
 `SettingsNav` 组件 [frontend/components/settings/SettingsNav.tsx:59-92](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/settings/SettingsNav.tsx#L59-L92) 基于 `connectionsEnvManaged` 属性 [frontend/components/settings/SettingsNav.tsx:54](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/settings/SettingsNav.tsx#L54) 渲染这些链接。
 
-```mermaid
-graph TD
-    A["SettingsPage"] --> B{"readConnectionsEnvSource"};
-    B -- "envManaged = true" --> C["重定向至/settings/zones"];
-    B -- "envManaged = 假" --> D["重定向至/settings/connections"];
-    D --> E["SettingsNavconnectionsEnvManaged=假"];
-    C --> F["SettingsNavconnectionsEnvManaged=真"];
-    E --> G["连接导航项目"];
-    E --> H["区域导航项目"];
-    F --> H;
-    H --> I["标签 导航项目"];
-    I --> J["规则导航项目"];
-    J --> K["PII 设置导航项"];
-    K --> L["语义输入导航项"];
-    L --> M["用户导航项目"];
-    M --> N["单点登录导航项"];
-    N --> O["语义编译导航项"];
-    O --> P["代理设置导航项"];
-    P --> Q["导入/导出导航项目"];
-```
+[![设置页面导航流程](./figures/settings/01.svg)](./figures/settings/01.svg?raw=1)
+
 **图：设置页面导航流程**
 
 `SettingsPage`入口点 [frontend/app/settings/page.tsx:14-17](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/settings/page.tsx#L14-L17)评估`readConnectionsEnvSource()`[frontend/app/settings/page.tsx:6](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/settings/page.tsx#L6)以决定是否路由到`/settings/zones`或`/settings/connections`。
@@ -94,31 +76,8 @@ graph TD
 
 ### 连接管理流程
 
-```mermaid
-graph TD
-    A["ConnectionsView"] --> B{"useQuery connectionQueries.list()"};
-    B -- "数据：连接" --> C["ConnectionsInfoCardView"];
-    B -- "没有数据" --> D["EmptyState 无连接"];
-    C --> E["ConnectionInfoCard"];
-    D -- "Create" --> F["handleCreateConnection"];
-    E -- "Edit" --> G["handleEditConnection"];
-    E -- "Remove" --> H["handleDeleteRequest"];
-    E -- "SSO 切换" --> I["handleSsoFederationChange"];
+[![连接管理流程](./figures/settings/02.svg)](./figures/settings/02.svg?raw=1)
 
-    F --> J["ConnectionModal"];
-    G --> J;
-    J -- "Confirm" --> K["handleConnectionModalConfirm"];
-    K --> L["invalidateConnectionList"];
-
-    H --> M["ConfirmModal"];
-    M -- "Confirm" --> N["handleDeleteConfirm"];
-    N --> O["connectionsApi.delete"];
-    O -- "Success" --> P["patchConnections"];
-
-    I --> R["乐观补丁"];
-    R --> S["connectionsApi.setSsoFederation"];
-    S -- "Error" --> U["恢复补丁"];
-```
 **图：连接管理数据流**
 
 *   **API 交互**：`connectionsApi` [frontend/api/connections.ts:16-61](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/connections.ts#L16-L61) 包装用于列出、测试、创建、更新、切换 SSO 联合 (`setSsoFederation`) 和删除连接的端点。
@@ -144,17 +103,8 @@ graph TD
 
 ### 标签管理流程
 
-```mermaid
-graph TD
-    A["TagsSettingsView"] --> B{"useInfiniteList fetchTagsPage"};
-    B -- "数据：标签" --> C["标签表"];
-    C -- "Create/Rename" --> H["ModalCreateNewItem"];
-    H -- "Confirm" --> I["tagsApi.create/更新"];
-    I --> M["invalidateTagVocabulary"];
-    C -- "Delete" --> N["ConfirmModal"];
-    N -- "Confirm" --> P["tagsApi.delete"];
-    P --> M;
-```
+[![标签管理流程](./figures/settings/03.svg)](./figures/settings/03.svg?raw=1)
+
 **图：标签管理数据流**
 
 源码出处：
@@ -200,16 +150,8 @@ PII 设置面板提供切换控件，用于跨目录属性自动检测个人身�
 
 ### 用户管理流程
 
-```mermaid
-graph TD
-    A["UsersManager"] --> B{"usersApi.list()"};
-    B -- "数据：用户" --> C["用户表"];
-    C -- "编辑用户" --> F["EditUserModal"];
-    F --> H["usersApi.update"];
-    H -- "Success" --> I["invalidateOwners"];
-    C -- "邀请用户" --> J["InviteUserModal"];
-    J --> K["invitationsApi.create"];
-```
+[![用户管理流程](./figures/settings/04.svg)](./figures/settings/04.svg?raw=1)
+
 **图：用户管理数据流**
 
 源码出处：

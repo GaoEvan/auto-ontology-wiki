@@ -38,36 +38,8 @@
 
 该仓库分为不同的子目录，分隔 Python 后端、Next.js 前端、模型上下文协议 (MCP) 服务器、Kubernetes 配置和智能体技能包。
 
-```mermaid
-graph TD
-    Root["自动本体仓库根"] --> Backend["auto_ontology/（FastAPI后端）"]
-    Root --> Frontend["前端/（Next.js 16 应用程序）"]
-    Root --> MCP["mcp/（FastMCP服务器）"]
-    Root --> Helm["helm/（Kubernetes Chart）"]
-    Root --> Skills["技能/（特工技能包）"]
+[![将系统子系统链接到源目录和执行边界的高级包映射。](./figures/contributing/01.svg)](./figures/contributing/01.svg?raw=1)
 
-    Backend --> Dal["auto_ontology/dal/（SQLAlchemy 核心）"]
-    Backend --> Server["auto_ontology/server/（FastAPI路由器）"]
-
-    Frontend --> App["frontend/app/（路由处理程序）"]
-    Frontend --> ApiClient["frontend/api/（请求包装）"]
-
-    MCP --> McpMain["auto_ontology_mcp/__main__.py"]
-
-    Skills --> Setup["nvidia-ontology-setup/"]
-    Skills --> Management["nvidia-ontology-management/"]
-    Skills --> Query["nvidia-ontology-query/"]
-
-    subgraph "NaturalLanguageSpace"
-        UserQuery["自然语言查询"]
-        AgentHarness["特工背带"]
-    end
-
-    subgraph "CodeEntitySpace"
-        UserQuery -->|HTTP /api/| Server
-        AgentHarness -->|FastMCP 工具| McpMain
-    end
-```
 *图 1：将系统子系统链接到源目录和执行边界的高级包映射。*
 
 源码出处： [CLAUDE.md:7-13](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/CLAUDE.md#L7-L13), [AGENTS.md:7-32](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/AGENTS.md#L7-L32)
@@ -91,20 +63,8 @@ Auto Ontology 在 Python 后端和 Next.js 前端强制执行严格的编码规�
 * **样式和组件：** Tailwind CSS 4 专用；禁止使用内联样式和单独的组件 CSS 文件 [frontend/CLAUDE.md:15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/CLAUDE.md#L15)。组件被写成箭头函数 [frontend/CLAUDE.md:14](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/CLAUDE.md#L14)。
 * **格式化：** Prettier 格式化通过 CI 检查 [frontend/CLAUDE.md:12](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/CLAUDE.md#L12) 进行验证。
 
-```mermaid
-graph TD
-    DevChange["开发者代码修改"] --> FormatCheck{File Type?}
+[![验证管道展示了从本地执行到代码验证的质量关卡。](./figures/contributing/02.svg)](./figures/contributing/02.svg?raw=1)
 
-    FormatCheck -->|Python /auto_ontology| RuffCheck["uv run ruff 检查和格式"]
-    FormatCheck -->|TypeScript /frontend| PrettierCheck["npx prettier --写"]
-
-    RuffCheck --> PythonTest["uv 运行 pytest auto_ontology"]
-    PrettierCheck --> FrontendBuild["pnpm lint && pnpm 构建"]
-
-    PythonTest --> OpenApiCheck["dev_tools.generate_backend_openapi"]
-    FrontendBuild --> CIReady["准备好 PR 验证"]
-    OpenApiCheck --> CIReady
-```
 *图 2：验证管道展示了从本地执行到代码验证的质量关卡。*
 
 源码出处： [CLAUDE.md:31-39](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/CLAUDE.md#L31-L39), [frontend/CLAUDE.md:9-18](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/CLAUDE.md#L9-L18)

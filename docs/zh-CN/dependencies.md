@@ -44,29 +44,8 @@ Auto Ontology仓库中的Python项目，特别是`auto-ontology-server`和`auto-
 
 ### 图：Python 依赖解析流程
 
-```mermaid
-graph TD
-    pyproject_toml["pyproject.toml"] --> uv_resolver["uv_resolver"]
-    uv_resolver --> direct_deps["direct_dependencies"]
-    uv_resolver --> constraint_deps["constraint_dependencies"]
-    uv_resolver --> override_deps["override_dependencies"]
-    uv_resolver --> exclude_deps["exclude_dependencies"]
-    direct_deps --> uv_lock["uv.lock"]
-    constraint_deps --> uv_lock
-    override_deps --> uv_lock
-    exclude_deps --> uv_lock
-    uv_lock --> python_env["Python_Environment"]
+[![图：Python 依赖解析流程](./figures/dependencies/01.svg)](./figures/dependencies/01.svg?raw=1)
 
-    subgraph "代码实体"
-        pyproject_toml
-        uv_lock
-    end
-
-    subgraph "系统实体"
-        uv_resolver
-        python_env
-    end
-```
 源码出处：
 - [pyproject.toml:5-64](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/pyproject.toml#L5-L64)
 - [pyproject.toml:42](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/pyproject.toml#L42)
@@ -95,26 +74,8 @@ graph TD
 
 ### 图：Prisma 配置和迁移流程
 
-```mermaid
-graph TD
-    prisma_config["frontend/prisma.config.ts"] --> prisma_client["PrismaClient"]
-    dotenv_lib["dotenv"] --> prisma_config
-    prisma_config --> postgres_db["PostgreSQL_Database"]
-    migrate_sh["frontend/prisma/migrate.sh"] --> schema_check["Schema_Drift_Check"]
-    schema_check --> db_push["prisma_db_push"]
-    db_push --> postgres_db
+[![图：Prisma 配置和迁移流程](./figures/dependencies/02.svg)](./figures/dependencies/02.svg?raw=1)
 
-    subgraph "代码实体"
-        prisma_config
-        migrate_sh
-        prisma_client
-    end
-
-    subgraph "系统实体"
-        dotenv_lib
-        postgres_db
-    end
-```
 源码出处：
 - [frontend/prisma.config.ts:1-28](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/prisma.config.ts#L1-L28)
 - [frontend/prisma/migrate.sh:1-59](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/prisma/migrate.sh#L1-L59)

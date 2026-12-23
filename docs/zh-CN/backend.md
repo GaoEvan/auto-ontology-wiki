@@ -23,31 +23,8 @@
 
 ### 系统架构概述
 
-```mermaid
-graph TD
-    Client["Next.js 前端/MCP 服务器"] -->|HTTP / SSE API 请求| FastAPI["FastAPI 服务器auto_ontology/server"]
-    FastAPI -->|DAL 会话和交易| DAL["数据访问层auto_ontology/dal"]
-    FastAPI -->|LangGraph 代理管道| Agents["检索流程auto_ontology/agent"]
-    Ingestion["摄取服务auto_ontology/ingestion_service"] -->|元数据提取| Connectors["连接器注册表auto_ontology/connectors"]
-    Ingestion -->|PII 分类器和标签| PII["PII 服务 auto_ontology/pii_detection"]
-    Ingestion -->|嵌入| VDB["pgvector 矢量存储 auto_ontology/vdb"]
-    DAL -->|PostgreSQL 架构| PG["PostgreSQL 数据库auto_ontology/dal/schema.py"]
-    Agents -->|探测与验证| PG
+[![系统架构概述](./figures/backend/01.svg)](./figures/backend/01.svg?raw=1)
 
-    subgraph "代码实体空间"
-        FastAPI
-        DAL
-        Agents
-        Ingestion
-        Connectors
-        PII
-        VDB
-    end
-
-    subgraph "存储空间"
-        PG
-    end
-```
 源码出处： [auto_ontology/dal/tags.py:44-74](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tags.py#L44-L74), [auto_ontology/dal/schema.py:5-37](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/schema.py#L5-L37), [auto_ontology/pii_detection/service.py:1-33](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/pii_detection/service.py#L1-L33)
 
 ---
@@ -116,30 +93,8 @@ FastAPI 应用程序充当前端和外部客户端的主要 HTTP 和服务器发
 
 ### 检索流程代理流程
 
-```mermaid
-graph TD
-    Question["用户问题ChatRequest"] --> Intent["question_intent 节点"]
-    Intent --> Retrieval["候选人检索和准备"]
-    Retrieval --> Refinement["证据细化节点"]
-    Refinement --> Compile["sql_from_semantic 节点"]
-    Compile --> Reconstruction["sql_reconstruction 节点"]
-    Reconstruction --> Probing["数据库探测和验证"]
-    Probing --> Output["格式化 SQL/结果气泡"]
+[![检索流程代理流程](./figures/backend/02.svg)](./figures/backend/02.svg?raw=1)
 
-    subgraph "LangGraph 管道"
-        Intent
-        Retrieval
-        Refinement
-        Compile
-        Reconstruction
-        Probing
-    end
-
-    subgraph "代码实体空间"
-        Question
-        Output
-    end
-```
 源码出处： [docs/openapi/backend.json:36-98](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/backend.json#L36-L98)
 
 该管道包括三个主要功能领域：

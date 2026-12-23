@@ -68,40 +68,8 @@ MCP 服务端点通过 Helm Chart值 [helm/auto-ontology/values.yaml:81-82](http
 
 ### API 表面概述
 
-```mermaid
-graph TD
-    subgraph "前端 (Next.js)"
-        FE_UI["UserInterface"]
-        FE_API["ApiRouteHandlers"]
-    end
+[![API 表面概述](./figures/api-and-integrations/01.svg)](./figures/api-and-integrations/01.svg?raw=1)
 
-    subgraph "后端 (FastAPI)"
-        BE_API["FastAPIRouters"]
-        DAL["DataAccessLayer"]
-        Catalog["CatalogStorePostgres"]
-    end
-
-    subgraph "MCP 服务器 (FastMCP)"
-        MCP_API["FastMCPServer"]
-        AgentSkills["AgentSkills"]
-    end
-
-    FE_UI -->|"HTTP 请求"| FE_API
-    FE_API -->|"代理 HTTP"| BE_API
-    FE_API -->|"直接 HTTP"| DAL
-    BE_API -->|"DAL 调用"| DAL
-    DAL -->|"SQL 查询"| Catalog
-    FE_API -->|"HTTP 请求"| MCP_API
-    MCP_API -->|"Execution"| AgentSkills
-
-    style FE_UI fill:#fff,stroke:#333,stroke-width:2px
-    style FE_API fill:#fff,stroke:#333,stroke-width:2px
-    style BE_API fill:#fff,stroke:#333,stroke-width:2px
-    style DAL fill:#fff,stroke:#333,stroke-width:2px
-    style Catalog fill:#fff,stroke:#333,stroke-width:2px
-    style MCP_API fill:#fff,stroke:#333,stroke-width:2px
-    style AgentSkills fill:#fff,stroke:#333,stroke-width:2px
-```
 源码出处：
 - [docs/openapi/README.md:21-24](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L21-L24)
 - [docs/openapi/README.md:42-44](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L42-L44)
@@ -109,44 +77,8 @@ graph TD
 
 ### OpenAPI 规格生成流程
 
-```mermaid
-graph TD
-    subgraph "代码实体空间"
-        FE_RouteHandlers["frontend/app/api/**/route.ts"]
-        FE_OpenAPIDefs["frontend/app/api/**/openapi.ts"]
-        BE_FastAPIRoutes["auto_ontology/routers/*.py"]
-        ZodSchemas["frontend/lib/openapiSchemas.ts"]
-    end
+[![OpenAPI 规格生成流程](./figures/api-and-integrations/02.svg)](./figures/api-and-integrations/02.svg?raw=1)
 
-    subgraph "自然语言空间"
-        PublicAPI["PublicAPI自动本体-api.json"]
-        BackendAPI["BackendAPI backend.json"]
-        RedocSite["RedocDocumentationSite"]
-    end
-
-    FE_RouteHandlers -->|"ts-morph 扫描"| GenerateOpenAPI["frontend/scripts/generate-openapi.ts"]
-    FE_OpenAPIDefs -->|"阅读定义"| GenerateOpenAPI
-    ZodSchemas -->|"由openapi.ts"| FE_OpenAPIDefs
-
-    GenerateOpenAPI -->|"Generates"| PublicAPI
-    PublicAPI -->|"使用
-
-发布到GitHub页面"| RedocSite
-
-    BE_FastAPIRoutes -->|"Scanned"| GenerateBackendOpenAPI["dev_tools.generate_backend_openapi"]
-    GenerateBackendOpenAPI -->|"Generates"| BackendAPI
-    BackendAPI -->|"由生成器合并"| GenerateOpenAPI
-
-    style FE_RouteHandlers fill:#fff,stroke:#333,stroke-width:2px
-    style FE_OpenAPIDefs fill:#fff,stroke:#333,stroke-width:2px
-    style BE_FastAPIRoutes fill:#fff,stroke:#333,stroke-width:2px
-    style ZodSchemas fill:#fff,stroke:#333,stroke-width:2px
-    style GenerateOpenAPI fill:#fff,stroke:#333,stroke-width:2px
-    style GenerateBackendOpenAPI fill:#fff,stroke:#333,stroke-width:2px
-    style PublicAPI fill:#fff,stroke:#333,stroke-width:2px
-    style BackendAPI fill:#fff,stroke:#333,stroke-width:2px
-    style RedocSite fill:#fff,stroke:#333,stroke-width:2px
-```
 源码出处：
 - [docs/openapi/README.md:13-59](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/README.md#L13-L59)
 - [.github/workflows/publish-api-docs.yml](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/publish-api-docs.yml)
@@ -155,26 +87,7 @@ graph TD
 
 数据访问层（DAL）公开`auto_ontology/dal/tests/dal_surface.json`[auto_ontology/dal/tests/dal_surface.json](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tests/dal_surface.json)中记录的编程入口点，为内部后端消费者建立函数签名契约。
 
-```mermaid
-graph TD
-    subgraph "代码实体空间"
-        DAL_Modules["auto_ontology/dal/*.py"]
-        DAL_Surface_JSON["auto_ontology/dal/tests/dal_surface.json"]
-    end
+[![DAL 表面](./figures/api-and-integrations/03.svg)](./figures/api-and-integrations/03.svg?raw=1)
 
-    subgraph "自然语言空间"
-        DAL_Consumers["BackendServicesAndAgents"]
-        DAL_Documentation["DALAPIDocumentation"]
-    end
-
-    DAL_Modules -->|"暴露功能"| DAL_Surface_JSON
-    DAL_Surface_JSON -->|"定义合约"| DAL_Consumers
-    DAL_Surface_JSON -->|"Informs"| DAL_Documentation
-
-    style DAL_Modules fill:#fff,stroke:#333,stroke-width:2px
-    style DAL_Surface_JSON fill:#fff,stroke:#333,stroke-width:2px
-    style DAL_Consumers fill:#fff,stroke:#333,stroke-width:2px
-    style DAL_Documentation fill:#fff,stroke:#333,stroke-width:2px
-```
 源码出处：
 - [auto_ontology/dal/tests/dal_surface.json:2-69](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tests/dal_surface.json#L2-L69)

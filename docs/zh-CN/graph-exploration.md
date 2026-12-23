@@ -51,41 +51,8 @@
 
 ### 图：自然语言空间到代码实体空间（探索数据管道）
 
-```mermaid
-graph TD
-    subgraph NaturalLanguageSpace ["自然语言与语义空间"]
-        Term["语义术语/领域概念"]
-        Table["企业表/数据视图"]
-    end
+[![图：自然语言空间到代码实体空间（探索数据管道）](./figures/graph-exploration/01.svg)](./figures/graph-exploration/01.svg?raw=1)
 
-    subgraph FrontendCodeSpace ["前端组件和 API 空间"]
-        View["ExplorationView.tsx"]
-        Api["explorationApi (frontend/api/exploration.ts)"]
-        Canvas["GraphCanvas.tsx（Sigma.js包装）"]
-    end
-
-    subgraph BackendCodeSpace ["后端FastAPI和DAL空间"]
-        Router["auto_ontology/server/exploration/router.py"]
-        Dal["auto_ontology/dal/exploration.py"]
-        DB[(Postgres / pgvector)]
-    end
-
-    Term -->|触发点击| View
-    Table -->|触发点击| View
-    View -->|调用方法| Api
-    Api -->|HTTP GET /exploration/...| Router
-    Router -->|调用查询函数| Dal
-    Dal -->|执行SQL/Vector查询| DB
-    DB -->|返回图 DTO| Dal
-    Dal -->|返回 DataGraphNodeDto / SemanticGraphNodeDto| Router
-    Router -->|JSON 响应| Api
-    Api -->|转换 DTO| View
-    View -->|调用GraphController| Canvas
-
-    style NaturalLanguageSpace fill:#f5f5f5,stroke:#333,stroke-width:1px
-    style FrontendCodeSpace fill:#f5f5f5,stroke:#333,stroke-width:1px
-    style BackendCodeSpace fill:#f5f5f5,stroke:#333,stroke-width:1px
-```
 源码出处：
 - [frontend/components/explorationPage/ExplorationView.tsx](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/ExplorationView.tsx)
 - [frontend/api/exploration.ts](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/exploration.ts)
@@ -105,34 +72,8 @@ graph TD
 
 ### 图：自然语言空间到代码实体空间（渲染和强制管道）
 
-```mermaid
-graph TD
-    subgraph UIInteraction ["用户UI交互空间"]
-        ClickEvent["用户点击/缩放事件"]
-    end
+[![图：自然语言空间到代码实体空间（渲染和强制管道）](./figures/graph-exploration/02.svg)](./figures/graph-exploration/02.svg?raw=1)
 
-    subgraph ControllerSpace ["图控制器和状态空间"]
-        ZoomCtrl["ZoomControls.tsx (animatedReset / animatedZoom)"]
-        GraphCtrl["GraphController 接口 (addExpansion / collapseExpansion)"]
-    end
-
-    subgraph RenderingSpace ["Sigma.js 渲染和D3物理空间"]
-        Canvas["GraphCanvas.tsx"]
-        CompoundProg["NodeCircleBorderProgram（西格玛复合着色器）"]
-        Sim["d3-力 (forceSimulation / forceManyBody / forceLink)"]
-    end
-
-    ClickEvent --> ZoomCtrl
-    ClickEvent --> GraphCtrl
-    ZoomCtrl -->|调用相机API| Canvas
-    GraphCtrl -->|更新笔迹图| Canvas
-    Canvas --> CompoundProg
-    Canvas --> Sim
-
-    style UIInteraction fill:#f5f5f5,stroke:#333,stroke-width:1px
-    style ControllerSpace fill:#f5f5f5,stroke:#333,stroke-width:1px
-    style RenderingSpace fill:#f5f5f5,stroke:#333,stroke-width:1px
-```
 源码出处：
 - [frontend/components/explorationPage/graph/GraphCanvas.tsx](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/graph/GraphCanvas.tsx)
 - [frontend/components/explorationPage/graph/ZoomControls.tsx](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/graph/ZoomControls.tsx)

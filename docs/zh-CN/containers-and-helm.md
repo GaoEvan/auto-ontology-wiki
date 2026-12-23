@@ -82,31 +82,8 @@ Auto Ontology 项目使用 Docker 来容器化其各种服务。有两个主要�
 
 ### Docker Compose 服务图
 
-```mermaid
-graph TD
-    subgraph "LocalDevelopmentEnvironment"
-        postgres["postgres (pgvector/pgvector:pg17)"]:::code
-        pgadmin["pgadmin (dpage/pgadmin4:latest)"]:::code
-        auto_ontology["自动本体（Dockerfile）"]:::code
-        ingestion_service["摄取服务（Dockerfile）"]:::code
-        auto_ontology_migrate["自动本体迁移（alembic）"]:::code
-        frontend_migrate["前端迁移（prisma）"]:::code
-        auto_ontology_frontend["自动本体前端 (Next.js)"]:::code
-    end
+[![Docker Compose 服务图](./figures/containers-and-helm/01.svg)](./figures/containers-and-helm/01.svg?raw=1)
 
-    auto_ontology -->|depends_on| postgres
-    auto_ontology -->|depends_on| ingestion_service
-    auto_ontology -->|depends_on| auto_ontology_migrate
-    ingestion_service -->|depends_on| postgres
-    ingestion_service -->|depends_on| auto_ontology_migrate
-    pgadmin -->|depends_on| postgres
-    auto_ontology_migrate -->|depends_on| postgres
-    frontend_migrate -->|depends_on| postgres
-    auto_ontology_frontend -->|depends_on| auto_ontology
-    auto_ontology_frontend -->|depends_on| frontend_migrate
-
-    classDef code font-family:monospace;
-```
 图表：“Docker Compose 服务拓扑将服务映射到容器运行时和迁移作业”
 源码出处：
 *   [docker-compose.yml:1-177](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L1-L177)
@@ -187,19 +164,8 @@ Auto Ontology 使用两个不同的迁移系统来管理其数据库模式：用
 
 ### 迁移流程图
 
-```mermaid
-graph TD
-    subgraph "MigrationExecution"
-        Start["DeploymentStart"]:::code --> CheckPostgres["CheckPostgresHealth"]:::code
-        CheckPostgres --> AlembicMigrate["自动本体迁移（alembic升级头）"]:::code
-        AlembicMigrate --> PrismaMigrate["前端迁移（prisma 数据库推送）"]:::code
-        PrismaMigrate --> BackendApp["自动本体（服务器）"]:::code
-        PrismaMigrate --> IngestionApp["摄取服务 (ingestion_service)"]:::code
-        BackendApp --> FrontendApp["自动本体前端 (Next.js)"]:::code
-    end
+[![迁移流程图](./figures/containers-and-helm/02.svg)](./figures/containers-and-helm/02.svg?raw=1)
 
-    classDef code font-family:monospace;
-```
 图：“在应用程序启动之前协调 Alembic 和 Prisma 作业的数据库迁移流程”
 源码出处：
 *   [docker-compose.yml:102-149](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L102-L149)

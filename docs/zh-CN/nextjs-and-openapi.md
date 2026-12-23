@@ -101,28 +101,8 @@ Next.js 路由处理程序在 `route.ts` 文件中实现为 `export const <HTTP_
 
 下图说明了从客户端请求通过Next.js路由处理程序到 Prisma 或后端服务的数据流，将自然语言概念映射到`getPrisma()`和`proxyToBackend`等代码实体。
 
-```mermaid
-graph TD
-    ClientRequest["客户端 HTTP 请求"] --> RouteHandler["Next.js 路由处理程序 (frontend/app/api/**/route.ts)"];
-    RouteHandler --> AuthCheck["withPermission / withPublic (frontend/auth/with-auth.ts)"];
+[![Next.js 路由处理程序数据流](./figures/nextjs-and-openapi/01.svg)](./figures/nextjs-and-openapi/01.svg?raw=1)
 
-    AuthCheck -->|Prisma实体路线| PrismaHandler["棱镜搬运工 (frontend/app/api/conversations/route.ts)"];
-    PrismaHandler --> GetPrisma["getPrisma() (frontend/lib/prisma.ts)"];
-    GetPrisma --> PostgresDB["PostgreSQL 数据库"];
-
-    AuthCheck -->|后端代理路由| ProxyHandler["代理处理程序 (frontend/app/api/custom-analyses/route.ts)"];
-    ProxyHandler --> ProxyUtil["proxyToBackend (frontend/auth/proxy-backend.ts)"];
-    ProxyUtil --> FastAPIBackend["内部FastAPI后端服务"];
-
-    PostgresDB --> RouteHandler;
-    FastAPIBackend --> RouteHandler;
-    RouteHandler --> ClientResponse["NextResponse / HTTP 响应"];
-
-    style ClientRequest fill:none,stroke:#333,stroke-width:2px;
-    style ClientResponse fill:none,stroke:#333,stroke-width:2px;
-    style PostgresDB fill:none,stroke:#333,stroke-width:2px;
-    style FastAPIBackend fill:none,stroke:#333,stroke-width:2px;
-```
 **图：Next.js 路由处理程序数据流**
 
 源码出处：
@@ -158,24 +138,8 @@ Auto Ontology公共API的OpenAPI规范由`frontend/scripts/generate-openapi.ts`�
 
 下图说明了 `frontend/scripts/generate-openapi.ts`、后端规范和生成的输出工件之间的交互。
 
-```mermaid
-graph TD
-    RouteFiles["frontend/app/api/**/route.ts"] --> TsMorphParser["ts-morph AST 解析器 (frontend/scripts/generate-openapi.ts)"];
-    CustomOpenApiFiles["frontend/app/api/**/openapi.ts"] --> ZodReader["Zod 模式阅读器 (frontend/types/openapi.ts)"];
-    BackendJson["docs/openapi/backend.json"] --> BackendReader["后端规格阅读器"];
+[![OpenAPI生成过程](./figures/nextjs-and-openapi/02.svg)](./figures/nextjs-and-openapi/02.svg?raw=1)
 
-    TsMorphParser --> SpecBuilder["OpenAPI 规格生成器"];
-    ZodReader --> SpecBuilder;
-    BackendReader --> SpecBuilder;
-
-    SpecBuilder --> OutputApiJson["docs/openapi/auto-ontology-api.json"];
-    OutputApiJson --> McpCopy["mcp/auto_ontology_mcp/auto-ontology-api.json"];
-    OutputApiJson --> RedocBuild["Redocly CLI (.github/workflows/publish-api-docs.yml)"];
-
-    style RouteFiles fill:none,stroke:#333,stroke-width:2px;
-    style OutputApiJson fill:none,stroke:#333,stroke-width:2px;
-    style BackendJson fill:none,stroke:#333,stroke-width:2px;
-```
 **图：OpenAPI规格生成过程**
 
 源码出处：

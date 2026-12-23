@@ -45,20 +45,8 @@
 
 Python 阅读器 (`auto_ontology/infra/feature_flags.py`) 和 TypeScript 配置助手 (`frontend/lib/configurations.ts`) 都对存储的字符串值进行相同的规范化，以防止层之间的配置漂移。
 
-```mermaid
-graph TD
-    subgraph "前端层"
-        A["设置用户界面 / PiiSettingsForm.tsx"] --> B["frontend/app/api/configurations/pii-detection/route.ts"]
-        B --> C["Prisma配置表"]
-    end
+[![功能标志和配置架构](./figures/entity-resolution/01.svg)](./figures/entity-resolution/01.svg?raw=1)
 
-    subgraph "Python 后端"
-        C --> D["auto_ontology/infra/feature_flags.py"]
-        D --> E["is_distinct_value_probing_enabled()"]
-        D --> F["is_pii_detection_enabled()"]
-        D --> G["get_sql_query_timeout_seconds()"]
-    end
-```
 源码出处： [auto_ontology/infra/feature_flags.py:28-163](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/infra/feature_flags.py#L28-L163), [frontend/lib/configurations.ts:33-69](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/configurations.ts#L33-L69), [frontend/app/api/configurations/pii-detection/route.ts:11-60](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/api/configurations/pii-detection/route.ts#L11-L60)
 
 ---
@@ -67,32 +55,8 @@ graph TD
 
 交互模块将自然语言空间中的原始用户查询桥接到代码实体空间中由图代理和向量检索器处理的结构化参数。
 
-```mermaid
-graph TD
-    subgraph "NaturalLanguageSpace"
-        A["UserQuestion"] --> B["FollowUpConversationHistory"]
-        B --> C["RawEvidenceAndTextPrompts"]
-    end
+[![管道数据流：自然语言空间到代码实体空间](./figures/entity-resolution/02.svg)](./figures/entity-resolution/02.svg?raw=1)
 
-    subgraph "CodeEntitySpace"
-        D["TextToSQLPayload"] --> E["_build_state()"]
-        E --> F["AgentStateTypedDict"]
-        F --> G["QuestionIntentAgent"]
-        G --> H["CandidateRetrievalAgent"]
-        H --> I["CandidatePreparationAgent"]
-        I --> J["SQLFromCandidatesAgent"]
-    end
-
-    C --> D
-
-    subgraph "ResolverAndProbes"
-        K["question_intent.py"]
-        L["feature_flags.py"]
-    end
-
-    I -.-> K
-    J -.-> L
-```
 源码出处： [auto_ontology/retrieval/text_to_sql/main.py:135-190](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/main.py#L135-L190), [auto_ontology/retrieval/text_to_sql/state.py:34-109](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/state.py#L34-L109), `auto_ontology/retrieval/text_to_sql/agents/question_intent.py:32-90`
 
 ---
@@ -105,18 +69,8 @@ graph TD
 - **意图模型**：`QuestionIntentModel`验证顶级类型（`QuestionType.INFORMATION`、`QuestionType.PREDICTION`、`QuestionType.CALCULATION`）并确保满足条件约束`auto_ontology/retrieval/text_to_sql/agents/question_intent.py:126-184`。
 - **投影规则**：提示格式化实用程序（例如`format_projection_rules`）注入严格的投影指导，确保scalar/tabular输出尊重用户规范并使用`CASE WHEN`结构而不是不受支持的语法 [auto_ontology/retrieval/text_to_sql/prompts.py:29-45](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/prompts.py#L29-L45)。
 
-```mermaid
-graph TD
-    subgraph "OutputResolutionFlow"
-        M["IncomingUserQuestion"] --> N{"QuestionIntentAgent.execute()"}
-        N --> O["QuestionIntentModelValidation"]
-        O --> P{"CalculationType?"}
-        P -- Calculation --> Q["CalculationSubtypeMatching"]
-        P -- InformationOrPrediction --> R["StandardRetrievalFlow"]
-        Q --> S["format_projection_rules()"]
-        S --> T["SQLGenerationAndValidation"]
-    end
-```
+[![输出类型检测、意图解析和提示注入](./figures/entity-resolution/03.svg)](./figures/entity-resolution/03.svg?raw=1)
+
 源码出处： [auto_ontology/retrieval/text_to_sql/prompts.py:29-45](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/prompts.py#L29-L45), `auto_ontology/retrieval/text_to_sql/agents/question_intent.py:32-184`
 
 ---
@@ -128,18 +82,6 @@ graph TD
 - **状态隔离**：`AgentState`管理隔离路径，通过`get_original_question()`[auto_ontology/retrieval/text_to_sql/state.py:110-112](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/state.py#L110-L112)维护原始用户输入，通过`get_standalone_question()`[auto_ontology/retrieval/text_to_sql/state.py:115-128](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/state.py#L115-L128)维护独立上下文，并通过`get_question_for_processing()`[auto_ontology/retrieval/text_to_sql/state.py:131-141](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/state.py#L131-L141)重写语义搜索。
 - **恢复边界**：`RetryRestoreState`[auto_ontology/retrieval/text_to_sql/state.py:67-77](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/state.py#L67-L77)提供了一个不可变的检查点，允许图清除瞬态路径键（在`_FULL_RETRY_PATH_KEYS_TO_CLEAR`[auto_ontology/retrieval/text_to_sql/main.py:78-132](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/main.py#L78-L132)中定义），同时保留恢复循环的原始上下文。
 
-```mermaid
-graph TD
-    subgraph "NaturalLanguageSpace"
-        U["SubmittedQuestion"] --> V["get_original_question()"]
-        V --> W["get_standalone_question()"]
-    end
+[![实体解析、接地机制和状态管理](./figures/entity-resolution/04.svg)](./figures/entity-resolution/04.svg?raw=1)
 
-    subgraph "CodeEntitySpace"
-        W --> X["get_question_for_processing()"]
-        X --> Y["AgentStateTypedDict"]
-        Y --> Z["RetryRestoreStateCheckpoint"]
-        Z --> AA["_FULL_RETRY_PATH_KEYS_TO_CLEAR"]
-    end
-```
 源码出处： [auto_ontology/retrieval/text_to_sql/main.py:75-132](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/main.py#L75-L132), [auto_ontology/retrieval/text_to_sql/state.py:67-141](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/retrieval/text_to_sql/state.py#L67-L141)

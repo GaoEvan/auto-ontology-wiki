@@ -35,22 +35,8 @@ Auto Ontology 堆栈通过 Docker Compose 进行编排，为关系和向量持�
 
 ### 标题：集装箱和港口拓扑
 
-```mermaid
-graph TD
-    subgraph "NaturalLanguageSpace：客户端接口"
-      UserBrowser["用户浏览器"] -->|HTTP:3000| FrontendContainer["auto-ontology-frontend"]
-    end
+[![本地 Docker 容器与端口拓扑](./figures/getting-started/01.svg)](./figures/getting-started/01.svg?raw=1)
 
-    subgraph "CodeEntitySpace：容器架构"
-      FrontendContainer -->|API代理：3001| BackendServer["auto_ontology.server"]
-      BackendServer -->|SQL/TCP:5432| PostgresDB["postgres (pgvector/pg17)"]
-      BackendServer -->|HTTP:3002| IngestionService["auto_ontology.ingestion_service"]
-
-      MigrateJob["auto-ontology-migrate"] -->|Alembic升级头| PostgresDB
-      FrontendMigrateJob["frontend-migrate"] -->|Prisma 数据库推送| PostgresDB
-      PgAdmin["pgadmin"] -->|HTTP:5050| PostgresDB
-    end
-```
 源码出处： [docker-compose.yml:5-177](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L5-L177)
 
 ---
@@ -100,20 +86,8 @@ graph TD
 
 ### 标题：本地摄取数据流
 
-```mermaid
-graph TD
-    subgraph "NaturalLanguageSpace：关系来源"
-      SourceDB["外部数据库 (CONNECTION_STRINGS)"] -->|元数据和模式| Connector["auto_ontology.connectors.registry.create_connector"]
-    end
+[![标题：本地摄取数据流](./figures/getting-started/02.svg)](./figures/getting-started/02.svg?raw=1)
 
-    subgraph "CodeEntitySpace：摄取管道"
-      Connector -->|数据库连接器| IngestCatalog["auto_ontology.catalog.ingest_catalog"]
-      IngestCatalog -->|模式字典| EmbedRows["auto_ontology.utils.embedding_rows.CatalogEmbeddingRowsOp"]
-      EmbedRows -->|嵌入记录| BatchEmbed["auto_ontology.utils.embedding.batch_embed"]
-      BatchEmbed -->|熊猫DataFrame| IngestOp["nemo_retriever.operators.vdb.IngestVdbOperator"]
-      IngestOp -->|向量嵌入| VectorStore["auto_ontology.vdb.PostgresVDB"]
-    end
-```
 源码出处： [dev_tools/local_ingest.py:1-72](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/dev_tools/local_ingest.py#L1-L72)
 
 ---

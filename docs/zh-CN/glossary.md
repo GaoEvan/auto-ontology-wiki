@@ -131,106 +131,12 @@ DAL（数据访问层）表面是指`auto_ontology.dal`模块的公共API契约�
 
 ### 自然语言到代码实体映射
 
-```mermaid
-graph TD
-    subgraph "自然语言空间"
-        NL_Query["自然语言查询"]
-        Semantic_Layer["语义层"]
-        Term_NL["Term"]
-        ColumnAttribute_NL["ColumnAttribute"]
-        SqlAttribute_NL["SqlAttribute"]
-        Zone_NL["Zone"]
-        Tag_NL["Tag/Protected 标签"]
-        Certification_NL["认证状态"]
-        Interactive_Clarification_NL["互动澄清"]
-        Live_DB_Probing_NL["实时数据库探测"]
-        KumoRFM_NL["KumoRFM分析"]
-        PQL_Analysis_NL["PQL分析"]
-        Custom_Analysis_NL["自定义分析"]
-        Ingestion_Sweep_NL["摄入清扫"]
-        Semantic_Compilation_NL["语义编译"]
-    end
+[![自然语言到代码实体映射](./figures/glossary/01.svg)](./figures/glossary/01.svg?raw=1)
 
-    subgraph "代码实体空间"
-        FE_ChatRequest["frontend/api/types.ts:ChatRequest"]
-        BE_ChatRequest["docs/openapi/backend.json:36-98"]
-        BE_Term["docs/openapi/backend.json:9507"]
-        FE_Term["frontend/types/terms.ts:Term"]
-        BE_ColumnAttribute["docs/openapi/backend.json:99-241"]
-        FE_ColumnAttribute["frontend/types/terms.ts:ColumnAttribute"]
-        BE_SqlAttribute["docs/openapi/backend.json:9507"]
-        FE_SqlAttribute["frontend/types/terms.ts:SqlAttribute"]
-        BE_Zone["docs/openapi/backend.json:9507"]
-        FE_TermZone["frontend/types/terms.ts:TermZone"]
-        BE_Tag["auto_ontology/dal/tags.py:91-98"]
-        FE_TagChip["frontend/types/composer-section.ts:ComposerTagChip"]
-        FE_CertificationStatus["frontend/enums/certification.ts:CertificationStatus"]
-        BE_InteractiveConfig[".env.example:88-117"]
-        BE_DBProbeConfig[".env.example:119-137"]
-        BE_CustomAnalysis["auto_ontology/dal/tests/dal_surface.json:28-45"]
-        BE_IngestionService["auto_ontology/ingestion_service/ingest.py"]
-        BE_IngestInterval[".env.example:64-66"]
-        BE_SemanticCompiler["auto_ontology/semantic_compiler/compiler.py"]
-        BE_Pgvector["docker-compose.yml:6"]
-    end
-
-    NL_Query --> FE_ChatRequest
-    FE_ChatRequest --> BE_ChatRequest
-    Semantic_Layer --> BE_Term
-    Semantic_Layer --> BE_ColumnAttribute
-    Semantic_Layer --> BE_SqlAttribute
-    Term_NL --> FE_Term
-    Term_NL --> BE_Term
-    ColumnAttribute_NL --> FE_ColumnAttribute
-    ColumnAttribute_NL --> BE_ColumnAttribute
-    SqlAttribute_NL --> FE_SqlAttribute
-    SqlAttribute_NL --> BE_SqlAttribute
-    Zone_NL --> FE_TermZone
-    Zone_NL --> BE_Zone
-    Tag_NL --> FE_TagChip
-    Tag_NL --> BE_Tag
-    Certification_NL --> FE_CertificationStatus
-    Interactive_Clarification_NL --> BE_InteractiveConfig
-    Live_DB_Probing_NL --> BE_DBProbeConfig
-    Custom_Analysis_NL --> BE_CustomAnalysis
-    Ingestion_Sweep_NL --> BE_IngestionService
-    Ingestion_Sweep_NL --> BE_IngestInterval
-    Semantic_Compilation_NL --> BE_SemanticCompiler
-    Semantic_Layer --> BE_Pgvector
-```
 源码出处： [docs/openapi/backend.json:36-98](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/backend.json#L36-L98), [frontend/types/terms.ts](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/terms.ts), [docs/openapi/backend.json:99-241](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/backend.json#L99-L241), [frontend/types/composer-section.ts](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/composer-section.ts), [frontend/enums/certification.ts](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/enums/certification.ts), [.env.example:88-117](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L88-L117), [.env.example:119-137](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L119-L137), [auto_ontology/dal/tests/dal_surface.json:28-45](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tests/dal_surface.json#L28-L45), [auto_ontology/ingestion_service/ingest.py](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/ingestion_service/ingest.py), [.env.example:64-66](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L64-L66), `auto_ontology/semantic_compiler/compiler.py`, [docker-compose.yml:6](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L6)
 
 ### 前端作曲家部分种类
 
-```mermaid
-graph TD
-    subgraph "前端作曲家部分种类"
-        ComposerSectionKind_LOADING_PANEL["ComposerSectionKind.LOADING_PANEL"]
-        ComposerSectionKind_ZONES_CHIPS["ComposerSectionKind.ZONES_CHIPS"]
-        ComposerSectionKind_RELATED_TERMS_CHIPS["ComposerSectionKind.RELATED_TERMS_CHIPS"]
-        ComposerSectionKind_ENTITY_TAGS["ComposerSectionKind.ENTITY_TAGS"]
-        ComposerSectionKind_TEXT_CARD["ComposerSectionKind.TEXT_CARD"]
-        ComposerSectionKind_DATA_TABLE["ComposerSectionKind.DATA_TABLE"]
-        ComposerSectionKind_SQL_BLOCK["ComposerSectionKind.SQL_BLOCK"]
-    end
+[![SinglePageComposer 分区类型与源码映射](./figures/glossary/02.svg)](./figures/glossary/02.svg?raw=1)
 
-    subgraph "代码实现"
-        SinglePageComposer_tsx["frontend/common/SinglePageComposer.tsx"]
-        ComposerSectionKind_enum["frontend/enums/datasources.ts:ComposerSectionKind"]
-        composerSectionHeading_func["frontend/common/SinglePageComposer.tsx:157-172"]
-        ComposerSection_type["frontend/types/composer-section.ts:ComposerSection"]
-    end
-
-    ComposerSectionKind_LOADING_PANEL --> composerSectionHeading_func
-    ComposerSectionKind_ZONES_CHIPS --> composerSectionHeading_func
-    ComposerSectionKind_RELATED_TERMS_CHIPS --> composerSectionHeading_func
-    ComposerSectionKind_ENTITY_TAGS --> composerSectionHeading_func
-    ComposerSectionKind_TEXT_CARD --> composerSectionHeading_func
-    ComposerSectionKind_DATA_TABLE --> composerSectionHeading_func
-    ComposerSectionKind_SQL_BLOCK --> composerSectionHeading_func
-
-    composerSectionHeading_func --> SinglePageComposer_tsx
-    ComposerSectionKind_enum --> SinglePageComposer_tsx
-    ComposerSection_type --> SinglePageComposer_tsx
-```
 源码出处： [frontend/enums/datasources.ts](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/enums/datasources.ts), [frontend/common/SinglePageComposer.tsx:157-172](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L157-L172), [frontend/types/composer-section.ts](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/composer-section.ts)

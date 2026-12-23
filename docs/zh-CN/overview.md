@@ -28,17 +28,8 @@ Auto Ontology 是一个开源语义层和上下文平台，它将企业关系数
 
 Auto Ontology 堆栈围绕现代多语言架构构建，其中包括 Next.js Web 应用程序 (`frontend/`)、FastAPI 后端服务 (`auto_ontology.server`)、异步摄取工作进程 (`auto_ontology.ingestion_service`)、由 `pgvector` (`auto_ontology.dal.schema`) 支持的 Postgres 数据库，和 MCP 服务器（`auto_ontology_mcp`）[README.md:47-54](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L47-L54)；[docker-compose.yml:6-174](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L6-L174)。
 
-```mermaid
-graph TD
-    User["用户查询空间\n（自然语言）"] -->|"HTTP / SSE\nChatRequest"| Frontend["Next.js 前端\n(frontend/)"]
-    Frontend -->|"API代理路由"| Backend["FastAPI 服务器\n(auto_ontology.server)"]
-    Backend -->|"LangGraph 管道\n(auto_ontology.retrieval)"| NL2SQL["自然语言转 SQL 引擎\n(auto_ontology.retrieval)"]
-    Backend -->|"SQLAlchemy 会话\n(auto_ontology.dal)"| DB[("PostgreSQL + pgvector\n(postgres)")]
-    IngestWorker["摄取服务\n(auto_ontology.ingestion_service)"] -->|"元数据和嵌入\n(auto_ontology.ingestion_service)"| DB
-    MCP["MCP 服务器\n(auto_ontology_mcp)"] -->|"工具调用\n(auto_ontology_mcp)"| Backend
+[![Auto Ontology 总体架构](./figures/overview/01.svg)](./figures/overview/01.svg?raw=1)
 
-    classDef default fill:none,stroke:#000,stroke-width:1px;
-```
 *图 1：将用户自然语言查询桥接到后端执行模块（`auto_ontology.server`、`auto_ontology.retrieval`）和数据库存储（`auto_ontology.dal.schema`）的总体架构。*
 
 源码出处： [README.md:47-54](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L47-L54), [docker-compose.yml:6-174](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L6-L174), [auto_ontology/dal/schema.py:5-37](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/schema.py#L5-L37)
@@ -55,36 +46,14 @@ graph TD
 
 源码出处： [README.md:47-54](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md#L47-L54), [docker-compose.yml:6-174](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L6-L174), [.env.example:60-66](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L60-L66), [auto_ontology/dal/schema.py:5-37](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/schema.py#L5-L37)
 
-```mermaid
-graph LR
-    subgraph "容器拓扑"
-        PG["postgres:5432\n(pgvector/pgvector:pg17)"]
-        BE["auto-ontology:3001\n(auto_ontology.server)"]
-        ING["auto-ontology-ingestion:3002\n(auto_ontology.ingestion_service)"]
-        FE["auto-ontology-frontend:3000\n(frontend)"]
-    end
+[![Docker Compose 服务交互拓扑](./figures/overview/02.svg)](./figures/overview/02.svg?raw=1)
 
-    FE -->|"HTTP REST / 代理"| BE
-    BE -->|"SQLAlchemy 会话"| PG
-    ING -->|"嵌入批量写入"| PG
-    BE -->|"触发器摄取 HTTP"| ING
-
-    classDef default fill:none,stroke:#000,stroke-width:1px;
-```
 *图 2：跨 Docker Compose 服务的容器交互拓扑 (`docker-compose.yml`)。*
 
 源码出处： [docker-compose.yml:6-174](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L6-L174)
 
-```mermaid
-graph TD
-    NL["自然语言查询\n(ChatRequest)"] -->|"POST /api/chat"| Route["FastAPI 服务器路由\n(auto_ontology.server)"]
-    Route -->|"调用图"| Agent["LangGraph 检索流程\n(auto_ontology.retrieval)"]
-    Agent -->|"VDB相似性搜索"| VDB[("pgvector 表格存储\n(auto_ontology.dal.schema)")]
-    Agent -->|"已验证的 SQL"| DBConnect["数据库连接器\n(auto_ontology.connectors)"]
-    DBConnect -->|"查询执行"| TargetDB[("目标企业数据库\n(CONNECTION_STRINGS)")]
+[![自然语言转 SQL 的检索与执行路径](./figures/overview/03.svg)](./figures/overview/03.svg?raw=1)
 
-    classDef default fill:none,stroke:#000,stroke-width:1px;
-```
 *图 3：自然语言到代码实体空间的映射，从用户提示 (`ChatRequest`) 通过后端处理程序 (`auto_ontology.server`) 到数据库连接器 (`auto_ontology.connectors`) 和向量存储 (`auto_ontology.dal.schema`)。*
 
 源码出处： [docs/openapi/backend.json:36-98](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/backend.json#L36-L98), [auto_ontology/dal/schema.py:5-37](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/schema.py#L5-L37), [.env.example:13-18](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.env.example#L13-L18)

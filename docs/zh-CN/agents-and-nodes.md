@@ -42,36 +42,7 @@
 
 下图将自然语言功能阶段与其底层 Python 代码实体联系起来：
 
-```mermaid
-graph TD
-    subgraph NaturalLanguageSpace["自然语言空间"]
-        NLQ["用户问题和意图"]
-        CandSearch["候选人搜索和 VDB"]
-        SchemaMatch["证据与专栏接地"]
-        SQLGen["SQL生成和修复"]
-        ValProbe["文字验证和数据库探测"]
-    end
-
-    subgraph CodeEntitySpace["代码实体空间"]
-        IntentNode["InformationAgent<br/>auto_ontology/retrieval/text_to_sql/agents/information_agent.py"]
-        RetrievalNode["CandidateRetrievalAgent<br/>auto_ontology/retrieval/text_to_sql/agents/candidates_retrieval.py"]
-        PrepNode["CandidatePreparationAgent<br/>auto_ontology/retrieval/text_to_sql/agents/candidates_preparation.py"]
-        RefineNode["EvidenceRefinementAgent<br/>auto_ontology/retrieval/text_to_sql/agents/evidence_refinement.py"]
-        SQLNode["SQLFromCandidatesAgent <br/>auto_ontology/retrieval/text_to_sql/agents/sql_from_semantic.py"]
-        ValNode["SQLValueValidationAgent <br/>auto_ontology/retrieval/text_to_sql/agents/sql_value_validation.py"]
-        ReconstructNode["SQL重建代理<br/>auto_ontology/retrieval/text_to_sql/agents/sql_reconstruction.py"]
-        ProbeNode["ProbeExecutor<br/>auto_ontology/retrieval/text_to_sql/db_probe/executor.py"]
-    end
-
-    NLQ --> IntentNode
-    CandSearch --> RetrievalNode
-    RetrievalNode --> PrepNode
-    SchemaMatch --> RefineNode
-    RefineNode --> SQLNode
-    SQLNode --> ReconstructNode
-    SQLNode --> ValNode
-    ValNode --> ProbeNode
-```
+[![1. 管道架构和执行流程](./figures/agents-and-nodes/01.svg)](./figures/agents-and-nodes/01.svg?raw=1)
 
 源码出处：
 - `auto_ontology/retrieval/text_to_sql/agents/candidates_retrieval.py:1-198` `auto_ontology/retrieval/text_to_sql/agents/candidates_retrieval.py`
@@ -120,18 +91,7 @@ graph TD
 
 ## 4. SQL生成与重构
 
-```mermaid
-graph TD
-    Start["SQLGeneration / sql_from_semantic.py"] --> GenModel["SQLGenerationModel 输出"]
-    GenModel --> ParseVal["解析验证代理"]
-    ParseVal -->|语法错误| Reconstruct["SQL重建代理<br/>sql_reconstruction.py"]
-    ParseVal -->|有效语法| ValValues["SQLValueValidationAgent <br/>sql_value_validation.py"]
-    Reconstruct -->|错误类别：MISSING_DATA| TableSearch["在 VDB 中搜索其他表"]
-    Reconstruct -->|错误类别：可修复| PromptRepair["先前尝试的重建提示"]
-    TableSearch --> GenModel
-    PromptRepair --> GenModel
-    ValValues --> Exec["ProbeExecutor / 执行"]
-```
+[![4. SQL生成与重构](./figures/agents-and-nodes/02.svg)](./figures/agents-and-nodes/02.svg?raw=1)
 
 源码出处：
 - `auto_ontology/retrieval/text_to_sql/agents/sql_reconstruction.py:1-171` `auto_ontology/retrieval/text_to_sql/agents/sql_reconstruction.py`

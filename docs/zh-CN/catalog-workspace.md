@@ -30,19 +30,7 @@
 工作区的根编排组件是 `DataWorkspaceView` (`[frontend/components/dataPage/DataWorkspaceView.tsx:101](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/dataPage/DataWorkspaceView.tsx#L101)`)，托管在 Next.js 应用程序路由器布局 (`[frontend/app/data/page.tsx:9-28](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/data/page.tsx#L9-L28)`) 内。它维护全局数据库状态，解析 URL 搜索参数以确定当前 `focus` 路径 (`[frontend/components/dataPage/DataWorkspaceView.tsx:109-111](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/dataPage/DataWorkspaceView.tsx#L109-L111)`)，处理窗口焦点上的错误恢复 (`[frontend/components/dataPage/DataWorkspaceView.tsx:163-168](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/dataPage/DataWorkspaceView.tsx#L163-L168)`)，并驱动面包屑生成 (`[frontend/components/dataPage/DataWorkspaceView.tsx:45-84](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/dataPage/DataWorkspaceView.tsx#L45-L84)`)。
 
 标题：工作空间初始化和焦点分辨率
-```mermaid
-graph TD
-    BrowserURLState["浏览器 URL 状态"] --> QueryParam["URLSearchParams 焦点"]
-    QueryParam --> DataWorkspaceView["DataWorkspaceView.tsx"]
-    DataWorkspaceView --> getDBs["datasources.getDBs()"]
-    getDBs --> resolveNode["resolveTreeNode()"]
-    resolveNode --> buildPage["buildTreeFocusPageFormat()"]
-    buildPage --> SinglePageView["SinglePageView"]
-
-    style DataWorkspaceView fill:none,stroke:#333,stroke-width:2px
-    style resolveNode fill:none,stroke:#333,stroke-width:2px
-    style buildPage fill:none,stroke:#333,stroke-width:2px
-```
+[![1. 工作空间架构和DataWorkspaceView](./figures/catalog-workspace/01.svg)](./figures/catalog-workspace/01.svg?raw=1)
 
 *图1：`DataWorkspaceView`初始化和焦点分辨率数据流。*
 
@@ -60,19 +48,7 @@ graph TD
 函数 `resolveTreeNode` (`[frontend/lib/data/tree-focus-page.ts:54-86](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/data/tree-focus-page.ts#L54-L86)`) 根据本地 `Database[]` 数组解析 `focusId` 字符串（管道分隔的标识符，例如 `dbId|schemaId|tableId|columnId`），返回一个可区分的联合 `TreeResolved` (`[frontend/lib/data/tree-focus-page.ts:26-38](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/data/tree-focus-page.ts#L26-L38)`)，表示 `NONE`， `LOADING`、`DB`、`SCHEMA`、`TABLE` 或 `COLUMN`。
 
 标题：延迟加载分支评估和树合并
-```mermaid
-graph TD
-    URLFocusParam["URL 焦点参数"] --> BranchCheck["isCatalogBranchLoadedForFocus()"]
-    BranchCheck -- "分支加载" --> ResolveNode["resolveTreeNode()"]
-    BranchCheck -- "分支缺失" --> FetchTables["datasources.getTablesForSchema()"]
-    FetchTables --> MergeTables["mergeTablesIntoSchema()"]
-    ResolveNode --> BuildPage["buildTreeFocusPageFormat()"]
-
-    style BranchCheck fill:none,stroke:#333,stroke-width:2px
-    style ResolveNode fill:none,stroke:#333,stroke-width:2px
-    style FetchTables fill:none,stroke:#333,stroke-width:2px
-    style MergeTables fill:none,stroke:#333,stroke-width:2px
-```
+[![焦点路径解析和分支检查](./figures/catalog-workspace/02.svg)](./figures/catalog-workspace/02.svg?raw=1)
 
 *图2：延迟加载分支评估和树合并流程。*
 
@@ -99,17 +75,7 @@ graph TD
 用户可以直接在工作区中修改目录属性（例如描述、示例值和认证标志）。这些突变流经 `datasources.updateNode` (`[frontend/api/datasources.ts:117-120](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/datasources.ts#L117-L120)`)，后者使用 `NodePatch` 负载 (`[frontend/api/types.ts:40-46](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/types.ts#L40-L46)`) 向 `/nodes/{nodeId}` 端点发出 `PATCH` 请求。
 
 标题：目录节点补丁突变和树更新
-```mermaid
-graph TD
-    ComposerUI["SinglePageComposer UI 编辑"] --> UpdateNode["datasources.updateNode()"]
-    UpdateNode --> PatchEndpoint["PATCH /nodes/:id"]
-    PatchEndpoint --> PatchTree["patchNodeInTree()"]
-    PatchTree --> StateUpdate["React State 更新的不可变路径"]
-
-    style UpdateNode fill:none,stroke:#333,stroke-width:2px
-    style PatchEndpoint fill:none,stroke:#333,stroke-width:2px
-    style PatchTree fill:none,stroke:#333,stroke-width:2px
-```
+[![4.目录节点修补和API集成](./figures/catalog-workspace/03.svg)](./figures/catalog-workspace/03.svg?raw=1)
 
 *图 3：目录节点补丁突变和树更新生命周期。*
 

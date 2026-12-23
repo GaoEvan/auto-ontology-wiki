@@ -65,161 +65,8 @@ Auto Ontology 利用 `better-auth` 库来满足其身份验证和授权需求。
 
 Better Auth 使用的数据库模型包括 `User`、`Session`、`Account`、`Verification`、`SsoProvider`、`Apikey`、`OauthClient`、`OauthAccessToken`、`OauthRefreshToken` 和`OauthConsent`。这些表由 Prisma 管理，与 Alembic 管理的 `auto_ontology` 模式不同。
 
-```mermaid
-erDiagram
-    User {
-        String id PK
-        String name
-        String email UK
-        Boolean emailVerified
-        String image "可空"
-        DateTime createdAt
-        DateTime updatedAt
-        String role "可空"
-        Boolean banned "可空"
-        String banReason "可空"
-        DateTime banExpires "可空"
-    }
-    Session {
-        String id PK
-        DateTime expiresAt
-        String token UK
-        DateTime createdAt
-        DateTime updatedAt
-        String ipAddress "可空"
-        String userAgent "可空"
-        String userId FK
-        String impersonatedBy "可空"
-    }
-    Account {
-        String id PK
-        String accountId
-        String providerId
-        String userId FK
-        String accessToken "可空"
-        String refreshToken "可空"
-        String idToken "可空"
-        DateTime accessTokenExpiresAt "可空"
-        DateTime refreshTokenExpiresAt "可空"
-        String scope "可空"
-        String password "可空"
-        DateTime createdAt
-        DateTime updatedAt
-    }
-    Verification {
-        String id PK
-        String identifier
-        String value
-        DateTime expiresAt
-        DateTime createdAt
-        DateTime updatedAt
-    }
-    SsoProvider {
-        String id PK
-        String issuer
-        String oidcConfig "可空"
-        String samlConfig "可空"
-        String userId FK "可空"
-        String providerId UK
-        String organizationId "可空"
-        String domain
-    }
-    Apikey {
-        String id PK
-        String userId FK
-        String name
-        String prefix
-        String hash
-        DateTime createdAt
-        DateTime expiresAt "可空"
-        DateTime lastUsedAt "可空"
-        String lastUsedIp "可空"
-        String lastUsedUserAgent "可空"
-    }
-    OauthClient {
-        String id PK
-        String userId FK
-        String name
-        String clientId UK
-        String clientSecret
-        String clientSecretExpiresAt "可空"
-        String redirectUris "可空"
-        String grants "可空"
-        String scopes "可空"
-        String applicationType "可空"
-        String tokenEndpointAuthMethod "可空"
-        String jwksUri "可空"
-        String jwks "可空"
-        String sectorIdentifierUri "可空"
-        String subjectType "可空"
-        String idTokenSignedResponseAlg "可空"
-        String idTokenEncryptedResponseAlg "可空"
-        String idTokenEncryptedResponseEnc "可空"
-        String userinfoSignedResponseAlg "可空"
-        String userinfoEncryptedResponseAlg "可空"
-        String userinfoEncryptedResponseEnc "可空"
-        String requestObjectSigningAlg "可空"
-        String requestObjectEncryptionAlg "可空"
-        String requestObjectEncryptionEnc "可空"
-        String tokenEndpointAuthSigningAlg "可空"
-        String defaultMaxAge "可空"
-        String requireAuthTime "可空"
-        String defaultACRValues "可空"
-        String initiateLoginUri "可空"
-        String requestUris "可空"
-        String postLogoutRedirectUris "可空"
-        String createdAt "可空"
-        String updatedAt "可空"
-    }
-    OauthAccessToken {
-        String id PK
-        String userId FK
-        String sessionId FK "可空"
-        String oauthClientId FK
-        String codeId FK "可空"
-        String refreshTokenId FK "可空"
-        String accessToken UK
-        String scope "可空"
-        DateTime expiresAt
-        DateTime createdAt
-        DateTime updatedAt
-    }
-    OauthRefreshToken {
-        String id PK
-        String userId FK
-        String sessionId FK "可空"
-        String oauthClientId FK
-        String oauthAccessTokenId FK "可空"
-        String refreshToken UK
-        String scope "可空"
-        DateTime expiresAt
-        DateTime createdAt
-        DateTime updatedAt
-    }
-    OauthConsent {
-        String id PK
-        String userId FK
-        String oauthClientId FK
-        String scope "可空"
-        DateTime createdAt
-        DateTime updatedAt
-    }
+[![用于身份验证的 Prisma 架构](./figures/auth-and-sso/01.svg)](./figures/auth-and-sso/01.svg?raw=1)
 
-    User ||--o{ Session : "has"
-    User ||--o{ Account : "has"
-    User ||--o{ SsoProvider : "manages"
-    User ||--o{ Apikey : "owns"
-    User ||--o{ OauthClient : "owns"
-    User ||--o{ OauthAccessToken : "owns"
-    User ||--o{ OauthRefreshToken : "owns"
-    User ||--o{ OauthConsent : "grants"
-    Session ||--o{ OauthAccessToken : "has"
-    Session ||--o{ OauthRefreshToken : "has"
-    OauthClient ||--o{ OauthAccessToken : "issues"
-    OauthClient ||--o{ OauthRefreshToken : "issues"
-    OauthClient ||--o{ OauthConsent : "receives"
-    OauthAccessToken ||--o{ OauthRefreshToken : "refreshes"
-```
 源码出处：
 - [frontend/auth/auth.ts:65-171](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth.ts#L65-L171)
 - [frontend/auth/auth.ts:79](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth.ts#L79)
@@ -237,19 +84,8 @@ erDiagram
 
 `guardPage` 函数 [frontend/proxy.ts:30](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/proxy.ts#L30) 使用 `better-auth/cookies` 中的 `getSessionCookie` [frontend/proxy.ts:32](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/proxy.ts#L32) 检查会话 cookie 是否存在。如果未找到会话且路径不是公开的（在 `PUBLIC_PATHS` 中定义为 `['/login', '/invite', '/.well-known', '/oauth']` [frontend/proxy.ts:13](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/proxy.ts#L13)），则用户将使用 `next` 查询参数 [frontend/proxy.ts:35-39](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/proxy.ts#L35-L39) 重定向到 `/login`。
 
-```mermaid
-graph TD
-    IncomingRequest["传入请求"] --> IsApiRoute{"是API路由吗？"}
-    IsApiRoute -- "Yes" --> PassThroughApi["传递到 API 处理程序"]
-    IsApiRoute -- "No" --> HasSession{"有会话 Cookie 吗？"}
-    HasSession -- "No" --> IsPublicPath{"是公共路径吗？"}
-    IsPublicPath -- "No" --> RedirectLogin["使用下一个参数重定向到 /login"]
-    IsPublicPath -- "Yes" --> PassThroughPage["使用路径名标头传递"]
-    HasSession -- "Yes" --> PassThroughPage
-    PassThroughApi --> RequestProcessed["请求已处理"]
-    PassThroughPage --> RequestProcessed
-    RedirectLogin --> RequestProcessed
-```
+[![代理中间件](./figures/auth-and-sso/02.svg)](./figures/auth-and-sso/02.svg?raw=1)
+
 源码出处：
 - [frontend/proxy.ts:1-71](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/proxy.ts#L1-L71)
 - [frontend/proxy.ts:53](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/proxy.ts#L53)
@@ -270,54 +106,8 @@ Auto Ontology中的授权是通过`frontend/auth/auth-access.ts`[frontend/auth/a
 
 `applicationStatements` 对象定义了资源和操作词汇 [frontend/auth/auth-access.ts:15-33](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth-access.ts#L15-L33)，它根据`access.json` 进行验证，并通过`createAccessControl` [frontend/auth/auth-access.ts:90](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth-access.ts#L90) 转换为Better Auth访问控制角色。
 
-```mermaid
-graph TD
-    subgraph Roles
-        AdminRole["管理员角色"]
-        ViewerRole["观众角色"]
-    end
+[![访问控制矩阵和角色](./figures/auth-and-sso/03.svg)](./figures/auth-and-sso/03.svg?raw=1)
 
-    subgraph Resources
-        AnalyticsResource["分析（阅读）"]
-        AcronymResource["首字母缩略词 (CRUD)"]
-        PromptResource["提示（CRUD）"]
-        SsoResource["SSO（读取、管理）"]
-        ConversationResource["对话（读、写、删除）"]
-        ChatResource["聊天（使用）"]
-        AnalysisResource["分析（阅读、管理）"]
-        CatalogResource["目录（阅读、编辑）"]
-        ConnectionResource["连接（读取、管理）"]
-        ZoneResource["区域（读取、管理）"]
-        TagResource["标签（阅读、管理）"]
-        SemanticCompResource["语义编译（阅读、管理）"]
-        ApiTokenResource["API令牌（管理）"]
-    end
-
-    AdminRole --> AnalyticsResource
-    AdminRole --> AcronymResource
-    AdminRole --> PromptResource
-    AdminRole --> SsoResource
-    AdminRole --> ConversationResource
-    AdminRole --> ChatResource
-    AdminRole --> AnalysisResource
-    AdminRole --> CatalogResource
-    AdminRole --> ConnectionResource
-    AdminRole --> ZoneResource
-    AdminRole --> TagResource
-    AdminRole --> SemanticCompResource
-    AdminRole --> ApiTokenResource
-
-    ViewerRole --> AcronymResource
-    ViewerRole --> PromptResource
-    ViewerRole --> ConversationResource
-    ViewerRole --> ChatResource
-    ViewerRole --> AnalysisResource
-    ViewerRole --> CatalogResource
-    ViewerRole --> ConnectionResource
-    ViewerRole --> ZoneResource
-    ViewerRole --> TagResource
-    ViewerRole --> ApiTokenResource
-```
 源码出处：
 - [frontend/auth/auth-access.ts:1-107](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth-access.ts#L1-L107)
 - [auto_ontology/server/users/access.json:1-33](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/users/access.json#L1-L33)
@@ -354,28 +144,8 @@ Auto Ontology 通过 Better Auth [frontend/auth/auth.ts:12](https://github.com/N
 *   **动态客户端注册 (DCR)**：MCP 客户端自动注册，并将其客户端配置存储在 PostgreSQL [frontend/auth/auth.ts:106-120](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth.ts#L106-L120) 中。
 *   **OAuth 环回切换**：使用环回侦听器进行重定向的桌面客户端被 `frontend/auth/oauth-loopback.ts` 拦截，并通过 `/oauth/handoff` 进行切换，以将令牌传递回侦听客户端应用程序 [frontend/auth/oauth-loopback.ts:1-193](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/oauth-loopback.ts#L1-L193) 和 [frontend/app/oauth/handoff/page.tsx:1-64](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/oauth/handoff/page.tsx#L1-L64)。
 
-```mermaid
-sequenceDiagram
-    participant MCPClient as "MCP 客户端"
-    participant User as "用户"
-    participant AutoOntology as "自动本体前端"
-    participant BetterAuth as "Better Auth"
+[![OAuth 提供商流程](./figures/auth-and-sso/04.svg)](./figures/auth-and-sso/04.svg?raw=1)
 
-    MCPClient->>User: “启动 OAuth 流程”
-    User->>AutoOntology: “授权请求（/api/auth/oauth2/authorize）”
-    AutoOntology->>User: “如果未经身份验证，则重定向到/login”
-    User->>AutoOntology: “通过密码或 SSO 进行身份验证”
-    AutoOntology->>BetterAuth: 「生成授权码」
-    BetterAuth-->>AutoOntology: 「授权码已发出」
-    AutoOntology->>AutoOntology: “检查重定向 URI 是否有环回”
-    alt 环回客户端切换
-        AutoOntology->>User: “重定向至/oauth/handoff”
-        User->>AutoOntology: “请求/oauth/handoff”
-        AutoOntology->>MCPClient: “通过环回监听器传递回调”
-    else 标准网页重定向
-        AutoOntology->>MCPClient: “重定向至已注册的redirect_uri”
-    end
-```
 源码出处：
 - [frontend/auth/auth.ts:12](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth.ts#L12)
 - [frontend/auth/auth.ts:106-120](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth.ts#L106-L120)
@@ -395,21 +165,8 @@ sequenceDiagram
 2.  **不记名令牌**：通过用于编程和 AI 代理调用的 JWKS 解析进行验证。
 3.  **邀请和配置流程**：由 `frontend/lib/invitations.ts` 处理，它管理邀请令牌生成、TTL 过期（48 小时）、密码哈希和 Prisma [frontend/lib/invitations.ts:1-306](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/invitations.ts#L1-L306) 中的帐户创建。
 
-```mermaid
-graph TD
-    AuthMethod["传入认证"] --> IsSession{"会话 Cookie 存在吗？"}
-    IsSession -- "Yes" --> ValidateSession["通过Better Auth验证会话"]
-    IsSession -- "No" --> IsBearer{"存在不记名令牌？"}
-    IsBearer -- "Yes" --> ValidateBearer["根据 JWKS 验证 JWT"]
-    IsBearer -- "No" --> IsSso{"SSO 重定向/回调？"}
-    IsSso -- "Yes" --> ProvisionUser["在 Prisma"]
-    IsSso -- "No" --> Reject["中配置/查找用户
+[![单点登录发现与用户身份解析](./figures/auth-and-sso/05.svg)](./figures/auth-and-sso/05.svg?raw=1)
 
-未经身份验证/重定向到登录"]
-    ValidateSession --> Authorized["授权校长"]
-    ValidateBearer --> Authorized
-    ProvisionUser --> Authorized
-```
 源码出处：
 - [frontend/app/.well-known/oauth-authorization-server/route.ts](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/.well-known/oauth-authorization-server/route.ts)
 - [frontend/auth/auth.ts:63](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth.ts#L63)

@@ -37,34 +37,8 @@
 
 后端提供用于列出、创建、更新和验证自定义 SQL 查询的端点（`custom_analyses/service.py` 和 [auto_ontology/server/datasources/router.py:151-186](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/datasources/router.py#L151-L186)）。在持久化之前，使用验证例程根据目录模式检查 SQL 表达式。
 
-```mermaid
-graph TD
-    subgraph "自然语言和 UI 空间"
-        UI["AnalysisView.tsx"]
-    end
+[![将自然语言接口桥接到自定义分析中的代码实体](./figures/visualization-and-analyses/01.svg)](./figures/visualization-and-analyses/01.svg?raw=1)
 
-    subgraph "API 客户端空间"
-        AC["api/analyses.ts"]
-        REQ["api/requests.ts"]
-    end
-
-    subgraph "后端路线及服务空间"
-        DR["server/datasources/router.py"]
-        CA_SVC["server/custom_analyses/service.py"]
-    end
-
-    subgraph "数据访问空间"
-        CA_DAL["dal/custom_analyses.py"]
-    end
-
-    UI -->|致电| AC
-    AC -->|HTTP 客户端| REQ
-    REQ -->|"/api/custom-analyses"| DR
-    DR -->|Validates/Lists| CA_SVC
-    CA_SVC -->|查询存储| CA_DAL
-
-    classDef default fill:#fff,stroke:#000,stroke-width:1px;
-```
 *图 1：将自然语言接口桥接到自定义分析中的代码实体*
 
 源码出处： [frontend/components/analysisPage/AnalysisView.tsx:58-186](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/analysisPage/AnalysisView.tsx#L58-L186), [frontend/api/analyses.ts:29-48](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/analyses.ts#L29-L48), [frontend/api/requests.ts:77-115](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/requests.ts#L77-L115), [auto_ontology/server/datasources/router.py:151-186](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/datasources/router.py#L151-L186)
@@ -76,32 +50,8 @@ graph TD
 
 这些分析利用供应的 `kumorfm` 机器学习和图形预测轮 (`vendor/wheels/kumorfm-2.29.0-...whl`) 来执行预测关系特征建模查询。
 
-```mermaid
-graph TD
-    subgraph "客户端界面空间"
-        PQL_FE["frontend/api/pqlAnalyses.ts"]
-    end
+[![用于 PQL 和 KumoRFM 预测的自然语言编码实体空间](./figures/visualization-and-analyses/02.svg)](./figures/visualization-and-analyses/02.svg?raw=1)
 
-    subgraph "服务器端点空间"
-        PQL_RT["server/datasources/router.py"]
-    end
-
-    subgraph "服务与DAL空间"
-        PQL_SVC["server/pql_analyses/service.py"]
-        PQL_DAL["dal/pql_analyses.py"]
-    end
-
-    subgraph "预测引擎空间"
-        KUMO["kumorfm 套件轮"]
-    end
-
-    PQL_FE -->|HTTP 请求| PQL_RT
-    PQL_RT -->|服务派遣| PQL_SVC
-    PQL_SVC -->|坚持| PQL_DAL
-    PQL_SVC -->|执行模型| KUMO
-
-    classDef default fill:#fff,stroke:#000,stroke-width:1px;
-```
 *图 2：用于 PQL 和 KumoRFM 预测的自然语言编码实体空间*
 
 源码出处： [frontend/api/pqlAnalyses.ts:28-40](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/pqlAnalyses.ts#L28-L40), [auto_ontology/server/datasources/router.py:151-186](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/datasources/router.py#L151-L186)

@@ -37,17 +37,8 @@
 
 聊天子系统使用服务器发送事件 (SSE) 从后端传输实时代理执行状态、生成的 SQL、结果和图表。由于 Next.js 开发服务器会重写缓冲区流响应，因此专用的自定义路由处理程序 (`frontend/app/api/chat/completions/route.ts`) 将 HTTP 流量代理到 FastAPI 后端，同时保留分块传输编码 (`text/event-stream`) [frontend/app/api/chat/completions/route.ts:5-15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/api/chat/completions/route.ts#L5-L15)。
 
-```mermaid
-graph TD
-    User["用户问题（自然语言）"] -->|"提交有效负载"| StreamChat["streamChat() / watchChat() frontend/api/chat.ts"]
-    StreamChat -->|"HTTP POST /api/chat/completions"| RouteHandler["POST() 路由处理程序 frontend/app/api/chat/completions/route.ts"]
-    RouteHandler -->|"使用 SSO 和身份标头转发"| FastAPI["FastAPI 上游 /api/chat/completions"]
-    FastAPI -->|"SSE 块流"| RouteHandler
-    RouteHandler -->|"拆分 text/event-stream"| ConsumeSse["consumeSseStream() frontend/api/chat.ts"]
-    ConsumeSse -->|"解析的 JSON 事件"| Callbacks["ChatEventCallbacks onStep/onSql/onResult/onCharts"]
+[![1. SSE 流媒体架构和 API 客户端](./figures/chat/01.svg)](./figures/chat/01.svg?raw=1)
 
-    classDef default fill:#fff,stroke:#000,stroke-width:1px;
-```
 *来源：[frontend/api/chat.ts:63-176](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/chat.ts#L63-L176)、[frontend/app/api/chat/completions/route.ts:49-126](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/api/chat/completions/route.ts#L49-L126)*
 
 客户端交互依赖于`frontend/api/chat.ts`：
@@ -65,29 +56,8 @@ graph TD
 
 `useChat` 自定义挂钩 (`frontend/lib/useChat.ts`) 管理活动对话生命周期、流状态、步骤跟踪和实时 SQL 可视化。
 
-```mermaid
-graph TD
-    UserAction["自然语言提示输入"] -->|sendMessage| StreamCall["streamChat() frontend/api/chat.ts"]
-    StreamCall -->|onStart| Optimistic["先将用户消息写入界面（乐观更新）"]
-    StreamCall -->|onStep| StepHandler["applyStepEvent() frontend/lib/useChat.ts"]
-    StreamCall -->|onSql| SqlHandler["updateLiveSql() frontend/lib/useChat.ts"]
-    StreamCall -->|onResult| ResultHandler["appendSqlAnswerMessage() frontend/lib/answerMessages.ts"]
-    StreamCall -->|onCharts| ChartsHandler["appendChartsMessage() frontend/lib/useChat.ts"]
+[![2. useChat 钩子和状态管理](./figures/chat/02.svg)](./figures/chat/02.svg?raw=1)
 
-    subgraph "代码状态存储 (useChat)"
-        Messages["messages: ChatMessage[]"]
-        Steps["steps: GraphStep[]"]
-        LiveSql["liveSql: string | null"]
-        IsLoading["isLoading: boolean"]
-    end
-
-    StepHandler --> Steps
-    SqlHandler --> LiveSql
-    ResultHandler --> Messages
-    ChartsHandler --> Messages
-
-    classDef default fill:#fff,stroke:#000,stroke-width:1px;
-```
 *来源：[frontend/lib/useChat.ts:55-155](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/useChat.ts#L55-L155)、[frontend/types/chat.ts:5-102](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/types/chat.ts#L5-L102)*
 
 `useChat`内的关键机制：

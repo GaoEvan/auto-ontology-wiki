@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 924 482" id="fig-glossary-02" width="924" height="482" role="img" aria-labelledby="fig-glossary-02-title"><title id="fig-glossary-02-title">SinglePageComposer 分区类型与源码映射</title><metadata xml:space="preserve">graph TD
+    subgraph "前端作曲家部分种类"
+        ComposerSectionKind_LOADING_PANEL["ComposerSectionKind.LOADING_PANEL"]
+        ComposerSectionKind_ZONES_CHIPS["ComposerSectionKind.ZONES_CHIPS"]
+        ComposerSectionKind_RELATED_TERMS_CHIPS["ComposerSectionKind.RELATED_TERMS_CHIPS"]
+        ComposerSectionKind_ENTITY_TAGS["ComposerSectionKind.ENTITY_TAGS"]
+        ComposerSectionKind_TEXT_CARD["ComposerSectionKind.TEXT_CARD"]
+        ComposerSectionKind_DATA_TABLE["ComposerSectionKind.DATA_TABLE"]
+        ComposerSectionKind_SQL_BLOCK["ComposerSectionKind.SQL_BLOCK"]
+    end
+
+    subgraph "代码实现"
+        SinglePageComposer_tsx["frontend/common/SinglePageComposer.tsx"]
+        ComposerSectionKind_enum["frontend/enums/datasources.ts:ComposerSectionKind"]
+        composerSectionHeading_func["frontend/common/SinglePageComposer.tsx:157-172"]
+        ComposerSection_type["frontend/types/composer-section.ts:ComposerSection"]
+    end
+
+    ComposerSectionKind_LOADING_PANEL --&gt; composerSectionHeading_func
+    ComposerSectionKind_ZONES_CHIPS --&gt; composerSectionHeading_func
+    ComposerSectionKind_RELATED_TERMS_CHIPS --&gt; composerSectionHeading_func
+    ComposerSectionKind_ENTITY_TAGS --&gt; composerSectionHeading_func
+    ComposerSectionKind_TEXT_CARD --&gt; composerSectionHeading_func
+    ComposerSectionKind_DATA_TABLE --&gt; composerSectionHeading_func
+    ComposerSectionKind_SQL_BLOCK --&gt; composerSectionHeading_func
+
+    composerSectionHeading_func --&gt; SinglePageComposer_tsx
+    ComposerSectionKind_enum --&gt; SinglePageComposer_tsx
+    ComposerSection_type --&gt; SinglePageComposer_tsx
+</metadata><style>svg{font-family:Inter, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;font-kerning:normal}
+.node rect,.node polygon,.node path,.node circle,.node ellipse{stroke-width:1.55px!important}
+.node .nodeLabel,.nodeLabel text,.label .nodeLabel{fill:#142d46!important;font-weight:600}
+.cluster rect{rx:12px;ry:12px;stroke-width:1.3px!important}
+.cluster text,.cluster-label text,.cluster-label tspan{font-weight:700;fill:#315e8b!important}
+.labelBkg{fill:#f7fafc!important;opacity:1!important;rx:4px;ry:4px}
+.edgeLabel text,.edgeLabel tspan{fill:#142d46!important;font-weight:550}
+.flowchart-link{stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55px}
+.messageText{font-weight:550;fill:#142d46!important}
+.actor,.labelBox,.note{rx:8px;ry:8px}
+.actor text,text.actor{font-weight:700;fill:#142d46!important}
+.actor-line{stroke-width:1.2px;stroke:#a6bdcf!important;stroke-dasharray:4 4}
+.messageLine0{stroke:#315e8b!important}
+.messageLine1{stroke:#477b69!important;stroke-dasharray:6 4}
+.row-odd path,.row-odd rect{fill:#ffffff!important}
+.row-even path,.row-even rect{fill:#eaf3ff!important}</style><rect x="-11.25" y="-11.25" width="922.5" height="480.5" rx="15" fill="#f7fafc" stroke="#dae5ee" stroke-width="1.5"/><rect x="25" y="25" width="850" height="409" rx="11" fill="#ffffff" stroke="#a6bdcf"/><path d="M25 35q0 -10 10 -10 h830q10 0 10 10v27h-850z" fill="#eaf3ff"/><text x="40" y="49" font-size="14" font-weight="700" fill="#142d46">分区类型或实现节点</text><text x="430" y="49" font-size="14" font-weight="700" fill="#142d46">指向的源码实体</text><path d="M25 62h850" stroke="#dae5ee"/><text x="40" y="83" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="650"><tspan x="40" dy="0">ComposerSectionKind.LOADING_PANEL</tspan></text><text x="430" y="83" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="480"><tspan x="430" dy="0">frontend/common/SinglePageComposer.tsx:157-172</tspan></text><rect x="26" y="96" width="848" height="34" fill="#f1f6fa"/><path d="M25 96h850" stroke="#dae5ee"/><text x="40" y="117" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="650"><tspan x="40" dy="0">ComposerSectionKind.ZONES_CHIPS</tspan></text><text x="430" y="117" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="480"><tspan x="430" dy="0">frontend/common/SinglePageComposer.tsx:157-172</tspan></text><path d="M25 130h850" stroke="#dae5ee"/><text x="40" y="151" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="650"><tspan x="40" dy="0">ComposerSectionKind.RELATED_TERMS_CHIPS</tspan></text><text x="430" y="151" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="480"><tspan x="430" dy="0">frontend/common/SinglePageComposer.tsx:157-172</tspan></text><rect x="26" y="164" width="848" height="34" fill="#f1f6fa"/><path d="M25 164h850" stroke="#dae5ee"/><text x="40" y="185" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="650"><tspan x="40" dy="0">ComposerSectionKind.ENTITY_TAGS</tspan></text><text x="430" y="185" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="480"><tspan x="430" dy="0">frontend/common/SinglePageComposer.tsx:157-172</tspan></text><path d="M25 198h850" stroke="#dae5ee"/><text x="40" y="219" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="650"><tspan x="40" dy="0">ComposerSectionKind.TEXT_CARD</tspan></text><text x="430" y="219" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="480"><tspan x="430" dy="0">frontend/common/SinglePageComposer.tsx:157-172</tspan></text><rect x="26" y="232" width="848" height="34" fill="#f1f6fa"/><path d="M25 232h850" stroke="#dae5ee"/><text x="40" y="253" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="650"><tspan x="40" dy="0">ComposerSectionKind.DATA_TABLE</tspan></text><text x="430" y="253" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="480"><tspan x="430" dy="0">frontend/common/SinglePageComposer.tsx:157-172</tspan></text><path d="M25 266h850" stroke="#dae5ee"/><text x="40" y="287" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="650"><tspan x="40" dy="0">ComposerSectionKind.SQL_BLOCK</tspan></text><text x="430" y="287" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="480"><tspan x="430" dy="0">frontend/common/SinglePageComposer.tsx:157-172</tspan></text><rect x="26" y="300" width="848" height="34" fill="#f1f6fa"/><path d="M25 300h850" stroke="#dae5ee"/><text x="40" y="321" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="650"><tspan x="40" dy="0">frontend/common/SinglePageComposer.tsx:157-172</tspan></text><text x="430" y="321" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="480"><tspan x="430" dy="0">frontend/common/SinglePageComposer.tsx</tspan></text><path d="M25 334h850" stroke="#dae5ee"/><text x="40" y="355" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="650"><tspan x="40" dy="0">frontend/enums/datasources.ts:ComposerSectionK</tspan><tspan x="40" dy="18">ind</tspan></text><text x="430" y="355" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="480"><tspan x="430" dy="0">frontend/common/SinglePageComposer.tsx</tspan></text><path d="M25 384h850" stroke="#dae5ee"/><text x="40" y="405" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="650"><tspan x="40" dy="0">frontend/types/composer-section.ts:ComposerSec</tspan><tspan x="40" dy="18">tion</tspan></text><text x="430" y="405" fill="#142d46" font-size="13" font-family="&quot;Cascadia Mono&quot;, Consolas, &quot;Microsoft YaHei&quot;, monospace" font-weight="480"><tspan x="430" dy="0">frontend/common/SinglePageComposer.tsx</tspan></text></svg>

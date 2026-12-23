@@ -52,36 +52,8 @@
 * `SQL_BLOCK`：使用 `SqlBlock` [frontend/common/SinglePageComposer.tsx:32](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L32) 呈现语法突出显示的 SQL 表达式。
 * `OWNER`：通过`OwnersSelect`[frontend/common/SinglePageComposer.tsx:38](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L38)和`OwnerLabel`[frontend/common/SinglePageComposer.tsx:37](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L37)管理user/group所有权分配。
 
-```mermaid
-graph TD
-    subgraph "NaturalLanguageSpace"
-        A["TermDetailsPage"]
-        B["DescriptionCard"]
-        C["SynonymsList"]
-        D["ColumnAttributesTable"]
-    end
+[![部分种类和接口](./figures/terms-and-attributes/01.svg)](./figures/terms-and-attributes/01.svg?raw=1)
 
-    subgraph "CodeEntitySpace"
-        E["SinglePageComposer / frontend/common/SinglePageComposer.tsx:7-139"]
-        F["ComposerTextCardSection / frontend/types/composer-section.ts:14-23"]
-        G["ComposerTagListSection / frontend/types/composer-section.ts:25-36"]
-        H["ComposerDataTableSection / frontend/types/composer-section.ts:80-92"]
-    end
-
-    A --> E
-    B --> F
-    C --> G
-    D --> H
-
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style B fill:#f9f,stroke:#333,stroke-width:2px
-    style C fill:#f9f,stroke:#333,stroke-width:2px
-    style D fill:#f9f,stroke:#333,stroke-width:2px
-    style E fill:#ccf,stroke:#333,stroke-width:2px
-    style F fill:#ccf,stroke:#333,stroke-width:2px
-    style G fill:#ccf,stroke:#333,stroke-width:2px
-    style H fill:#ccf,stroke:#333,stroke-width:2px
-```
 **图 1：将自然语言实体映射到 Composer 组件**
 
 源码出处：
@@ -100,32 +72,8 @@ graph TD
 
 当用户导航到特定记录或子属性时，`termFocusTrail` 会构建上下文感知的面包屑层次结构 [frontend/components/termsPage/TermsView.tsx:56-80](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/termsPage/TermsView.tsx#L56-L80)。 `SinglePageView` 包装器管理异步数据加载 [frontend/common/SinglePageView.tsx:44-62](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageView.tsx#L44-L62) 并将渲染委托给 `SinglePageComposer`。
 
-```mermaid
-graph TD
-    subgraph "NaturalLanguageSpace"
-        A["UserSelectsTermListCard"]
-        B["ViewTermDetailWithAttributes"]
-    end
+[![面包屑路径和焦点路由](./figures/terms-and-attributes/02.svg)](./figures/terms-and-attributes/02.svg?raw=1)
 
-    subgraph "CodeEntitySpace"
-        C["TermsView / frontend/components/termsPage/TermsView.tsx:6-48"]
-        D["termFocusTrail / frontend/components/termsPage/TermsView.tsx:56-80"]
-        E["SinglePageView / frontend/common/SinglePageView.tsx:44-62"]
-        F["SinglePageComposer / frontend/common/SinglePageComposer.tsx:100-155"]
-    end
-
-    A --> C
-    C --> D
-    D --> E
-    E --> F
-
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style B fill:#f9f,stroke:#333,stroke-width:2px
-    style C fill:#ccf,stroke:#333,stroke-width:2px
-    style D fill:#ccf,stroke:#333,stroke-width:2px
-    style E fill:#ccf,stroke:#333,stroke-width:2px
-    style F fill:#ccf,stroke:#333,stroke-width:2px
-```
 **图 2：TermsView 导航和合成流程**
 
 源码出处：
