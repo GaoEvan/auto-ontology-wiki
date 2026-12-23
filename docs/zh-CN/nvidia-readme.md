@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 
 # Auto Ontology
 
-> 本文是 NVIDIA Auto Ontology [上游 README](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md) 在提交 `a7d16533f64f5ee053c37bb20e4cf3028fa85c57` 的非官方简体中文译文。内容以英文原文为准。
+> 本文是 NVIDIA Auto Ontology [上游 README](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md) 非官方简体中文译文。内容以英文原文为准。
 
 [Wiki 项目概览](./overview.md) · [英文原文](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/README.md)
 
