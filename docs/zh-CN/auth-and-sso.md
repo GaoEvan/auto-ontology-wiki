@@ -65,7 +65,7 @@ Auto Ontology 利用 `better-auth` 库来满足其身份验证和授权需求。
 
 Better Auth 使用的数据库模型包括 `User`、`Session`、`Account`、`Verification`、`SsoProvider`、`Apikey`、`OauthClient`、`OauthAccessToken`、`OauthRefreshToken` 和`OauthConsent`。这些表由 Prisma 管理，与 Alembic 管理的 `auto_ontology` 模式不同。
 
-<p><a href="./figures/auth-and-sso/01.svg?raw=1"><img src="./figures/auth-and-sso/01.svg" alt="用于身份验证的 Prisma 架构（预览，链接到原图）" width="82"></a></p>
+<p><a href="./figures/auth-and-sso/01.svg?raw=1"><img src="./figures/auth-and-sso/01.svg" alt="用于身份验证的 Prisma 架构（预览，链接到原图）" width="75"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -93,7 +93,7 @@ Better Auth 使用的数据库模型包括 `User`、`Session`、`Account`、`Ver
 
 `guardPage` 函数 [frontend/proxy.ts:30](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/proxy.ts#L30) 使用 `better-auth/cookies` 中的 `getSessionCookie` [frontend/proxy.ts:32](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/proxy.ts#L32) 检查会话 cookie 是否存在。如果未找到会话且路径不是公开的（在 `PUBLIC_PATHS` 中定义为 `['/login', '/invite', '/.well-known', '/oauth']` [frontend/proxy.ts:13](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/proxy.ts#L13)），则用户将使用 `next` 查询参数 [frontend/proxy.ts:35-39](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/proxy.ts#L35-L39) 重定向到 `/login`。
 
-<p><a href="./figures/auth-and-sso/02.svg?raw=1"><img src="./figures/auth-and-sso/02.svg" alt="代理中间件（预览，链接到原图）" width="179"></a></p>
+<p><a href="./figures/auth-and-sso/02.svg?raw=1"><img src="./figures/auth-and-sso/02.svg" alt="代理中间件（预览，链接到原图）" width="163"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -124,7 +124,7 @@ Auto Ontology中的授权是通过`frontend/auth/auth-access.ts`[frontend/auth/a
 
 `applicationStatements` 对象定义了资源和操作词汇 [frontend/auth/auth-access.ts:15-33](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth-access.ts#L15-L33)，它根据`access.json` 进行验证，并通过`createAccessControl` [frontend/auth/auth-access.ts:90](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth-access.ts#L90) 转换为Better Auth访问控制角色。
 
-<p><a href="./figures/auth-and-sso/03.svg?raw=1"><img src="./figures/auth-and-sso/03.svg" alt="访问控制矩阵和角色（预览，链接到原图）" width="275"></a></p>
+<p><a href="./figures/auth-and-sso/03.svg?raw=1"><img src="./figures/auth-and-sso/03.svg" alt="访问控制矩阵和角色（预览，链接到原图）" width="251"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -171,7 +171,7 @@ Auto Ontology 通过 Better Auth [frontend/auth/auth.ts:12](https://github.com/N
 *   **动态客户端注册 (DCR)**：MCP 客户端自动注册，并将其客户端配置存储在 PostgreSQL [frontend/auth/auth.ts:106-120](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/auth.ts#L106-L120) 中。
 *   **OAuth 环回切换**：使用环回侦听器进行重定向的桌面客户端被 `frontend/auth/oauth-loopback.ts` 拦截，并通过 `/oauth/handoff` 进行切换，以将令牌传递回侦听客户端应用程序 [frontend/auth/oauth-loopback.ts:1-193](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/auth/oauth-loopback.ts#L1-L193) 和 [frontend/app/oauth/handoff/page.tsx:1-64](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/oauth/handoff/page.tsx#L1-L64)。
 
-<p><a href="./figures/auth-and-sso/04.svg?raw=1"><img src="./figures/auth-and-sso/04.svg" alt="OAuth 提供商流程（预览，链接到原图）" width="217"></a></p>
+<p><a href="./figures/auth-and-sso/04.svg?raw=1"><img src="./figures/auth-and-sso/04.svg" alt="OAuth 提供商流程（预览，链接到原图）" width="198"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -201,7 +201,7 @@ Auto Ontology 通过 Better Auth [frontend/auth/auth.ts:12](https://github.com/N
 2.  **不记名令牌**：通过用于编程和 AI 代理调用的 JWKS 解析进行验证。
 3.  **邀请和配置流程**：由 `frontend/lib/invitations.ts` 处理，它管理邀请令牌生成、TTL 过期（48 小时）、密码哈希和 Prisma [frontend/lib/invitations.ts:1-306](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/invitations.ts#L1-L306) 中的帐户创建。
 
-<p><a href="./figures/auth-and-sso/05.svg?raw=1"><img src="./figures/auth-and-sso/05.svg" alt="单点登录发现与用户身份解析（预览，链接到原图）" width="206"></a></p>
+<p><a href="./figures/auth-and-sso/05.svg?raw=1"><img src="./figures/auth-and-sso/05.svg" alt="单点登录发现与用户身份解析（预览，链接到原图）" width="188"></a></p>
 
 <details>
 <summary>放大查看</summary>

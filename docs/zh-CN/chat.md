@@ -37,7 +37,7 @@
 
 聊天子系统使用服务器发送事件 (SSE) 从后端传输实时代理执行状态、生成的 SQL、结果和图表。由于 Next.js 开发服务器会重写缓冲区流响应，因此专用的自定义路由处理程序 (`frontend/app/api/chat/completions/route.ts`) 将 HTTP 流量代理到 FastAPI 后端，同时保留分块传输编码 (`text/event-stream`) [frontend/app/api/chat/completions/route.ts:5-15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/api/chat/completions/route.ts#L5-L15)。
 
-<p><a href="./figures/chat/01.svg?raw=1"><img src="./figures/chat/01.svg" alt="1. SSE 流媒体架构和 API 客户端（预览，链接到原图）" width="217"></a></p>
+<p><a href="./figures/chat/01.svg?raw=1"><img src="./figures/chat/01.svg" alt="1. SSE 流媒体架构和 API 客户端（预览，链接到原图）" width="198"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -65,7 +65,7 @@
 
 `useChat` 自定义挂钩 (`frontend/lib/useChat.ts`) 管理活动对话生命周期、流状态、步骤跟踪和实时 SQL 可视化。
 
-<p><a href="./figures/chat/02.svg?raw=1"><img src="./figures/chat/02.svg" alt="2. useChat 钩子和状态管理（预览，链接到原图）" width="320"></a></p>
+<p><a href="./figures/chat/02.svg?raw=1"><img src="./figures/chat/02.svg" alt="2. useChat 钩子和状态管理（预览，链接到原图）" width="264"></a></p>
 
 <details>
 <summary>放大查看</summary>

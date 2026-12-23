@@ -73,7 +73,7 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
         *   如果依赖测试夹具的测试默默地跳过，则失败，确保所有预期的测试运行。 [.github/workflows/ci-python.yml:175-181](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L175-L181)
     *   **工具**：`astral-sh/setup-uv@v7`[.github/workflows/ci-python.yml:133-137](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-python.yml#L133-L137)
 
-<p><a href="./figures/ci-cd/01.svg?raw=1"><img src="./figures/ci-cd/01.svg" alt="ci-python 工作流程（预览，链接到原图）" width="127"></a></p>
+<p><a href="./figures/ci-cd/01.svg?raw=1"><img src="./figures/ci-cd/01.svg" alt="ci-python 工作流程（预览，链接到原图）" width="116"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -125,7 +125,7 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
         *   从 `frontend/Dockerfile` 构建前端 Docker 镜像，无需推送。 `PYTHON_API_URL` 构建参数设置为 `http://auto-ontology:3001`。缓存已启用。 [.github/workflows/ci-client.yml:105-117](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-client.yml#L105-L117)
     *   **工具**：`docker/setup-buildx-action@v4`、`docker/login-action@v4`、`docker/build-push-action@v7` [.github/workflows/ci-client.yml:94-117](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-client.yml#L94-L117)
 
-<p><a href="./figures/ci-cd/02.svg?raw=1"><img src="./figures/ci-cd/02.svg" alt="ci-client 工作流程（预览，链接到原图）" width="92"></a></p>
+<p><a href="./figures/ci-cd/02.svg?raw=1"><img src="./figures/ci-cd/02.svg" alt="ci-client 工作流程（预览，链接到原图）" width="84"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -173,7 +173,7 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
         *   如果 `docs/openapi/backend.json` 或 `docs/openapi/ingestion.json` 发生漂移，则失败。 [.github/workflows/ci-openapi.yml:89-92](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-openapi.yml#L89-L92)
     *   **工具**：`astral-sh/setup-uv@v7`[.github/workflows/ci-openapi.yml:78-82](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-openapi.yml#L78-L82)
 
-<p><a href="./figures/ci-cd/03.svg?raw=1"><img src="./figures/ci-cd/03.svg" alt="ci-openapi 工作流程（预览，链接到原图）" width="128"></a></p>
+<p><a href="./figures/ci-cd/03.svg?raw=1"><img src="./figures/ci-cd/03.svg" alt="ci-openapi 工作流程（预览，链接到原图）" width="117"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -225,7 +225,7 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
         *   以编程方式启动服务器并断言它列出了预期的工具并带有图标，确认OpenAPI规范和资产已打包。 [.github/workflows/ci-mcp.yml:95-125](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-mcp.yml#L95-L125)
     *   **工具**：`astral-sh/setup-uv@v7`[.github/workflows/ci-mcp.yml:77-81](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/ci-mcp.yml#L77-L81)
 
-<p><a href="./figures/ci-cd/04.svg?raw=1"><img src="./figures/ci-cd/04.svg" alt="ci-mcp 工作流程（预览，链接到原图）" width="182"></a></p>
+<p><a href="./figures/ci-cd/04.svg?raw=1"><img src="./figures/ci-cd/04.svg" alt="ci-mcp 工作流程（预览，链接到原图）" width="166"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -331,7 +331,7 @@ Auto Ontology 项目利用多个 GitHub Actions 工作流程来确保代码质�
 源码出处：
 - [.github/workflows/staging-publish-chart.yml](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/.github/workflows/staging-publish-chart.yml)
 
-<p><a href="./figures/ci-cd/05.svg?raw=1"><img src="./figures/ci-cd/05.svg" alt="staging-publish-chart.yml（预览，链接到原图）" width="262"></a></p>
+<p><a href="./figures/ci-cd/05.svg?raw=1"><img src="./figures/ci-cd/05.svg" alt="staging-publish-chart.yml（预览，链接到原图）" width="239"></a></p>
 
 <details>
 <summary>放大查看</summary>

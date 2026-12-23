@@ -51,7 +51,7 @@
 
 ### 图：自然语言空间到代码实体空间（探索数据管道）
 
-<p><a href="./figures/graph-exploration/01.svg?raw=1"><img src="./figures/graph-exploration/01.svg" alt="图：自然语言空间到代码实体空间（探索数据管道）（预览，链接到原图）" width="180"></a></p>
+<p><a href="./figures/graph-exploration/01.svg?raw=1"><img src="./figures/graph-exploration/01.svg" alt="图：自然语言空间到代码实体空间（探索数据管道）（预览，链接到原图）" width="164"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -81,7 +81,7 @@
 
 ### 图：自然语言空间到代码实体空间（渲染和强制管道）
 
-<p><a href="./figures/graph-exploration/02.svg?raw=1"><img src="./figures/graph-exploration/02.svg" alt="图：自然语言空间到代码实体空间（渲染和强制管道）（预览，链接到原图）" width="282"></a></p>
+<p><a href="./figures/graph-exploration/02.svg?raw=1"><img src="./figures/graph-exploration/02.svg" alt="图：自然语言空间到代码实体空间（渲染和强制管道）（预览，链接到原图）" width="257"></a></p>
 
 <details>
 <summary>放大查看</summary>

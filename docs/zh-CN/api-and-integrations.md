@@ -68,7 +68,7 @@ MCP 服务端点通过 Helm Chart值 [helm/auto-ontology/values.yaml:81-82](http
 
 ### API 表面概述
 
-<p><a href="./figures/api-and-integrations/01.svg?raw=1"><img src="./figures/api-and-integrations/01.svg" alt="API 表面概述（预览，链接到原图）" width="200"></a></p>
+<p><a href="./figures/api-and-integrations/01.svg?raw=1"><img src="./figures/api-and-integrations/01.svg" alt="API 表面概述（预览，链接到原图）" width="183"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -86,7 +86,7 @@ MCP 服务端点通过 Helm Chart值 [helm/auto-ontology/values.yaml:81-82](http
 
 ### OpenAPI 规格生成流程
 
-<p><a href="./figures/api-and-integrations/02.svg?raw=1"><img src="./figures/api-and-integrations/02.svg" alt="OpenAPI 规格生成流程（预览，链接到原图）" width="274"></a></p>
+<p><a href="./figures/api-and-integrations/02.svg?raw=1"><img src="./figures/api-and-integrations/02.svg" alt="OpenAPI 规格生成流程（预览，链接到原图）" width="250"></a></p>
 
 <details>
 <summary>放大查看</summary>
@@ -105,7 +105,7 @@ MCP 服务端点通过 Helm Chart值 [helm/auto-ontology/values.yaml:81-82](http
 
 数据访问层（DAL）公开`auto_ontology/dal/tests/dal_surface.json`[auto_ontology/dal/tests/dal_surface.json](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tests/dal_surface.json)中记录的编程入口点，为内部后端消费者建立函数签名契约。
 
-<p><a href="./figures/api-and-integrations/03.svg?raw=1"><img src="./figures/api-and-integrations/03.svg" alt="DAL 表面（预览，链接到原图）" width="300"></a></p>
+<p><a href="./figures/api-and-integrations/03.svg?raw=1"><img src="./figures/api-and-integrations/03.svg" alt="DAL 表面（预览，链接到原图）" width="264"></a></p>
 
 <details>
 <summary>放大查看</summary>
