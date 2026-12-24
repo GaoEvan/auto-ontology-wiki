@@ -23,16 +23,7 @@
 
 ### 系统架构概述
 
-<p><a href="./figures/backend/01.svg?raw=1"><img src="./figures/backend/01.svg" alt="系统架构概述（链接到原图）" width="700"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/backend/01.svg?raw=1"><img src="./figures/backend/01.svg" alt="系统架构概述" width="880"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/backend/01.svg?raw=1)
-
-</details>
+<p><img src="./figures/backend/01.svg" alt="系统架构概述" width="760"></p>
 
 源码出处： [auto_ontology/dal/tags.py:44-74](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tags.py#L44-L74), [auto_ontology/dal/schema.py:5-37](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/schema.py#L5-L37), [auto_ontology/pii_detection/service.py:1-33](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/pii_detection/service.py#L1-L33)
 
@@ -102,16 +93,7 @@ FastAPI 应用程序充当前端和外部客户端的主要 HTTP 和服务器发
 
 ### 检索智能体执行流程
 
-<p><a href="./figures/backend/02.svg?raw=1"><img src="./figures/backend/02.svg" alt="检索智能体执行流程（链接到原图）" width="517"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/backend/02.svg?raw=1"><img src="./figures/backend/02.svg" alt="检索智能体执行流程" width="683"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/backend/02.svg?raw=1)
-
-</details>
+<p><img src="./figures/backend/02.svg" alt="检索智能体执行流程" width="517"></p>
 
 源码出处： [docs/openapi/backend.json:36-98](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docs/openapi/backend.json#L36-L98)
 

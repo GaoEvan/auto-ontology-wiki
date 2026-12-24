@@ -57,16 +57,7 @@
 
 `SettingsNav` 组件 [frontend/components/settings/SettingsNav.tsx:59-92](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/settings/SettingsNav.tsx#L59-L92) 基于 `connectionsEnvManaged` 属性 [frontend/components/settings/SettingsNav.tsx:54](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/settings/SettingsNav.tsx#L54) 渲染这些链接。
 
-<p><a href="./figures/settings/01.svg?raw=1"><img src="./figures/settings/01.svg" alt="设置页面导航流程（链接到原图）" width="440"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/settings/01.svg?raw=1"><img src="./figures/settings/01.svg" alt="设置页面导航流程" width="868"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/settings/01.svg?raw=1)
-
-</details>
+<p><img src="./figures/settings/01.svg" alt="设置页面导航流程" width="440"></p>
 
 **图：设置页面导航流程**
 
@@ -85,16 +76,7 @@
 
 ### 连接管理流程
 
-<p><a href="./figures/settings/02.svg?raw=1"><img src="./figures/settings/02.svg" alt="连接管理流程（链接到原图）" width="700"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/settings/02.svg?raw=1"><img src="./figures/settings/02.svg" alt="连接管理流程" width="880"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/settings/02.svg?raw=1)
-
-</details>
+<p><img src="./figures/settings/02.svg" alt="连接管理流程" width="700"></p>
 
 **图：连接管理数据流**
 
@@ -121,16 +103,7 @@
 
 ### 标签管理流程
 
-<p><a href="./figures/settings/03.svg?raw=1"><img src="./figures/settings/03.svg" alt="标签管理流程（链接到原图）" width="455"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/settings/03.svg?raw=1"><img src="./figures/settings/03.svg" alt="标签管理流程" width="560"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/settings/03.svg?raw=1)
-
-</details>
+<p><img src="./figures/settings/03.svg" alt="标签管理流程" width="455"></p>
 
 **图：标签管理数据流**
 
@@ -177,16 +150,7 @@ PII 设置面板提供切换控件，用于跨目录属性自动检测个人身�
 
 ### 用户管理流程
 
-<p><a href="./figures/settings/04.svg?raw=1"><img src="./figures/settings/04.svg" alt="用户管理流程（链接到原图）" width="512"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/settings/04.svg?raw=1"><img src="./figures/settings/04.svg" alt="用户管理流程" width="560"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/settings/04.svg?raw=1)
-
-</details>
+<p><img src="./figures/settings/04.svg" alt="用户管理流程" width="512"></p>
 
 **图：用户管理数据流**
 

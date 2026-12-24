@@ -44,16 +44,7 @@
 
 FastAPI服务器初始化路由模块，将中间件应用于事务边界，通过网关标头解析调用者身份，并将执行委托给服务模块或直接DAL函数 [auto_ontology/server/tags/router.py:165-172](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/tags/router.py#L165-L172)，[auto_ontology/server/identity.py:1-1](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/identity.py#L1)`。
 
-<p><a href="./figures/fastapi/01.svg?raw=1"><img src="./figures/fastapi/01.svg" alt="FastAPI 请求生命周期将自然语言概念桥接到resolve_internal_user()、auto_ontology/server/tags/router.py 和 postgres_dal 等代码实体。（链接到原图）" width="590"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/fastapi/01.svg?raw=1"><img src="./figures/fastapi/01.svg" alt="FastAPI 请求生命周期将自然语言概念桥接到resolve_internal_user()、auto_ontology/server/tags/router.py 和 postgres_dal 等代码实体。" width="815"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/fastapi/01.svg?raw=1)
-
-</details>
+<p><img src="./figures/fastapi/01.svg" alt="FastAPI 请求生命周期将自然语言概念桥接到resolve_internal_user()、auto_ontology/server/tags/router.py 和 postgres_dal 等代码实体。" width="590"></p>
 
 *图 1：FastAPI 请求生命周期将自然语言概念桥接到`resolve_internal_user()`、`auto_ontology/server/tags/router.py` 和 `postgres_dal` 等代码实体。*
 
@@ -86,16 +77,7 @@ FastAPI服务器初始化路由模块，将中间件应用于事务边界，通�
 
 标签路由器（`auto_ontology/server/tags/router.py`）演示了此代码库中FastAPI端点的标准实践：输入修剪、Pydantic正文验证、分页处理以及严格执行系统管理的约束（例如保护系统`PII`标签）[auto_ontology/server/tags/router.py:133-163](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/tags/router.py#L133-L163)、[auto_ontology/server/tags/tests/test_router.py:5-10](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/tags/tests/test_router.py#L5-L10)`。
 
-<p><a href="./figures/fastapi/02.svg?raw=1"><img src="./figures/fastapi/02.svg" alt="将标签操作桥接到delete_tag()、_modifiable_tag()、dal.is_protected_tag()等代码符号的流程图。（链接到原图）" width="590"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/fastapi/02.svg?raw=1"><img src="./figures/fastapi/02.svg" alt="将标签操作桥接到delete_tag()、_modifiable_tag()、dal.is_protected_tag()等代码符号的流程图。" width="800"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/fastapi/02.svg?raw=1)
-
-</details>
+<p><img src="./figures/fastapi/02.svg" alt="将标签操作桥接到delete_tag()、_modifiable_tag()、dal.is_protected_tag()等代码符号的流程图。" width="590"></p>
 
 *图2：将标签操作桥接到`delete_tag()`、`_modifiable_tag()`、`dal.is_protected_tag()`等代码符号的流程图。*
 
@@ -140,16 +122,7 @@ def list_tags(
 
 模型交换模块（`auto_ontology/server/model_interchange/router.py`和`service.py`）处理原生Auto Ontology和Apache Ossie格式 [auto_ontology/server/model_interchange/router.py:1-25](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/server/model_interchange/router.py#L1-L25)`的YAML序列化和反序列化。
 
-<p><a href="./figures/fastapi/03.svg?raw=1"><img src="./figures/fastapi/03.svg" alt="说明从 HTTP 请求到 YAML 文件响应的模型导出数据流的序列图。（链接到原图）" width="590"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/fastapi/03.svg?raw=1"><img src="./figures/fastapi/03.svg" alt="说明从 HTTP 请求到 YAML 文件响应的模型导出数据流的序列图。" width="880"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/fastapi/03.svg?raw=1)
-
-</details>
+<p><img src="./figures/fastapi/03.svg" alt="说明从 HTTP 请求到 YAML 文件响应的模型导出数据流的序列图。" width="760"></p>
 
 *图 3：说明从 HTTP 请求到 YAML 文件响应的模型导出数据流的序列图。*
 

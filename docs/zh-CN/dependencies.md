@@ -44,16 +44,7 @@ Auto Ontology仓库中的Python项目，特别是`auto-ontology-server`和`auto-
 
 ### 图：Python 依赖解析流程
 
-<p><a href="./figures/dependencies/01.svg?raw=1"><img src="./figures/dependencies/01.svg" alt="图：Python 依赖解析流程（链接到原图）" width="700"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/dependencies/01.svg?raw=1"><img src="./figures/dependencies/01.svg" alt="图：Python 依赖解析流程" width="880"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/dependencies/01.svg?raw=1)
-
-</details>
+<p><img src="./figures/dependencies/01.svg" alt="图：Python 依赖解析流程" width="760"></p>
 
 源码出处：
 - [pyproject.toml:5-64](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/pyproject.toml#L5-L64)
@@ -83,16 +74,7 @@ Auto Ontology仓库中的Python项目，特别是`auto-ontology-server`和`auto-
 
 ### 图：Prisma 配置和迁移流程
 
-<p><a href="./figures/dependencies/02.svg?raw=1"><img src="./figures/dependencies/02.svg" alt="图：Prisma 配置和迁移流程（链接到原图）" width="700"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/dependencies/02.svg?raw=1"><img src="./figures/dependencies/02.svg" alt="图：Prisma 配置和迁移流程" width="880"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/dependencies/02.svg?raw=1)
-
-</details>
+<p><img src="./figures/dependencies/02.svg" alt="图：Prisma 配置和迁移流程" width="760"></p>
 
 源码出处：
 - [frontend/prisma.config.ts:1-28](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/prisma.config.ts#L1-L28)

@@ -52,16 +52,7 @@
 * `SQL_BLOCK`：使用 `SqlBlock` [frontend/common/SinglePageComposer.tsx:32](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L32) 呈现语法突出显示的 SQL 表达式。
 * `OWNER`：通过`OwnersSelect`[frontend/common/SinglePageComposer.tsx:38](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L38)和`OwnerLabel`[frontend/common/SinglePageComposer.tsx:37](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageComposer.tsx#L37)管理user/group所有权分配。
 
-<p><a href="./figures/terms-and-attributes/01.svg?raw=1"><img src="./figures/terms-and-attributes/01.svg" alt="区块类型与接口（链接到原图）" width="590"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/terms-and-attributes/01.svg?raw=1"><img src="./figures/terms-and-attributes/01.svg" alt="区块类型与接口" width="880"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/terms-and-attributes/01.svg?raw=1)
-
-</details>
+<p><img src="./figures/terms-and-attributes/01.svg" alt="区块类型与接口" width="760"></p>
 
 **图 1：将自然语言实体映射到 Composer 组件**
 
@@ -81,16 +72,7 @@
 
 当用户导航到特定记录或子属性时，`termFocusTrail` 会构建上下文感知的面包屑层次结构 [frontend/components/termsPage/TermsView.tsx:56-80](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/termsPage/TermsView.tsx#L56-L80)。 `SinglePageView` 包装器管理异步数据加载 [frontend/common/SinglePageView.tsx:44-62](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/common/SinglePageView.tsx#L44-L62) 并将渲染委托给 `SinglePageComposer`。
 
-<p><a href="./figures/terms-and-attributes/02.svg?raw=1"><img src="./figures/terms-and-attributes/02.svg" alt="面包屑路径和焦点路由（链接到原图）" width="590"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/terms-and-attributes/02.svg?raw=1"><img src="./figures/terms-and-attributes/02.svg" alt="面包屑路径和焦点路由" width="800"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/terms-and-attributes/02.svg?raw=1)
-
-</details>
+<p><img src="./figures/terms-and-attributes/02.svg" alt="面包屑路径和焦点路由" width="590"></p>
 
 **图 2：TermsView 导航和合成流程**
 

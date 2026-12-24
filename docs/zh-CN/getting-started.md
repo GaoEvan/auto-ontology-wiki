@@ -35,16 +35,7 @@ Auto Ontology 堆栈通过 Docker Compose 进行编排，为关系和向量持�
 
 ### 容器与端口拓扑
 
-<p><a href="./figures/getting-started/01.svg?raw=1"><img src="./figures/getting-started/01.svg" alt="本地 Docker 容器与端口拓扑（链接到原图）" width="700"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/getting-started/01.svg?raw=1"><img src="./figures/getting-started/01.svg" alt="本地 Docker 容器与端口拓扑" width="880"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/getting-started/01.svg?raw=1)
-
-</details>
+<p><img src="./figures/getting-started/01.svg" alt="本地 Docker 容器与端口拓扑" width="760"></p>
 
 源码出处： [docker-compose.yml:5-177](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/docker-compose.yml#L5-L177)
 
@@ -95,16 +86,7 @@ Auto Ontology 堆栈通过 Docker Compose 进行编排，为关系和向量持�
 
 ### 本地摄取流程示意
 
-<p><a href="./figures/getting-started/02.svg?raw=1"><img src="./figures/getting-started/02.svg" alt="本地摄取流程示意（链接到原图）" width="440"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/getting-started/02.svg?raw=1"><img src="./figures/getting-started/02.svg" alt="本地摄取流程示意" width="560"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/getting-started/02.svg?raw=1)
-
-</details>
+<p><img src="./figures/getting-started/02.svg" alt="本地摄取流程示意" width="440"></p>
 
 源码出处： [dev_tools/local_ingest.py:1-72](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/dev_tools/local_ingest.py#L1-L72)
 
