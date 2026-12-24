@@ -101,16 +101,7 @@ Auto Ontology的前端是一个使用React 19（`frontend/package.json:37`，`fr
 ## 前端应用架构
 
 图：《前端组件与代码实体映射》
-<p><a href="./figures/frontend/01.svg?raw=1"><img src="./figures/frontend/01.svg" alt="前端应用架构（链接到原图）" width="700"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/frontend/01.svg?raw=1"><img src="./figures/frontend/01.svg" alt="前端应用架构" width="880"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/frontend/01.svg?raw=1)
-
-</details>
+<p><img src="./figures/frontend/01.svg" alt="前端应用架构" width="760"></p>
 
 源码出处：
 * [frontend/app/layout.tsx:87-130](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/layout.tsx#L87-L130)
@@ -119,16 +110,7 @@ Auto Ontology的前端是一个使用React 19（`frontend/package.json:37`，`fr
 ## 前后端交互
 
 图：“从自然语言请求到代码执行实体的数据流”
-<p><a href="./figures/frontend/02.svg?raw=1"><img src="./figures/frontend/02.svg" alt="前后端交互（链接到原图）" width="512"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/frontend/02.svg?raw=1"><img src="./figures/frontend/02.svg" alt="前后端交互" width="560"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/frontend/02.svg?raw=1)
-
-</details>
+<p><img src="./figures/frontend/02.svg" alt="前后端交互" width="512"></p>
 
 源码出处：
 * [frontend/next.config.ts:11-15](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/next.config.ts#L11-L15)

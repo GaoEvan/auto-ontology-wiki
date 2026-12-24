@@ -51,16 +51,7 @@
 
 ### 图：自然语言空间到代码实体空间（图探索数据流）
 
-<p><a href="./figures/graph-exploration/01.svg?raw=1"><img src="./figures/graph-exploration/01.svg" alt="图：自然语言空间到代码实体空间（图探索数据流）（链接到原图）" width="590"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/graph-exploration/01.svg?raw=1"><img src="./figures/graph-exploration/01.svg" alt="图：自然语言空间到代码实体空间（图探索数据流）" width="839"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/graph-exploration/01.svg?raw=1)
-
-</details>
+<p><img src="./figures/graph-exploration/01.svg" alt="图：自然语言空间到代码实体空间（图探索数据流）" width="590"></p>
 
 源码出处：
 - [frontend/components/explorationPage/ExplorationView.tsx](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/ExplorationView.tsx)
@@ -81,16 +72,7 @@
 
 ### 图：自然语言空间到代码实体空间（渲染与力导向布局）
 
-<p><a href="./figures/graph-exploration/02.svg?raw=1"><img src="./figures/graph-exploration/02.svg" alt="图：自然语言空间到代码实体空间（渲染与力导向布局）（链接到原图）" width="590"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/graph-exploration/02.svg?raw=1"><img src="./figures/graph-exploration/02.svg" alt="图：自然语言空间到代码实体空间（渲染与力导向布局）" width="878"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/graph-exploration/02.svg?raw=1)
-
-</details>
+<p><img src="./figures/graph-exploration/02.svg" alt="图：自然语言空间到代码实体空间（渲染与力导向布局）" width="760"></p>
 
 源码出处：
 - [frontend/components/explorationPage/graph/GraphCanvas.tsx](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/explorationPage/graph/GraphCanvas.tsx)

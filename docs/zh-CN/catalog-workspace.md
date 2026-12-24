@@ -30,16 +30,7 @@
 工作区的根编排组件是 `DataWorkspaceView` (`[frontend/components/dataPage/DataWorkspaceView.tsx:101](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/dataPage/DataWorkspaceView.tsx#L101)`)，托管在 Next.js 应用程序路由器布局 (`[frontend/app/data/page.tsx:9-28](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/app/data/page.tsx#L9-L28)`) 内。它维护全局数据库状态，解析 URL 搜索参数以确定当前 `focus` 路径 (`[frontend/components/dataPage/DataWorkspaceView.tsx:109-111](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/dataPage/DataWorkspaceView.tsx#L109-L111)`)，处理窗口焦点上的错误恢复 (`[frontend/components/dataPage/DataWorkspaceView.tsx:163-168](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/dataPage/DataWorkspaceView.tsx#L163-L168)`)，并驱动面包屑生成 (`[frontend/components/dataPage/DataWorkspaceView.tsx:45-84](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/components/dataPage/DataWorkspaceView.tsx#L45-L84)`)。
 
 工作区初始化与焦点解析
-<p><a href="./figures/catalog-workspace/01.svg?raw=1"><img src="./figures/catalog-workspace/01.svg" alt="1. 工作空间架构和DataWorkspaceView（链接到原图）" width="512"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/catalog-workspace/01.svg?raw=1"><img src="./figures/catalog-workspace/01.svg" alt="1. 工作空间架构和DataWorkspaceView" width="560"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/catalog-workspace/01.svg?raw=1)
-
-</details>
+<p><img src="./figures/catalog-workspace/01.svg" alt="1. 工作空间架构和DataWorkspaceView" width="512"></p>
 
 *图1：`DataWorkspaceView`初始化和焦点解析数据流。*
 
@@ -57,16 +48,7 @@
 函数 `resolveTreeNode` (`[frontend/lib/data/tree-focus-page.ts:54-86](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/data/tree-focus-page.ts#L54-L86)`) 根据本地 `Database[]` 数组解析 `focusId` 字符串（管道分隔的标识符，例如 `dbId|schemaId|tableId|columnId`），返回一个可区分的联合 `TreeResolved` (`[frontend/lib/data/tree-focus-page.ts:26-38](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/lib/data/tree-focus-page.ts#L26-L38)`)，表示 `NONE`， `LOADING`、`DB`、`SCHEMA`、`TABLE` 或 `COLUMN`。
 
 标题：延迟加载分支评估和树合并
-<p><a href="./figures/catalog-workspace/02.svg?raw=1"><img src="./figures/catalog-workspace/02.svg" alt="焦点路径解析和分支检查（链接到原图）" width="590"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/catalog-workspace/02.svg?raw=1"><img src="./figures/catalog-workspace/02.svg" alt="焦点路径解析和分支检查" width="690"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/catalog-workspace/02.svg?raw=1)
-
-</details>
+<p><img src="./figures/catalog-workspace/02.svg" alt="焦点路径解析和分支检查" width="690"></p>
 
 *图2：延迟加载分支评估和树合并流程。*
 
@@ -93,16 +75,7 @@
 用户可以直接在工作区中修改目录属性（例如描述、示例值和认证标志）。这些写入操作调用 `datasources.updateNode` (`[frontend/api/datasources.ts:117-120](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/datasources.ts#L117-L120)`)，后者使用 `NodePatch` 负载 (`[frontend/api/types.ts:40-46](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/frontend/api/types.ts#L40-L46)`) 向 `/nodes/{nodeId}` 端点发出 `PATCH` 请求。
 
 目录节点更新与目录树同步
-<p><a href="./figures/catalog-workspace/03.svg?raw=1"><img src="./figures/catalog-workspace/03.svg" alt="4.目录节点更新与 API 集成（链接到原图）" width="512"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/catalog-workspace/03.svg?raw=1"><img src="./figures/catalog-workspace/03.svg" alt="4.目录节点更新与 API 集成" width="560"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/catalog-workspace/03.svg?raw=1)
-
-</details>
+<p><img src="./figures/catalog-workspace/03.svg" alt="4.目录节点更新与 API 集成" width="512"></p>
 
 *图 3：目录节点更新与目录树同步流程。*
 

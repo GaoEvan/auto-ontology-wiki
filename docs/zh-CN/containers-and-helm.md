@@ -82,16 +82,7 @@ Auto Ontology 项目使用 Docker 来容器化其各种服务。有两个主要�
 
 ### Docker Compose 服务图
 
-<p><a href="./figures/containers-and-helm/01.svg?raw=1"><img src="./figures/containers-and-helm/01.svg" alt="Docker Compose 服务图（链接到原图）" width="700"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/containers-and-helm/01.svg?raw=1"><img src="./figures/containers-and-helm/01.svg" alt="Docker Compose 服务图" width="880"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/containers-and-helm/01.svg?raw=1)
-
-</details>
+<p><img src="./figures/containers-and-helm/01.svg" alt="Docker Compose 服务图" width="760"></p>
 
 图表：“Docker Compose 服务拓扑将服务映射到容器运行时和迁移作业”
 源码出处：
@@ -173,16 +164,7 @@ Auto Ontology 使用两个不同的迁移系统来管理其数据库模式：用
 
 ### 迁移流程图
 
-<p><a href="./figures/containers-and-helm/02.svg?raw=1"><img src="./figures/containers-and-helm/02.svg" alt="迁移流程图（链接到原图）" width="590"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/containers-and-helm/02.svg?raw=1"><img src="./figures/containers-and-helm/02.svg" alt="迁移流程图" width="704"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/containers-and-helm/02.svg?raw=1)
-
-</details>
+<p><img src="./figures/containers-and-helm/02.svg" alt="迁移流程图" width="590"></p>
 
 图：“在应用程序启动之前协调 Alembic 和 Prisma 作业的数据库迁移流程”
 源码出处：

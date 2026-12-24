@@ -48,16 +48,7 @@
 - `write_transaction()`：上下文管理器，将写入操作范围限定为原子数据库事务，成功时自动提交或异常时回滚 [auto_ontology/dal/pii.py:13-13](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/pii.py#L13)。
 - `IN_QUERY_BATCH`：一个常量阈值（通常与查询参数限制匹配），用于在批量`IN (...)`操作期间对大型集合（例如目录列或PII目标）进行分块，防止数据库驱动程序绑定参数溢出 [auto_ontology/dal/pii.py:13-13](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/pii.py#L13)。
 
-<p><a href="./figures/data-access/01.svg?raw=1"><img src="./figures/data-access/01.svg" alt="1. 会话和事务管理（链接到原图）" width="512"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/data-access/01.svg?raw=1"><img src="./figures/data-access/01.svg" alt="1. 会话和事务管理" width="560"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/data-access/01.svg?raw=1)
-
-</details>
+<p><img src="./figures/data-access/01.svg" alt="1. 会话和事务管理" width="512"></p>
 
 *来源：`auto_ontology/dal/tags.py:73-74`、`auto_ontology/dal/pii.py:13-13`*
 
@@ -74,29 +65,11 @@ DAL 被划分为专门的功能模块。他们的公共合约通过`auto_ontolog
 - **`exploration.py`**：为探索接口（`fetch_data_exploration_graph`、`fetch_semantic_exploration_graph`）[auto_ontology/dal/tests/dal_surface.json:79-85](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tests/dal_surface.json#L79-L85)提供图遍历和邻域节点。
 - **`custom_analyses.py`**：处理自定义PQL/KumoRFM分析定义和SQL边缘映射（`list_custom_analyses`、`get_custom_analysis_by_id`）[auto_ontology/dal/tests/dal_surface.json:28-45](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/tests/dal_surface.json#L28-L45)。
 
-<p><a href="./figures/data-access/02.svg?raw=1"><img src="./figures/data-access/02.svg" alt="主要 DAL 模块（链接到原图）" width="590"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/data-access/02.svg?raw=1"><img src="./figures/data-access/02.svg" alt="主要 DAL 模块" width="662"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/data-access/02.svg?raw=1)
-
-</details>
+<p><img src="./figures/data-access/02.svg" alt="主要 DAL 模块" width="590"></p>
 
 *来源：`auto_ontology/pii_detection/service.py:107-127`、`auto_ontology/dal/tags.py:5-42`、`auto_ontology/dal/schema.py:1-60`*
 
-<p><a href="./figures/data-access/03.svg?raw=1"><img src="./figures/data-access/03.svg" alt="主要 DAL 模块（图 2）（链接到原图）" width="590"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/data-access/03.svg?raw=1"><img src="./figures/data-access/03.svg" alt="主要 DAL 模块（图 2）" width="880"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/data-access/03.svg?raw=1)
-
-</details>
+<p><img src="./figures/data-access/03.svg" alt="主要 DAL 模块（图 2）" width="760"></p>
 
 *来源：`auto_ontology/dal/tests/dal_surface.json:3-85`、`auto_ontology/dal/tags.py:5-42`*
 
@@ -113,16 +86,7 @@ DAL 被划分为专门的功能模块。他们的公共合约通过`auto_ontolog
 - **`catalog_column`**：表示提取的数据库列，通过`pii_processed`标志 [auto_ontology/dal/pii.py:41-47](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/pii.py#L41-L47)跟踪摄取状态。
 - **属性链接（`column__has_attribute`、`sql_attribute__sql`）**：将物理目录实体连接到逻辑语义属性 [auto_ontology/dal/pii.py:68-121](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/auto_ontology/dal/pii.py#L68-L121)。
 
-<p><a href="./figures/data-access/04.svg?raw=1"><img src="./figures/data-access/04.svg" alt="关键模式构造（链接到原图）" width="590"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/data-access/04.svg?raw=1"><img src="./figures/data-access/04.svg" alt="关键模式构造" width="779"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/data-access/04.svg?raw=1)
-
-</details>
+<p><img src="./figures/data-access/04.svg" alt="关键模式构造" width="760"></p>
 
 *来源：`auto_ontology/dal/tags.py:48-121`、`auto_ontology/dal/pii.py:53-127`、`auto_ontology/dal/schema.py:76-107`*
 
@@ -137,16 +101,7 @@ DAL 被划分为专门的功能模块。他们的公共合约通过`auto_ontolog
 - **初始化容器**：后端 Pod 使用 `wait-for-catalog-schema` 初始化容器，该容器会阻止启动，直到 `public.alembic_version` 与预期修订版匹配，从而防止架构迁移作业和 API 服务器副本 [helm/auto-ontology/values.yaml:133-136](https://github.com/NVIDIA/auto-ontology/blob/a7d16533f64f5ee053c37bb20e4cf3028fa85c57/helm/auto-ontology/values.yaml#L133-L136) 之间的竞争条件。
 - **增量更新**：诸如`b3aed65e49b7_add_pii_processed_to_attributes.py`、`f3a91c0e5b27_add_owner_id.py`和`e4850fd803d6_add_user_groups.py`之类的迁移引入了状态列和安全结构，以支持多租户所有权和增量处理扫描。
 
-<p><a href="./figures/data-access/05.svg?raw=1"><img src="./figures/data-access/05.svg" alt="迁移部署和检查（链接到原图）" width="512"></a></p>
-
-<details>
-<summary>放大查看</summary>
-
-<p><a href="./figures/data-access/05.svg?raw=1"><img src="./figures/data-access/05.svg" alt="迁移部署和检查" width="560"></a></p>
-
-[单独打开 SVG，用浏览器缩放](./figures/data-access/05.svg?raw=1)
-
-</details>
+<p><img src="./figures/data-access/05.svg" alt="迁移部署和检查" width="512"></p>
 
 *来源：`helm/auto-ontology/values.yaml:132-137`、`alembic/versions/b3aed65e49b7_add_pii_processed_to_attributes.py:1-25`*
 
